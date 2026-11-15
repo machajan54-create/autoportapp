@@ -8,6 +8,7 @@ import { SlideRenderer, type TvSlide } from "@/components/tv/SlideRenderer";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { getTvWidgetData, getTvDisplayData } from "@/lib/tv-widgets.functions";
+import { reconcileTvSlides } from "@/lib/tv-slide-refresh";
 
 type Slide = TvSlide;
 
@@ -206,7 +207,7 @@ export function TvDisplay({ token }: { token: string }) {
       if (showFeedback) extras.push(buildFeedbackSlide(feedbackDur));
       if (showBuyout) extras.push(buildBuyoutSlide(buyoutDur));
       const withExtras = [...filtered, ...extras];
-      setSlides(withExtras);
+      setSlides((previous) => reconcileTvSlides(previous, withExtras));
       localStorage.setItem(LS_SLIDES, JSON.stringify(withExtras));
       setError(null);
     } catch (e: unknown) {
@@ -215,7 +216,7 @@ export function TvDisplay({ token }: { token: string }) {
       const cachedCfg = localStorage.getItem(LS_CONFIG + ":" + token);
       const cachedSlides = localStorage.getItem(LS_SLIDES);
       if (cachedCfg) setConfig(JSON.parse(cachedCfg));
-      if (cachedSlides) setSlides(JSON.parse(cachedSlides));
+      if (cachedSlides) setSlides((previous) => reconcileTvSlides(previous, JSON.parse(cachedSlides)));
       setError(msg);
     }
   }, [token, loadDisplay]);
