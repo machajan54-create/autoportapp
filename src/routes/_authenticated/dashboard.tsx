@@ -52,20 +52,20 @@ function StorageUsageCard() {
   return (
     <div
       className={cn(
-        "mt-6 rounded-2xl border bg-white p-4 shadow-sm",
-        data.level === "critical" ? "border-rose-300" : data.level === "warn" ? "border-amber-300" : "border-slate-200",
+        "mt-6 rounded-2xl border bg-card p-4 shadow-card",
+        data.level === "critical" ? "border-rose-300" : data.level === "warn" ? "border-amber-300" : "border-border",
       )}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-sm font-bold text-slate-900">Místo v databázi</p>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-sm font-bold text-foreground">Místo v databázi</p>
+        <p className="text-sm font-semibold text-foreground/80">
           {formatBytes(data.dbBytes)} z {formatBytes(data.limitBytes)} ({data.pct} %)
         </p>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
         <div className={cn("h-full rounded-full", bar)} style={{ width: `${Math.min(100, data.pct)}%` }} />
       </div>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-muted-foreground">
         Soubory (fotky, dokumenty): {formatBytes(data.filesBytes)}.{" "}
         {data.level === "critical"
           ? "Kriticky málo místa — je potřeba zvětšit disk databáze."
@@ -326,14 +326,14 @@ function DashboardPage() {
       <div className="mx-auto max-w-6xl p-4 md:p-8">
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Vedení společnosti
             </p>
-            <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
+            <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight text-foreground md:text-3xl">
               Přehled všech modulů
             </h1>
           </div>
-          <div className="hidden text-sm font-medium text-slate-500 sm:flex sm:items-center sm:gap-2">
+          <div className="hidden text-sm font-medium text-muted-foreground sm:flex sm:items-center sm:gap-2">
             <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
             Aktualizováno: Právě teď
           </div>
@@ -345,19 +345,19 @@ function DashboardPage() {
         <div className="mt-6 flex flex-wrap gap-2">
           <Link
             to="/vykupy"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-emerald-700"
           >
             <Plus className="h-4 w-4" /> Nový výkup
           </Link>
           <Link
             to="/ukoly"
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-blue-700"
           >
             <CheckSquare className="h-4 w-4" /> Nový úkol
           </Link>
           <Link
             to="/zavady"
-            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-rose-700"
           >
             <ClipboardList className="h-4 w-4" /> Hlášení závady
           </Link>
@@ -367,11 +367,11 @@ function DashboardPage() {
           {/* Pojistné události */}
           <div className="flex flex-col space-y-4 md:col-span-4">
             <SectionHeader stripe="bg-blue-600" title="Pojistné události" to="/admin" />
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-start justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-500">Aktivní zakázky</p>
-                  <p className="mt-1 text-4xl font-bold tabular-nums text-slate-900">
+                  <p className="text-sm font-medium text-muted-foreground">Aktivní zakázky</p>
+                  <p className="mt-1 text-4xl font-bold tabular-nums text-foreground">
                     {activeClaims}
                   </p>
                 </div>
@@ -421,9 +421,9 @@ function DashboardPage() {
                 </div>
               </Link>
 
-              <div className="flex justify-between border-t border-slate-100 pt-2">
-                <span className="text-xs text-slate-500">Celkový počet zakázek</span>
-                <span className="text-xs font-bold tabular-nums text-slate-700">{totalClaims}</span>
+              <div className="flex justify-between border-t border-border/60 pt-2">
+                <span className="text-xs text-muted-foreground">Celkový počet zakázek</span>
+                <span className="text-xs font-bold tabular-nums text-foreground/80">{totalClaims}</span>
               </div>
             </div>
           </div>
@@ -443,11 +443,11 @@ function DashboardPage() {
               />
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="pointer-events-none absolute right-2 top-2 opacity-5">
                 <Trophy className="h-20 w-20" />
               </div>
-              <h3 className="mb-4 text-sm font-bold text-slate-700">
+              <h3 className="mb-4 text-sm font-bold text-foreground/80">
                 Výtěžnost podle cenaře (interní nacenění)
               </h3>
               <PricerLeaderboard rows={prodano} employees={employees ?? []} />
@@ -459,22 +459,22 @@ function DashboardPage() {
             <SectionHeader stripe="bg-amber-500" title="Docházka & personálie" to="/dochazka" />
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+              <div className="rounded-2xl border border-border bg-card p-5 shadow-card lg:col-span-2">
                 <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
                   <div className="min-w-0 space-y-1">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Odpracováno tento měsíc
                     </p>
-                    <p className="text-4xl font-black tabular-nums text-slate-900">
+                    <p className="text-4xl font-black tabular-nums text-foreground">
                       {dochStats.totalHours.toFixed(1)}
-                      <span className="ml-1 text-lg font-medium text-slate-400">h</span>
+                      <span className="ml-1 text-lg font-medium text-muted-foreground">h</span>
                     </p>
                   </div>
                   <div className="text-right">
                     <p className="mb-1 text-[11px] font-bold uppercase text-amber-600">
                       DPP limit (300 h/rok)
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted-foreground">
                       {dppWarnings.length === 0
                         ? "Bez upozornění"
                         : `${dppWarnings.length} ${dppWarnings.length === 1 ? "zaměstnanec" : "zaměstnanců"} blízko limitu`}
@@ -489,7 +489,7 @@ function DashboardPage() {
                       return (
                         <div key={w.id}>
                           <div className="flex items-center justify-between text-sm">
-                            <span className="font-semibold text-slate-700">{w.name}</span>
+                            <span className="font-semibold text-foreground/80">{w.name}</span>
                             <span
                               className={cn(
                                 "font-mono text-xs font-semibold tabular-nums",
@@ -499,7 +499,7 @@ function DashboardPage() {
                               {w.hours.toFixed(1)} / 300 h{w.over ? " · překročeno" : ""}
                             </span>
                           </div>
-                          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
                             <div
                               className={cn(
                                 "h-full rounded-full",
@@ -514,11 +514,11 @@ function DashboardPage() {
                   </div>
                 )}
 
-                <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase text-slate-500">
+                <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
                   <Trophy className="h-3 w-3" /> Top 5 hodin · tento měsíc
                 </h4>
                 {dochStats.top.length === 0 ? (
-                  <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-400">
+                  <p className="rounded-xl bg-muted/60 p-3 text-sm text-muted-foreground">
                     Zatím žádné záznamy.
                   </p>
                 ) : (
@@ -526,17 +526,17 @@ function DashboardPage() {
                     {dochStats.top.map((r) => (
                       <div
                         key={r.id}
-                        className="flex items-center justify-between rounded-xl bg-slate-50 p-3"
+                        className="flex items-center justify-between rounded-xl bg-muted/60 p-3"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600">
                             {initials(r.name)}
                           </div>
-                          <span className="truncate text-sm font-semibold text-slate-700">
+                          <span className="truncate text-sm font-semibold text-foreground/80">
                             {r.name}
                           </span>
                         </div>
-                        <span className="shrink-0 text-sm font-bold tabular-nums text-slate-900">
+                        <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
                           {r.hours.toFixed(1)} h
                         </span>
                       </div>
@@ -572,11 +572,11 @@ function DashboardPage() {
           <div className="flex flex-col space-y-4 md:col-span-4">
             <SectionHeader stripe="bg-red-600" title="Závady" to="/zavady" />
 
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-center gap-4">
-                <div className="flex-1 rounded-xl border border-slate-100 bg-slate-50 p-3">
-                  <p className="text-[10px] font-bold uppercase text-slate-400">Otevřené</p>
-                  <p className="text-xl font-bold tabular-nums text-slate-800">
+                <div className="flex-1 rounded-xl border border-border/60 bg-muted/60 p-3">
+                  <p className="text-[10px] font-bold uppercase text-muted-foreground">Otevřené</p>
+                  <p className="text-xl font-bold tabular-nums text-foreground">
                     {defectStats.open}
                   </p>
                 </div>
@@ -591,11 +591,11 @@ function DashboardPage() {
               <div
                 className={cn(
                   "relative flex items-center justify-between overflow-hidden rounded-xl p-4 text-white",
-                  defectStats.critical > 0 ? "bg-rose-700" : "bg-slate-900",
+                  defectStats.critical > 0 ? "bg-rose-700" : "bg-sidebar",
                 )}
               >
                 <div className="relative z-10">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                     Kritické závady
                   </p>
                   <p className="text-3xl font-black tabular-nums">{defectStats.critical}</p>
@@ -607,7 +607,7 @@ function DashboardPage() {
                   )}
                 />
               </div>
-              <p className="text-center text-[10px] font-medium italic text-slate-400">
+              <p className="text-center text-[10px] font-medium italic text-muted-foreground">
                 {defectStats.critical > 0
                   ? "Vyžadují okamžitou pozornost."
                   : "Aktuálně nejsou hlášeny žádné kritické závady."}
@@ -618,11 +618,11 @@ function DashboardPage() {
           {/* Obchodní případy */}
           <div className="flex flex-col space-y-4 md:col-span-4">
             <SectionHeader stripe="bg-indigo-600" title="Obchodní případy" to="/deals" />
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-start justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-500">Aktivní pipeline</p>
-                  <p className="mt-1 text-3xl font-bold tabular-nums text-slate-900">
+                  <p className="text-sm font-medium text-muted-foreground">Aktivní pipeline</p>
+                  <p className="mt-1 text-3xl font-bold tabular-nums text-foreground">
                     {formatKc(dealStats.pipeline)}
                   </p>
                 </div>
@@ -634,17 +634,17 @@ function DashboardPage() {
                 {(["lead", "offer", "won"] as const).map((s) => {
                   const st = dealStats.byStage.get(s) ?? { count: 0, value: 0 };
                   return (
-                    <div key={s} className="rounded-xl border border-slate-100 bg-slate-50 p-2">
-                      <p className="text-[10px] font-bold uppercase text-slate-400">
+                    <div key={s} className="rounded-xl border border-border/60 bg-muted/60 p-2">
+                      <p className="text-[10px] font-bold uppercase text-muted-foreground">
                         {DEAL_STAGE_LABEL[s]}
                       </p>
-                      <p className="text-lg font-bold tabular-nums text-slate-800">{st.count}</p>
+                      <p className="text-lg font-bold tabular-nums text-foreground">{st.count}</p>
                     </div>
                   );
                 })}
               </div>
-              <div className="flex justify-between border-t border-slate-100 pt-2">
-                <span className="text-xs text-slate-500">Vyhráno · obrat</span>
+              <div className="flex justify-between border-t border-border/60 pt-2">
+                <span className="text-xs text-muted-foreground">Vyhráno · obrat</span>
                 <span className="text-xs font-bold tabular-nums text-emerald-700">
                   {dealStats.wonCount} · {formatKc(dealStats.won)}
                 </span>
@@ -655,13 +655,13 @@ function DashboardPage() {
           {/* Kniha jízd */}
           <div className="flex flex-col space-y-4 md:col-span-4">
             <SectionHeader stripe="bg-teal-600" title="Kniha jízd" to="/logbook" />
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-start justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-500">Najeto tento měsíc</p>
-                  <p className="mt-1 text-3xl font-bold tabular-nums text-slate-900">
+                  <p className="text-sm font-medium text-muted-foreground">Najeto tento měsíc</p>
+                  <p className="mt-1 text-3xl font-bold tabular-nums text-foreground">
                     {logbookStats.km.toFixed(0)}
-                    <span className="ml-1 text-base font-medium text-slate-400">km</span>
+                    <span className="ml-1 text-base font-medium text-muted-foreground">km</span>
                   </p>
                 </div>
                 <div className="rounded-xl bg-teal-50 p-2.5 text-teal-600">
@@ -669,25 +669,25 @@ function DashboardPage() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
-                  <p className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
+                <div className="rounded-xl border border-border/60 bg-muted/60 p-2.5">
+                  <p className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1">
                     <Fuel className="h-3 w-3" /> Tankování
                   </p>
-                  <p className="text-lg font-bold tabular-nums text-slate-800">
+                  <p className="text-lg font-bold tabular-nums text-foreground">
                     {logbookStats.liters.toFixed(1)} l
                   </p>
-                  <p className="text-[11px] tabular-nums text-slate-500">
+                  <p className="text-[11px] tabular-nums text-muted-foreground">
                     {formatKc(logbookStats.cost)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
-                  <p className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
+                <div className="rounded-xl border border-border/60 bg-muted/60 p-2.5">
+                  <p className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1">
                     <CarIcon className="h-3 w-3" /> Vozidla
                   </p>
-                  <p className="text-lg font-bold tabular-nums text-slate-800">
+                  <p className="text-lg font-bold tabular-nums text-foreground">
                     {logbookStats.vehiclesActive}
                   </p>
-                  <p className="text-[11px] tabular-nums text-slate-500">
+                  <p className="text-[11px] tabular-nums text-muted-foreground">
                     z {logbookStats.vehiclesTotal} aktivních
                   </p>
                 </div>
@@ -698,7 +698,7 @@ function DashboardPage() {
           {/* Schvalování */}
           <div className="flex flex-col space-y-4 md:col-span-4">
             <SectionHeader stripe="bg-purple-600" title="Schvalování" to="/approvals" />
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-card">
               <Link
                 to="/approvals"
                 className={cn(
@@ -744,22 +744,22 @@ function DashboardPage() {
                 </div>
               </Link>
               <div className="grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-2">
-                  <p className="text-[10px] font-bold uppercase text-slate-400">Dodavatelé</p>
-                  <p className="text-lg font-bold tabular-nums text-slate-800">
+                <div className="rounded-xl border border-border/60 bg-muted/60 p-2">
+                  <p className="text-[10px] font-bold uppercase text-muted-foreground">Dodavatelé</p>
+                  <p className="text-lg font-bold tabular-nums text-foreground">
                     {approvalsStats.pendingSuppliers}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-2">
-                  <p className="text-[10px] font-bold uppercase text-slate-400">Nákupy</p>
-                  <p className="text-lg font-bold tabular-nums text-slate-800">
+                <div className="rounded-xl border border-border/60 bg-muted/60 p-2">
+                  <p className="text-[10px] font-bold uppercase text-muted-foreground">Nákupy</p>
+                  <p className="text-lg font-bold tabular-nums text-foreground">
                     {approvalsStats.pendingPurchases}
                   </p>
                 </div>
               </div>
-              <div className="flex justify-between border-t border-slate-100 pt-2">
-                <span className="text-xs text-slate-500">Hodnota čekajících nákupů</span>
-                <span className="text-xs font-bold tabular-nums text-slate-700">
+              <div className="flex justify-between border-t border-border/60 pt-2">
+                <span className="text-xs text-muted-foreground">Hodnota čekajících nákupů</span>
+                <span className="text-xs font-bold tabular-nums text-foreground/80">
                   {formatKc(approvalsStats.pendingValue)}
                 </span>
               </div>
@@ -774,7 +774,7 @@ function DashboardPage() {
 function SectionHeader({ stripe, title, to }: { stripe: string; title: string; to: string }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="flex items-center gap-2 text-base font-bold text-slate-800">
+      <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
         <span className={cn("h-6 w-1.5 rounded-full", stripe)} />
         {title}
       </h2>
@@ -798,9 +798,9 @@ function MiniStat({
   valueClassName?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-[11px] font-bold uppercase text-slate-400">{label}</p>
-      <p className={cn("mt-1 text-2xl font-bold tabular-nums text-slate-900", valueClassName)}>
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
+      <p className="text-[11px] font-bold uppercase text-muted-foreground">{label}</p>
+      <p className={cn("mt-1 text-2xl font-bold tabular-nums text-foreground", valueClassName)}>
         {value}
       </p>
     </div>
@@ -819,10 +819,10 @@ function SideStat({
   tint: string;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-4 shadow-card">
       <div className="min-w-0">
-        <p className="text-xs font-bold uppercase text-slate-400">{label}</p>
-        <p className="text-2xl font-bold tabular-nums text-slate-900">{value}</p>
+        <p className="text-xs font-bold uppercase text-muted-foreground">{label}</p>
+        <p className="text-2xl font-bold tabular-nums text-foreground">{value}</p>
       </div>
       <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full", tint)}>
         {icon}
@@ -864,9 +864,9 @@ function PricerLeaderboard({
   const list = [...byUser.values()].sort((a, b) => b.marze - a.marze);
   if (list.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-6 text-slate-400">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-50">
-          <Trophy className="h-6 w-6 text-slate-300" />
+      <div className="flex flex-col items-center justify-center py-6 text-muted-foreground">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-muted/60">
+          <Trophy className="h-6 w-6 text-muted-foreground/60" />
         </div>
         <p className="text-sm">Žádný prodaný výkup zatím nemá interní nacenění.</p>
       </div>
@@ -880,9 +880,9 @@ function PricerLeaderboard({
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
               {initials(r.name)}
             </div>
-            <span className="truncate font-semibold text-slate-700">{r.name}</span>
+            <span className="truncate font-semibold text-foreground/80">{r.name}</span>
           </div>
-          <span className="flex shrink-0 items-center gap-4 tabular-nums text-slate-500">
+          <span className="flex shrink-0 items-center gap-4 tabular-nums text-muted-foreground">
             <span>{r.deals} obchodů</span>
             <span className="hidden sm:inline">obrat {formatKc(r.obrat)}</span>
             <span
@@ -974,14 +974,14 @@ const MODULE_META: Record<
     label: "Uživatelé",
     to: "/admin/users",
     description: "Správa uživatelů.",
-    color: "bg-slate-500",
+    color: "bg-muted-foreground",
     icon: Trophy,
   },
   dashboard: {
     label: "Dashboard",
     to: "/dashboard",
     description: "Přehled.",
-    color: "bg-slate-500",
+    color: "bg-muted-foreground",
     icon: FolderOpen,
   },
 };
@@ -1074,15 +1074,15 @@ function UserDashboard({ modules }: { modules: string[] }) {
     <AdminShell>
       <div className="mx-auto max-w-5xl p-4 md:p-8">
         <header>
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Vítejte zpět</p>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Vítejte zpět</p>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-foreground md:text-3xl">
             {fullName || email || "Můj přehled"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">{email}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{email}</p>
         </header>
 
         {visible.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-sm">
+          <div className="mt-10 rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
             Zatím nemáte přidělený žádný modul. Obraťte se na administrátora.
           </div>
         ) : (
@@ -1110,7 +1110,7 @@ function UserDashboard({ modules }: { modules: string[] }) {
                     <UserStat
                       label="V práci"
                       value={myDochStats.inWork ? "Ano" : "Ne"}
-                      valueClassName={myDochStats.inWork ? "text-emerald-600" : "text-slate-400"}
+                      valueClassName={myDochStats.inWork ? "text-emerald-600" : "text-muted-foreground"}
                     />
                     <UserStat
                       label="Žádosti"
@@ -1136,12 +1136,12 @@ function UserDashboard({ modules }: { modules: string[] }) {
                 <Link
                   key={key}
                   to={meta.to}
-                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md"
+                  className="group flex flex-col rounded-2xl border border-border bg-card p-5 shadow-card transition hover:border-input hover:shadow-md"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="truncate text-base font-bold text-slate-900">{meta.label}</h3>
-                      <p className="mt-1 text-xs text-slate-500">{meta.description}</p>
+                      <h3 className="truncate text-base font-bold text-foreground">{meta.label}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground">{meta.description}</p>
                     </div>
                     <div
                       className={cn(
@@ -1152,8 +1152,8 @@ function UserDashboard({ modules }: { modules: string[] }) {
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
-                  {stats && <div className="mt-4 border-t border-slate-100 pt-4">{stats}</div>}
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 transition group-hover:text-slate-900">
+                  {stats && <div className="mt-4 border-t border-border/60 pt-4">{stats}</div>}
+                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground transition group-hover:text-foreground">
                     Otevřít <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </Link>
@@ -1177,10 +1177,10 @@ function UserStat({
 }) {
   return (
     <div>
-      <div className={cn("text-lg font-bold tabular-nums text-slate-900", valueClassName)}>
+      <div className={cn("text-lg font-bold tabular-nums text-foreground", valueClassName)}>
         {value}
       </div>
-      <div className="text-[10px] font-medium uppercase tracking-wide text-slate-400">{label}</div>
+      <div className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
     </div>
   );
 }

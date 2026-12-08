@@ -117,14 +117,14 @@ export function AdminShell({
         to={to}
         onClick={() => setMobileOpen(false)}
         className={cn(
-          "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+          "relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
           active
-            ? "bg-primary/10 text-primary"
-            : "text-foreground/70 hover:bg-muted hover:text-foreground",
+            ? "bg-sidebar-accent text-sidebar-accent-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-sidebar-primary"
+            : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
         )}
       >
-        <Icon className="h-4 w-4" />
-        <span className="flex-1">{label}</span>
+        <Icon className={cn("h-4 w-4 shrink-0", active ? "text-sidebar-primary" : "")} />
+        <span className="min-w-0 flex-1 truncate">{label}</span>
         {badge && badge > 0 ? (
           <span className="rounded-full bg-destructive px-2 py-0.5 text-xs font-semibold text-destructive-foreground">
             {badge}
@@ -134,24 +134,41 @@ export function AdminShell({
     );
   };
 
+  const section = (title: string, items: React.ReactNode[]) =>
+    items.some(Boolean) ? (
+      <div className="space-y-0.5">
+        <div className="px-3 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-muted">
+          {title}
+        </div>
+        {items}
+      </div>
+    ) : null;
+
   const navList = (
-    <nav className="flex-1 space-y-1 p-3">
-      {(access?.isAdmin || can("dashboard")) && navItem("/dashboard", "Dashboard", LayoutDashboard)}
-      {can("claims") && navItem("/admin", "Zakázky", FolderKanban)}
-      {(can("vykupy") || can("vykupy_external")) && navItem("/vykupy", "Ojeté vozy", Car)}
-      {can("dochazka") && navItem("/dochazka", "Docházka", Clock)}
-      {navItem("/zavady", "Závady", Wrench)}
-      {navItem("/ukoly", "Úkoly", CheckSquare)}
-      {can("cleaning") && navItem("/uklid", "Úklid", Sparkles)}
-      {can("deals") && navItem("/deals", "Obchodní případy", Briefcase)}
-      {can("demo_orders") && navItem("/demo-orders", "Předváděcí vozy", ClipboardSignature)}
-      {can("evidence_zakazek") && navItem("/evidence-zakazek", "Evidence zakázek", ClipboardSignature)}
-      {can("logbook") && navItem("/logbook", "Kniha jízd", BookOpen)}
-      {(access?.isAdmin || can("approvals")) &&
-        navItem("/approvals", "Schvalování", CheckSquare, approvalsBadge)}
+    <nav className="flex-1 overflow-y-auto px-3 pb-3">
+      {section("Přehled", [
+        (access?.isAdmin || can("dashboard")) && <span key="d">{navItem("/dashboard", "Dashboard", LayoutDashboard)}</span>,
+        (access?.isAdmin || can("approvals")) && (
+          <span key="a">{navItem("/approvals", "Schvalování", CheckSquare, approvalsBadge)}</span>
+        ),
+      ])}
+      {section("Prodej", [
+        can("deals") && <span key="de">{navItem("/deals", "Obchodní případy", Briefcase)}</span>,
+        (can("vykupy") || can("vykupy_external")) && <span key="v">{navItem("/vykupy", "Ojeté vozy", Car)}</span>,
+        can("demo_orders") && <span key="do">{navItem("/demo-orders", "Předváděcí vozy", ClipboardSignature)}</span>,
+        can("evidence_zakazek") && <span key="e">{navItem("/evidence-zakazek", "Evidence zakázek", ClipboardSignature)}</span>,
+      ])}
+      {section("Servis a provoz", [
+        can("claims") && <span key="c">{navItem("/admin", "Zakázky", FolderKanban)}</span>,
+        <span key="z">{navItem("/zavady", "Závady", Wrench)}</span>,
+        <span key="u">{navItem("/ukoly", "Úkoly", CheckSquare)}</span>,
+        can("cleaning") && <span key="uk">{navItem("/uklid", "Úklid", Sparkles)}</span>,
+        can("logbook") && <span key="l">{navItem("/logbook", "Kniha jízd", BookOpen)}</span>,
+      ])}
+      {section("Tým", [can("dochazka") && <span key="dc">{navItem("/dochazka", "Docházka", Clock)}</span>])}
       {access?.isAdmin && (
-        <Collapsible defaultOpen={pathname.startsWith("/admin/")} className="pt-2">
-          <CollapsibleTrigger className="group flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground/70 hover:bg-muted hover:text-foreground">
+        <Collapsible defaultOpen={pathname.startsWith("/admin/")} className="mt-4 border-t border-sidebar-border pt-3">
+          <CollapsibleTrigger className="group flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground">
             <Settings className="h-4 w-4" />
             <span className="flex-1 text-left">Nastavení</span>
             {pendingCount > 0 ? (
@@ -198,18 +215,18 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen w-full bg-background">
       <CommandPalette isAdmin={isAdmin} modules={modules} />
-      <aside className="hidden w-60 shrink-0 flex-col border-r bg-card md:flex">
-        <div className="flex h-16 items-center border-b px-4">
-          <img src={autoportLogo.url} alt="Autoport APP" className="h-8 w-auto object-contain" />
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground md:flex">
+        <div className="flex h-16 items-center border-b border-sidebar-border px-5">
+          <img src={autoportLogo.url} alt="Autoport APP" className="h-8 w-auto rounded-md bg-card px-2 py-1 object-contain" />
         </div>
         {navList}
-        <div className="border-t p-3">
-          <div className="truncate px-2 pb-2 text-xs text-muted-foreground">{email}</div>
-          <Button variant="ghost" size="sm" className="w-full justify-start" onClick={logout}>
+        <div className="border-t border-sidebar-border p-3">
+          <div className="truncate px-2 pb-2 text-xs text-sidebar-muted">{email}</div>
+          <Button variant="ghost" size="sm" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" onClick={logout}>
             <LogOut className="mr-2 h-4 w-4" />
             Odhlásit
           </Button>
-          <div className="mt-2 px-2 text-[10px] text-muted-foreground/60">
+          <div className="mt-2 px-2 text-[10px] text-sidebar-muted/70">
             Verze {APP_VERSION} · Aktualizováno {LAST_UPDATE_DATE}
           </div>
         </div>
@@ -218,7 +235,7 @@ export function AdminShell({
       {/* Mobile top bar */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Desktop top bar with search + notifications */}
-        <header className="hidden h-12 items-center justify-end gap-2 border-b bg-card px-4 md:flex">
+        <header className="sticky top-0 z-20 hidden h-14 items-center justify-end gap-2 border-b bg-card/90 px-6 backdrop-blur md:flex">
           <button
             type="button"
             onClick={() => {
@@ -243,13 +260,13 @@ export function AdminShell({
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64 p-0">
+              <SheetContent side="left" className="flex w-64 flex-col border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
                 <SheetTitle className="sr-only">Navigace</SheetTitle>
-                <div className="flex h-16 items-center border-b px-4">
+                <div className="flex h-16 items-center border-b border-sidebar-border px-4">
                   <img
                     src={autoportLogo.url}
                     alt="Autoport APP"
-                    className="h-8 w-auto object-contain"
+                    className="h-8 w-auto rounded-md bg-card px-2 py-1 object-contain"
                   />
                 </div>
                 {navList}

@@ -104,6 +104,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap",
+      },
       { rel: "icon", type: "image/png", href: autoportLogo.url },
       { rel: "apple-touch-icon", sizes: "180x180", href: autoportAppIcon.url },
       { rel: "apple-touch-icon", sizes: "1024x1024", href: autoportAppIcon.url },
