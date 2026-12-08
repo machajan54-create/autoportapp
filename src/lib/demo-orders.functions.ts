@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireUpdatedOrder } from "@/lib/order-mutation";
 
 async function logEvent(args: {
   orderId: string;
@@ -1053,15 +1054,18 @@ export const saveSellerSignature = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("demo_orders" as never)
+    const { error, data: updated } = await context.supabase
+      .from("demo_orders")
       .update({
         seller_signature_data: data.signatureDataUrl,
         seller_signer_name: data.signerName,
         seller_signed_at: new Date().toISOString(),
-      } as never)
-      .eq("id", data.orderId);
+      })
+      .eq("id", data.orderId)
+      .select("id")
+      .maybeSingle();
     if (error) throw new Error(error.message);
+    requireUpdatedOrder(updated);
     await logEvent({
       orderId: data.orderId,
       type: "seller_signed",
@@ -1075,15 +1079,18 @@ export const clearSellerSignature = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: unknown) => z.object({ orderId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("demo_orders" as never)
+    const { error, data: updated } = await context.supabase
+      .from("demo_orders")
       .update({
         seller_signature_data: null,
         seller_signer_name: null,
         seller_signed_at: null,
-      } as never)
-      .eq("id", data.orderId);
+      })
+      .eq("id", data.orderId)
+      .select("id")
+      .maybeSingle();
     if (error) throw new Error(error.message);
+    requireUpdatedOrder(updated);
     await logEvent({
       orderId: data.orderId,
       type: "seller_signature_cleared",

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { enqueueTransactionalEmail } from "@/lib/email/notify.server";
+import { safeCsvCell } from "@/lib/csv-safety";
 
 const ABSENCE_TYPE_LABEL: Record<string, string> = {
   dovolena: "Dovolená",
@@ -1341,7 +1342,7 @@ function buildAttendanceCsv(
     const d = new Date(iso);
     return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
   };
-  const head = ["Zaměstnanec", employeeName, "Měsíc", monthStr].join(";");
+  const head = ["Zaměstnanec", employeeName, "Měsíc", monthStr].map(safeCsvCell).join(";");
   const cols = ["Datum", "Příchod", "Odchod", "Pauza (min)", "Odpracováno (h)", "Poznámka"].join(
     ";",
   );
@@ -1353,8 +1354,8 @@ function buildAttendanceCsv(
         fmtTime(r.check_out),
         r.break_duration,
         r.hours_worked,
-        (r.note ?? "").replace(/;/g, ","),
-      ].join(";"),
+        r.note ?? "",
+      ].map(safeCsvCell).join(";"),
     )
     .join("\n");
   const total = Math.round(rows.reduce((s, r) => s + r.hours_worked, 0) * 100) / 100;

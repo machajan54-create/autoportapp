@@ -15,20 +15,26 @@ export type InboundEmail = {
 function parseAddrList(v: unknown): Addr[] {
   if (!v) return [];
   if (Array.isArray(v)) {
-    return v
+    return v.slice(0, 100)
       .map((a: any) =>
         typeof a === "string"
           ? parseAddrList(a)[0]
-          : { email: String(a?.Email ?? a?.email ?? a?.address ?? ""), name: a?.Name ?? a?.name ?? null },
+          : { email: String(a?.Email ?? a?.email ?? a?.address ?? "").slice(0, 320), name: String(a?.Name ?? a?.name ?? "").slice(0, 200) || null },
       )
       .filter((a): a is Addr => !!a && /@/.test(a.email))
       .map((a) => ({ ...a, email: a.email.trim().toLowerCase() }));
   }
-  return String(v)
+  return String(v).slice(0, 32768)
     .split(",")
+    .slice(0, 100)
     .map((part) => {
-      const m = part.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
-      return m ? { name: m[1].trim() || null, email: m[2].trim().toLowerCase() } : { email: part.trim().toLowerCase(), name: null };
+      const text = part.trim().slice(0, 1024);
+      const start = text.indexOf("<");
+      const end = text.indexOf(">", start + 1);
+      if (start >= 0 && end > start && end === text.length - 1) {
+        return { name: text.slice(0, start).trim().replace(/^"|"$/g, "").slice(0, 200) || null, email: text.slice(start + 1, end).trim().toLowerCase().slice(0, 320) };
+      }
+      return { email: text.toLowerCase().slice(0, 320), name: null };
     })
     .filter((a) => /@/.test(a.email));
 }

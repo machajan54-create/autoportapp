@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { safeCsvCell } from "@/lib/csv-safety";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState } from "react";
@@ -1116,7 +1117,7 @@ async function exportMyRecords(
   const stamp = opts?.monthLabel ?? new Date().toISOString().slice(0, 10);
   if (format === "csv") {
     const csv = [header, ...rows]
-      .map((r) => r.map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(";"))
+      .map((r) => r.map(safeCsvCell).join(";"))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -2323,7 +2324,7 @@ function ExportTab() {
 
   function downloadCsv(filename: string, rows: string[][]) {
     const csv = rows
-      .map((r) => r.map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(";"))
+      .map((r) => r.map(safeCsvCell).join(";"))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);

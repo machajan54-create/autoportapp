@@ -1,4 +1,5 @@
 # Architecture rules
+- CSV exports share safeCsvCell to neutralize spreadsheet formulas; signature events require a returned authorized mutation row so denied writes cannot create privileged side effects.
 - Extend the existing evidence module for handover planning; preserve washing assignments, retain ambiguous source dates as text, and deduplicate imports by normalized VIS before order number so existing records are not overwritten.
 
 - Reconcile TV polling results by slide identity and retain unexpired signed media URLs for unchanged storage objects; refreshing private links must not restart playback or unchanged slide timers.- BCC-to-CRM offers are read from the Seznam Profi mailbox over IMAP (src/lib/imap.server.ts, cron /api/public/cron/seznam-inbox, secrets SEZNAM_IMAP_USER/PASSWORD); Seznam cannot call webhooks. Deal creation logic lives in src/lib/inbound-email.server.ts and is shared with the webhook route.

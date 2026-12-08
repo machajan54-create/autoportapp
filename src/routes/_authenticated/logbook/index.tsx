@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { safeCsvCell } from "@/lib/csv-safety";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -364,9 +365,7 @@ function LogbookPage() {
   }
 
   function csvEscape(v: unknown): string {
-    if (v === null || v === undefined) return "";
-    const s = String(v);
-    return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    return safeCsvCell(v);
   }
 
   async function exportVehicle(vehicle: Vehicle | null) {

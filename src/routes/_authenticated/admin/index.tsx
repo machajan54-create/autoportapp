@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { safeCsvCell } from "@/lib/csv-safety";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -255,10 +256,7 @@ function exportCsv(rows: Array<Record<string, unknown>>) {
     "event_at",
     "created_at",
   ];
-  const esc = (v: unknown) => {
-    const s = v == null ? "" : String(v);
-    return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
+  const esc = safeCsvCell;
   const lines = [cols.join(";")].concat(rows.map((r) => cols.map((c) => esc(r[c])).join(";")));
   const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);

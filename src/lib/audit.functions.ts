@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { auditSearchLiteral } from "@/lib/audit-search";
 
 const listInput = z
   .object({
@@ -34,7 +35,7 @@ export const listAuditLog = createServerFn({ method: "POST" })
     if (data.from) q = q.gte("created_at", data.from);
     if (data.to) q = q.lte("created_at", data.to);
     if (data.search) {
-      const s = `%${data.search}%`;
+      const s = auditSearchLiteral(data.search);
       q = q.or(`entity_label.ilike.${s},actor_email.ilike.${s},action.ilike.${s}`);
     }
 
