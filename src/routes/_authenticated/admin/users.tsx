@@ -48,6 +48,14 @@ import {
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
+  head: () => ({ meta: [
+    { title: "Uživatelé | Autoport" },
+    { name: "description", content: "Správa uživatelů a přístupů k modulům Autoport." },
+    { property: "og:title", content: "Uživatelé | Autoport" },
+    { property: "og:description", content: "Správa uživatelů a přístupů k modulům Autoport." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: UsersPage,
 });
 
@@ -87,7 +95,7 @@ const MODULE_LIST: { key: ModuleKey; label: string }[] = [
   { key: "defects", label: "Závady" },
   { key: "deals", label: "Obchodní případy" },
   { key: "demo_orders", label: "Předváděcí vozy" },
-  { key: "evidence_zakazek", label: "Evidence mytí" },
+  { key: "evidence_zakazek", label: "Evidence zakázek" },
   { key: "logbook", label: "Kniha jízd" },
   { key: "tasks", label: "Úkoly" },
   { key: "cleaning", label: "Úklid" },

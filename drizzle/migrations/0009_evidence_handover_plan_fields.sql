@@ -1,0 +1,1 @@
+ALTER TABLE public.evidence_orders ADD COLUMN montaze text, ADD COLUMN termin_text text;

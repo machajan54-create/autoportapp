@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { evidenceIdentity } from "@/lib/evidence-import";
 
 const loadNotify = () => import("@/lib/email/notify.server");
 const APP_BASE = "https://www.autoport-app.cz";
 
-const orderInput = z.object({
+export const orderInput = z.object({
   klient: z.string().min(1).max(255),
   vozidlo: z.string().min(1).max(255),
   vis: z.string().max(50).optional().nullable(),
@@ -14,6 +15,8 @@ const orderInput = z.object({
   kdo_predava: z.string().max(120).optional().nullable(),
   cislo_zakazky: z.string().max(50).optional().nullable(),
   poznamka: z.string().max(2000).optional().nullable(),
+  montaze: z.string().max(2000).optional().nullable(),
+  termin_text: z.string().max(120).optional().nullable(),
   stav: z.enum(["nova", "predano", "zruseno"]).optional(),
   pickup_from: z.string().max(40).optional().nullable(),
   complete_by: z.string().max(40).optional().nullable(),
@@ -83,6 +86,26 @@ export const updateEvidenceOrder = createServerFn({ method: "POST" })
   });
 
 /* ============ WASHERS ============ */
+
+export const importEvidenceOrders = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input:unknown)=>z.object({rows:z.array(orderInput).min(1).max(500)}).parse(input))
+  .handler(async({context,data})=>{
+    const {data:existing,error:readError}=await context.supabase.from("evidence_orders").select("klient,vozidlo,vis,cislo_zakazky");
+    if(readError) throw new Error("Nepodařilo se ověřit existující zakázky.");
+    const keys=new Set((existing ?? []).map(evidenceIdentity));
+    const rows=data.rows.filter((row)=>{
+      const key=evidenceIdentity(row);
+      if(keys.has(key)) return false;
+      keys.add(key);
+      return true;
+    }).map((row)=>({...cleanRow(row),created_by:context.userId}));
+    if(rows.length>0) {
+      const {error}=await context.supabase.from("evidence_orders").insert(rows);
+      if(error) throw new Error("Nepodařilo se importovat zakázky.");
+    }
+    return {imported:rows.length,skipped:data.rows.length-rows.length};
+  });
 
 export const listWashers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

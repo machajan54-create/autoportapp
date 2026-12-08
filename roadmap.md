@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Rozšířit Evidenci zakázek na plán předávání podle přiložené tabulky, včetně montáží, úprav a importu; ověřeno ukládání a opětovné načtení.
+- [x] Přenést 44 unikátních zakázek s termíny roku 2026 (potvrzeno uživatelem); existující záznamy zachovány, dvě duplicity vynechány.
 - [x] E-mailová upozornění na nové případy a případy k řešení.
 - [x] Denní shrnutí práce za předchozí den a týdenní report obchodních případů.
 - [x] Nastavit samostatné reporty pro Kláru Hanouskovou (obchod) a Patrika Hrubého (celá firma); první skutečné e-maily odeslány a hodinové kontroly vytvořeny.

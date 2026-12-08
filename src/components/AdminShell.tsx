@@ -145,7 +145,7 @@ export function AdminShell({
       {can("cleaning") && navItem("/uklid", "Úklid", Sparkles)}
       {can("deals") && navItem("/deals", "Obchodní případy", Briefcase)}
       {can("demo_orders") && navItem("/demo-orders", "Předváděcí vozy", ClipboardSignature)}
-      {can("evidence_zakazek") && navItem("/evidence-zakazek", "Evidence mytí", Sparkles)}
+      {can("evidence_zakazek") && navItem("/evidence-zakazek", "Evidence zakázek", ClipboardSignature)}
       {can("logbook") && navItem("/logbook", "Kniha jízd", BookOpen)}
       {(access?.isAdmin || can("approvals")) &&
         navItem("/approvals", "Schvalování", CheckSquare, approvalsBadge)}
@@ -198,7 +198,7 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen w-full bg-background">
       <CommandPalette isAdmin={isAdmin} modules={modules} />
-      <aside className="hidden w-60 flex-col border-r bg-card md:flex">
+      <aside className="hidden w-60 shrink-0 flex-col border-r bg-card md:flex">
         <div className="flex h-16 items-center border-b px-4">
           <img src={autoportLogo.url} alt="Autoport APP" className="h-8 w-auto object-contain" />
         </div>
@@ -216,7 +216,7 @@ export function AdminShell({
       </aside>
 
       {/* Mobile top bar */}
-      <div className="flex w-full flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Desktop top bar with search + notifications */}
         <header className="hidden h-12 items-center justify-end gap-2 border-b bg-card px-4 md:flex">
           <button
@@ -285,7 +285,7 @@ export function AdminShell({
             </Button>
           </div>
         </header>
-        <main className="flex-1 overflow-x-hidden">{denied ?? children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden">{denied ?? children}</main>
       </div>
     </div>
   );
