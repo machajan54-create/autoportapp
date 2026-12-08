@@ -53,6 +53,7 @@ import { Route as ApiPublicCronBackupRouteImport } from './routes/api/public/cro
 import { Route as ApiPublicCronCleaningRemindersRouteImport } from './routes/api/public/cron/cleaning-reminders'
 import { Route as ApiPublicCronFollowupRemindersRouteImport } from './routes/api/public/cron/followup-reminders'
 import { Route as ApiPublicCronGithubSnapshotRouteImport } from './routes/api/public/cron/github-snapshot'
+import { Route as ApiPublicCronSeznamInboxRouteImport } from './routes/api/public/cron/seznam-inbox'
 import { Route as ApiPublicCronTaskDailyDigestRouteImport } from './routes/api/public/cron/task-daily-digest'
 import { Route as ApiPublicCronTaskRemindersRouteImport } from './routes/api/public/cron/task-reminders'
 import { Route as ApiPublicHooksWashRemindersRouteImport } from './routes/api/public/hooks/wash-reminders'
@@ -296,6 +297,12 @@ const ApiPublicCronGithubSnapshotRoute =
     path: '/api/public/cron/github-snapshot',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCronSeznamInboxRoute =
+  ApiPublicCronSeznamInboxRouteImport.update({
+    id: '/api/public/cron/seznam-inbox',
+    path: '/api/public/cron/seznam-inbox',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronTaskDailyDigestRoute =
   ApiPublicCronTaskDailyDigestRouteImport.update({
     id: '/api/public/cron/task-daily-digest',
@@ -381,6 +388,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
+  '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
   '/api/public/cron/task-daily-digest': typeof ApiPublicCronTaskDailyDigestRoute
   '/api/public/cron/task-reminders': typeof ApiPublicCronTaskRemindersRoute
   '/api/public/hooks/wash-reminders': typeof ApiPublicHooksWashRemindersRoute
@@ -433,6 +441,7 @@ export interface FileRoutesByTo {
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
+  '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
   '/api/public/cron/task-daily-digest': typeof ApiPublicCronTaskDailyDigestRoute
   '/api/public/cron/task-reminders': typeof ApiPublicCronTaskRemindersRoute
   '/api/public/hooks/wash-reminders': typeof ApiPublicHooksWashRemindersRoute
@@ -487,6 +496,7 @@ export interface FileRoutesById {
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
+  '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
   '/api/public/cron/task-daily-digest': typeof ApiPublicCronTaskDailyDigestRoute
   '/api/public/cron/task-reminders': typeof ApiPublicCronTaskRemindersRoute
   '/api/public/hooks/wash-reminders': typeof ApiPublicHooksWashRemindersRoute
@@ -541,6 +551,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
+    | '/api/public/cron/seznam-inbox'
     | '/api/public/cron/task-daily-digest'
     | '/api/public/cron/task-reminders'
     | '/api/public/hooks/wash-reminders'
@@ -593,6 +604,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
+    | '/api/public/cron/seznam-inbox'
     | '/api/public/cron/task-daily-digest'
     | '/api/public/cron/task-reminders'
     | '/api/public/hooks/wash-reminders'
@@ -646,6 +658,7 @@ export interface FileRouteTypes {
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
+    | '/api/public/cron/seznam-inbox'
     | '/api/public/cron/task-daily-digest'
     | '/api/public/cron/task-reminders'
     | '/api/public/hooks/wash-reminders'
@@ -676,6 +689,7 @@ export interface RootRouteChildren {
   ApiPublicCronCleaningRemindersRoute: typeof ApiPublicCronCleaningRemindersRoute
   ApiPublicCronFollowupRemindersRoute: typeof ApiPublicCronFollowupRemindersRoute
   ApiPublicCronGithubSnapshotRoute: typeof ApiPublicCronGithubSnapshotRoute
+  ApiPublicCronSeznamInboxRoute: typeof ApiPublicCronSeznamInboxRoute
   ApiPublicCronTaskDailyDigestRoute: typeof ApiPublicCronTaskDailyDigestRoute
   ApiPublicCronTaskRemindersRoute: typeof ApiPublicCronTaskRemindersRoute
   ApiPublicHooksWashRemindersRoute: typeof ApiPublicHooksWashRemindersRoute
@@ -995,6 +1009,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronGithubSnapshotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/seznam-inbox': {
+      id: '/api/public/cron/seznam-inbox'
+      path: '/api/public/cron/seznam-inbox'
+      fullPath: '/api/public/cron/seznam-inbox'
+      preLoaderRoute: typeof ApiPublicCronSeznamInboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/task-daily-digest': {
       id: '/api/public/cron/task-daily-digest'
       path: '/api/public/cron/task-daily-digest'
@@ -1126,6 +1147,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCronCleaningRemindersRoute: ApiPublicCronCleaningRemindersRoute,
   ApiPublicCronFollowupRemindersRoute: ApiPublicCronFollowupRemindersRoute,
   ApiPublicCronGithubSnapshotRoute: ApiPublicCronGithubSnapshotRoute,
+  ApiPublicCronSeznamInboxRoute: ApiPublicCronSeznamInboxRoute,
   ApiPublicCronTaskDailyDigestRoute: ApiPublicCronTaskDailyDigestRoute,
   ApiPublicCronTaskRemindersRoute: ApiPublicCronTaskRemindersRoute,
   ApiPublicHooksWashRemindersRoute: ApiPublicHooksWashRemindersRoute,
