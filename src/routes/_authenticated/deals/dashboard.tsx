@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowLeft, Car, CalendarClock, AlarmClock, Trophy, TrendingUp, Sparkles } from "lucide-react";
 import { AdminShell } from "@/components/AdminShell";
+import { DealSummary } from "@/components/DealSummary";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { listDeals, DEAL_STAGES, DEAL_STAGE_LABEL, DEAL_TYPE_LABEL } from "@/lib/deals.functions";
@@ -54,7 +55,7 @@ function Bar({ value, max }: { value: number; max: number }) {
 
 function DealsDashboard() {
   const { data } = useSuspenseQuery(opts);
-  const allRows = (data?.rows ?? []) as unknown as DealStatRow[];
+  const allRows = (data?.rows ?? []) as unknown as (DealStatRow & { ai_summary: string | null })[];
   const [owner, setOwner] = useState("all");
   const [period, setPeriod] = useState("all");
   const owners = useMemo(
@@ -182,6 +183,7 @@ function DealsDashboard() {
                     <div className="text-xs text-muted-foreground">
                       {r.owner_name || "Nepřiřazeno"} · {DEAL_STAGE_LABEL[r.stage]}
                     </div>
+                    <DealSummary deal={r} />
                   </div>
                   <div className="flex flex-wrap justify-end gap-1">
                     {reasons.map((x) => (
@@ -193,6 +195,28 @@ function DealsDashboard() {
             </ul>
           )}
         </Card>
+
+        <section className="border-t border-border pt-4" aria-labelledby="deal-summaries-heading">
+          <h2 id="deal-summaries-heading" className="mb-3 font-semibold">Shrnutí obchodních případů ({rows.length})</h2>
+          {rows.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Žádné případy pro vybrané filtry.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {rows.map((r) => (
+                <li key={r.id} className="py-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="break-words text-sm font-medium">{r.vehicle || r.title} – {r.client_name || "bez jména"}</h3>
+                      <p className="text-xs text-muted-foreground">{r.owner_name || "Nepřiřazeno"}</p>
+                    </div>
+                    <Badge variant="secondary">{DEAL_STAGE_LABEL[r.stage]}</Badge>
+                  </div>
+                  <DealSummary deal={r} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card className="p-4">
