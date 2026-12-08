@@ -60,5 +60,7 @@ export async function processInboundMail(mail: InboundEmail, inboxEmail?: string
   if (error) return { status: "error", reason: error.message };
   const { summarizeDealById } = await import("@/lib/deal-summary.server");
   await summarizeDealById(row.id);
+  const { notifyManagersOfNewDeals } = await import("@/lib/deal-manager-email.server");
+  await notifyManagersOfNewDeals([row.id]);
   return { status: "created", id: row.id };
 }

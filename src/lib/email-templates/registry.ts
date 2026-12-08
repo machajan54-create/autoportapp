@@ -20,6 +20,11 @@ import { template as washReminder } from "./wash-reminder";
 import { template as defectNotification } from "./defect-notification";
 import { template as absenceNotification } from "./absence-notification";
 import { template as cleaningDaily } from "./cleaning-daily";
+import { template as dealNewCase } from "./deal-new-case";
+import { template as dealSalesReport } from "./deal-sales-report";
+import { template as dealLeadershipReport } from "./deal-leadership-report";
+import { template as dealSalesAttention } from "./deal-sales-attention";
+import { template as dealLeadershipAttention } from "./deal-leadership-attention";
 
 export interface TemplateEntry {
   component: ComponentType<any>;
@@ -60,4 +65,9 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   "defect-notification": defectNotification,
   "absence-notification": absenceNotification,
   "cleaning-daily": cleaningDaily,
+  "deal-new-case": dealNewCase,
+  "deal-sales-report": dealSalesReport,
+  "deal-leadership-report": dealLeadershipReport,
+  "deal-sales-attention": dealSalesAttention,
+  "deal-leadership-attention": dealLeadershipAttention,
 };

@@ -51,6 +51,8 @@ import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/e
 import { Route as WashRespondActionTokenRouteImport } from './routes/wash-respond.$action.$token'
 import { Route as ApiPublicCronBackupRouteImport } from './routes/api/public/cron/backup'
 import { Route as ApiPublicCronCleaningRemindersRouteImport } from './routes/api/public/cron/cleaning-reminders'
+import { Route as ApiPublicCronDealLeadershipReportsRouteImport } from './routes/api/public/cron/deal-leadership-reports'
+import { Route as ApiPublicCronDealSalesReportsRouteImport } from './routes/api/public/cron/deal-sales-reports'
 import { Route as ApiPublicCronFollowupRemindersRouteImport } from './routes/api/public/cron/followup-reminders'
 import { Route as ApiPublicCronGithubSnapshotRouteImport } from './routes/api/public/cron/github-snapshot'
 import { Route as ApiPublicCronSeznamInboxRouteImport } from './routes/api/public/cron/seznam-inbox'
@@ -285,6 +287,18 @@ const ApiPublicCronCleaningRemindersRoute =
     path: '/api/public/cron/cleaning-reminders',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCronDealLeadershipReportsRoute =
+  ApiPublicCronDealLeadershipReportsRouteImport.update({
+    id: '/api/public/cron/deal-leadership-reports',
+    path: '/api/public/cron/deal-leadership-reports',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCronDealSalesReportsRoute =
+  ApiPublicCronDealSalesReportsRouteImport.update({
+    id: '/api/public/cron/deal-sales-reports',
+    path: '/api/public/cron/deal-sales-reports',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronFollowupRemindersRoute =
   ApiPublicCronFollowupRemindersRouteImport.update({
     id: '/api/public/cron/followup-reminders',
@@ -386,6 +400,8 @@ export interface FileRoutesByFullPath {
   '/zavady/': typeof AuthenticatedZavadyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
+  '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
+  '/api/public/cron/deal-sales-reports': typeof ApiPublicCronDealSalesReportsRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
   '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
@@ -439,6 +455,8 @@ export interface FileRoutesByTo {
   '/zavady': typeof AuthenticatedZavadyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
+  '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
+  '/api/public/cron/deal-sales-reports': typeof ApiPublicCronDealSalesReportsRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
   '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
@@ -494,6 +512,8 @@ export interface FileRoutesById {
   '/_authenticated/zavady/': typeof AuthenticatedZavadyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
+  '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
+  '/api/public/cron/deal-sales-reports': typeof ApiPublicCronDealSalesReportsRoute
   '/api/public/cron/followup-reminders': typeof ApiPublicCronFollowupRemindersRoute
   '/api/public/cron/github-snapshot': typeof ApiPublicCronGithubSnapshotRoute
   '/api/public/cron/seznam-inbox': typeof ApiPublicCronSeznamInboxRoute
@@ -549,6 +569,8 @@ export interface FileRouteTypes {
     | '/zavady/'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
+    | '/api/public/cron/deal-leadership-reports'
+    | '/api/public/cron/deal-sales-reports'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
     | '/api/public/cron/seznam-inbox'
@@ -602,6 +624,8 @@ export interface FileRouteTypes {
     | '/zavady'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
+    | '/api/public/cron/deal-leadership-reports'
+    | '/api/public/cron/deal-sales-reports'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
     | '/api/public/cron/seznam-inbox'
@@ -656,6 +680,8 @@ export interface FileRouteTypes {
     | '/_authenticated/zavady/'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
+    | '/api/public/cron/deal-leadership-reports'
+    | '/api/public/cron/deal-sales-reports'
     | '/api/public/cron/followup-reminders'
     | '/api/public/cron/github-snapshot'
     | '/api/public/cron/seznam-inbox'
@@ -687,6 +713,8 @@ export interface RootRouteChildren {
   WashRespondActionTokenRoute: typeof WashRespondActionTokenRoute
   ApiPublicCronBackupRoute: typeof ApiPublicCronBackupRoute
   ApiPublicCronCleaningRemindersRoute: typeof ApiPublicCronCleaningRemindersRoute
+  ApiPublicCronDealLeadershipReportsRoute: typeof ApiPublicCronDealLeadershipReportsRoute
+  ApiPublicCronDealSalesReportsRoute: typeof ApiPublicCronDealSalesReportsRoute
   ApiPublicCronFollowupRemindersRoute: typeof ApiPublicCronFollowupRemindersRoute
   ApiPublicCronGithubSnapshotRoute: typeof ApiPublicCronGithubSnapshotRoute
   ApiPublicCronSeznamInboxRoute: typeof ApiPublicCronSeznamInboxRoute
@@ -995,6 +1023,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronCleaningRemindersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/deal-leadership-reports': {
+      id: '/api/public/cron/deal-leadership-reports'
+      path: '/api/public/cron/deal-leadership-reports'
+      fullPath: '/api/public/cron/deal-leadership-reports'
+      preLoaderRoute: typeof ApiPublicCronDealLeadershipReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cron/deal-sales-reports': {
+      id: '/api/public/cron/deal-sales-reports'
+      path: '/api/public/cron/deal-sales-reports'
+      fullPath: '/api/public/cron/deal-sales-reports'
+      preLoaderRoute: typeof ApiPublicCronDealSalesReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/followup-reminders': {
       id: '/api/public/cron/followup-reminders'
       path: '/api/public/cron/followup-reminders'
@@ -1145,6 +1187,9 @@ const rootRouteChildren: RootRouteChildren = {
   WashRespondActionTokenRoute: WashRespondActionTokenRoute,
   ApiPublicCronBackupRoute: ApiPublicCronBackupRoute,
   ApiPublicCronCleaningRemindersRoute: ApiPublicCronCleaningRemindersRoute,
+  ApiPublicCronDealLeadershipReportsRoute:
+    ApiPublicCronDealLeadershipReportsRoute,
+  ApiPublicCronDealSalesReportsRoute: ApiPublicCronDealSalesReportsRoute,
   ApiPublicCronFollowupRemindersRoute: ApiPublicCronFollowupRemindersRoute,
   ApiPublicCronGithubSnapshotRoute: ApiPublicCronGithubSnapshotRoute,
   ApiPublicCronSeznamInboxRoute: ApiPublicCronSeznamInboxRoute,

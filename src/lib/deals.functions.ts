@@ -149,6 +149,8 @@ export const createDeal = createServerFn({ method: "POST" })
       .select("id")
       .single();
     if (error) throw new Error(error.message);
+    const { notifyManagersOfNewDeals } = await import("@/lib/deal-manager-email.server");
+    await notifyManagersOfNewDeals([row.id]);
     return { id: row.id };
   });
 
@@ -248,8 +250,10 @@ export const importDeals = createServerFn({ method: "POST" })
       owner_id: userId,
       owner_name,
     }));
-    const { error } = await supabase.from("deals").insert(payload as never);
+    const { data: created, error } = await supabase.from("deals").insert(payload as never).select("id");
     if (error) throw new Error(error.message);
+    const { notifyManagersOfNewDeals } = await import("@/lib/deal-manager-email.server");
+    await notifyManagersOfNewDeals((created ?? []).map((deal) => deal.id));
     return { ok: true, count: payload.length };
   });
 
