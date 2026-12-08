@@ -1,4 +1,6 @@
 # Architecture rules
+- Access helper functions bind ordinary callers to their own identity while retaining administrator/service checks; department-head checks bind the head argument to the caller so existing approval triggers remain functional.
+- Vehicle purchase reads use read_vykupy_scoped with an external allowlist; base-table policies exclude external-only accounts, whose writes use save_external_vykup_pricing restricted to assigned rows and pricing fields.
 - Legacy public demo entry points must fail closed without privileged imports; disable the legacy Auth account through the Admin API and remove its roles/modules so existing published callers cannot regain usable access.
 - CSV exports share safeCsvCell to neutralize spreadsheet formulas; signature events require a returned authorized mutation row so denied writes cannot create privileged side effects.
 - Extend the existing evidence module for handover planning; preserve washing assignments, retain ambiguous source dates as text, and deduplicate imports by normalized VIS before order number so existing records are not overwritten.

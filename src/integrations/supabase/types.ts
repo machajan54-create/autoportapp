@@ -2624,12 +2624,25 @@ export type Database = {
         Args: { _head: string; _requester: string }
         Returns: boolean
       }
+      is_external_vykup_user: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_task_participant: {
         Args: { _task_id: string; _uid: string }
         Returns: boolean
       }
       next_demo_invoice_number: {
         Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      read_vykupy_scoped: { Args: { _id?: string }; Returns: Json[] }
+      save_external_vykup_pricing: {
+        Args: { _amount: number; _at: string; _by: string; _id: string }
+        Returns: string
+      }
+      save_external_vykup_pricing_input: {
+        Args: { _id: string; _values: Json }
         Returns: string
       }
       set_employee_pin: {

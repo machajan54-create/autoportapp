@@ -102,25 +102,33 @@ export const stavBadge: Record<string, string> = {
 };
 
 export async function listVykupy(): Promise<Vykup[]> {
-  const { data, error } = await supabase
-    .from("vykupy" as never)
-    .select("*")
-    .order("created_at", { ascending: false });
+  const { data, error } = await supabase.rpc("read_vykupy_scoped", {});
   if (error) throw error;
   return (data ?? []) as unknown as Vykup[];
 }
 
 export async function getVykup(id: string): Promise<Vykup | null> {
-  const { data, error } = await supabase
-    .from("vykupy" as never)
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+  const { data, error } = await supabase.rpc("read_vykupy_scoped", { _id: id });
   if (error) throw error;
-  return (data as unknown as Vykup) ?? null;
+  return (data?.[0] as unknown as Vykup) ?? null;
 }
 
 export async function upsertVykup(v: Partial<Vykup> & { id?: string }) {
+  const { data: externalOnly, error: accessError } = await supabase.rpc("is_external_vykup_user");
+  if (accessError) throw accessError;
+  if (externalOnly) {
+    if (!v.id) throw new Error("Nemáte oprávnění vytvořit nový výkup.");
+    const { data, error } = await supabase.rpc("save_external_vykup_pricing_input", {
+      _id: v.id,
+      _values: {
+        external_priced_by: v.external_priced_by ?? "",
+        external_priced_amount: v.external_priced_amount ?? null,
+        external_priced_at: v.external_priced_at ?? null,
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
   if (v.id) {
     const { id, created_at: _c, ...rest } = v;
     const { error } = await supabase

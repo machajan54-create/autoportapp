@@ -1,7 +1,9 @@
 # Roadmap
+- [x] Opravit 6 dalších vybraných nálezů: 4 ochrany dotazů na cizí oprávnění a 2 úniky interních částek externího nacenění; skutečné testy rolí a uložení ceny přes stránku prošly.
+- [ ] Další rizikové změny: příjemci dokumentů, formáty veřejných příloh a délka sdílených odkazů čekají na potvrzení. Výběr příjemce absence uživatel potvrdil zachovat; TV a sdílené funkce neměnit.
 - [x] Opravit 12 z vybraných bezpečnostních nálezů: podvržení schválení při založení, exporty, zpracování e-mailů, podpisové události a hledání v auditu; ověřeno testy a čtyřmi skutečnými pokusy zaměstnance.
 - [x] Vypnout veřejné administrátorské demo: blokace účtu, změna hesla, odebrání rolí a modulů, odmítnutí původní funkce; zachovat veřejnou showroomovou TV.
-- [ ] Zbývajících 36 vybraných nálezů: čekají na potvrzení změn přístupů, veřejných odkazů a pravidel odesílání; žádný nebyl ignorován.
+- [ ] Zbývajících 30 vybraných nálezů ponecháno aktivních: část odpovídá potvrzeným pravidlům (starší vlastní/přidělené záznamy a schvalování přidělenými pracovníky), ostatní zasahují do sdílení nebo čekají na potvrzení; žádný nebyl ignorován.
 - [x] Rozšířit Evidenci zakázek na plán předávání podle přiložené tabulky, včetně montáží, úprav a importu; ověřeno ukládání a opětovné načtení.
 - [x] Přenést 44 unikátních zakázek s termíny roku 2026 (potvrzeno uživatelem); existující záznamy zachovány, dvě duplicity vynechány.
 - [x] E-mailová upozornění na nové případy a případy k řešení.

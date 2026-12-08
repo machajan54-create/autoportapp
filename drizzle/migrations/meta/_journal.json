@@ -78,6 +78,27 @@
       "when": 1796755436094,
       "tag": "0010_guard_initial_approval_states",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796756598338,
+      "tag": "0011_scope_access_helper_queries",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796756694059,
+      "tag": "0012_protect_external_vykup_finances",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796756731879,
+      "tag": "0013_nullable_external_pricing_input",
+      "breakpoints": true
     }
   ]
 }
