@@ -7,18 +7,23 @@ import { Label } from "@/components/ui/label";
 import autoportLogo from "@/assets/autoport-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyAccess } from "@/lib/claims.functions";
-import { ensureDemoUser } from "@/lib/demo.functions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Přihlášení" }] }),
+  head: () => ({ meta: [
+    { title: "Přihlášení | Autoport APP" },
+    { name: "description", content: "Přihlášení zaměstnanců do interního systému Autoport APP." },
+    { property: "og:title", content: "Přihlášení | Autoport APP" },
+    { property: "og:description", content: "Přihlášení zaměstnanců do interního systému Autoport APP." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
   const fetchAccess = useServerFn(getMyAccess);
-  const ensureDemo = useServerFn(ensureDemoUser);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -73,28 +78,6 @@ function AuthPage() {
     toast.success("Pokud účet existuje, odeslali jsme e-mail s instrukcemi.");
     setResetMode(false);
     setResetEmail("");
-  }
-
-  async function demoLogin() {
-    setBusy(true);
-    try {
-      const { email: demoEmail, password: demoPassword } = await ensureDemo({});
-      const { error } = await supabase.auth.signInWithPassword({
-        email: demoEmail,
-        password: demoPassword,
-      });
-      if (error) throw error;
-      try {
-        const acc = await fetchAccess({});
-        navigate({ to: acc.isAdmin ? "/dashboard" : "/admin" });
-      } catch {
-        navigate({ to: "/admin" });
-      }
-    } catch (e) {
-      toast.error((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
   }
 
   return (

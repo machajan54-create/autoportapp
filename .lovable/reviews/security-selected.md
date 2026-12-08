@@ -1,13 +1,14 @@
 # Vybrané bezpečnostní nálezy
 
-## Opraveno: 12
+## Opraveno: 14
+- Dvě možnosti veřejného administrátorského demo přístupu: účet zablokován, heslo změněno, role a moduly odebrány; původní veřejná funkce pouze odmítá požadavek. Showroomová TV beze změn, bez přihlášení.
 - Čtyři možnosti podvržení schválení při založení nákupu, dodavatele, absence a docházky. Skutečný test běžného zaměstnance odmítl schválené záznamy a povolil běžné žádosti.
 - Čtyři nebezpečné exporty: archivovaná docházka, mzdové výkazy, zakázky a kniha jízd. Text nezačne být vykonávaným vzorcem a zůstane uvnitř správné buňky.
 - Příjem e-mailů: omezená délka adres a zpracování bez problematického vzoru.
 - Dvě podpisové události: nepovolená změna objednávky už nevytvoří událost o vložení nebo odstranění podpisu.
 - Hledání v auditu: text hledání nemůže přidávat další podmínky.
 
-## Zbývá: 38
+## Zbývá: 36
 Všechny zbývající nálezy zůstávají aktivní. Žádný nález nebyl ignorován. Nejsou označené jako opravené.
 
 | Oblast | Počet | Co je potřeba potvrdit nebo zachovat |
@@ -18,7 +19,6 @@ Všechny zbývající nálezy zůstávají aktivní. Žádný nález nebyl ignor
 | Příjemci dokumentů, podpisů a absencí | 4 | Omezení příjemců a úprav zákaznických e-mailů může změnit běžné předávání dokumentů. |
 | Dočasné odkazy na soubory | 3 | Změna délky nebo nahrazení sdílených odkazů ovlivní zákaznické dokumenty. |
 | Externí nacenění | 2 | Oddělit interní ceny od externího přístupu při zachování údajů potřebných pro nacenění. |
-| Veřejné demo s administrátorskými právy | 2 | Vypnout tuto možnost a zneplatnit existující demo přístup; samotná změna tlačítka nestačí. |
 | TV odkaz | 1 | Zachovat showroomovou TV bez přihlášení; chránit vydání tajného odkazu, ale vyřešit současnou veřejnou vstupní stránku. |
 | Veřejný seznam směn | 1 | Zachovat funkční přihlášení docházky pomocí PIN při omezení veřejných údajů. |
 | Nahrávání příloh zákazníkem | 1 | Potvrdit povolené formáty před omezením současné podpory souborů. |

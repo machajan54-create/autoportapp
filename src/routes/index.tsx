@@ -18,6 +18,10 @@ export const Route = createFileRoute("/")({
         content:
           "Přihlášení do interního systému Autoport APP. Správa pojistných událostí a výkupů.",
       },
+      { property: "og:title", content: "Autoport APP — Přihlášení" },
+      { property: "og:description", content: "Přihlášení do interního systému Autoport APP. Správa pojistných událostí a výkupů." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: IndexAuthPage,
