@@ -1,4 +1,7 @@
 export type DealStatRow = {
+  id?: string;
+  title?: string;
+  client_name?: string | null;
   stage: string;
   vehicle: string | null;
   deal_type?: string | null;
@@ -70,4 +73,43 @@ export function computeDealStats(rows: DealStatRow[], now: Date = new Date()) {
       ([k]) => k !== "",
     ),
   };
+}
+
+export const STALE_DAYS = 14;
+
+export type AttentionReason = "overdue" | "stale" | "no_followup";
+export const ATTENTION_LABEL: Record<AttentionReason, string> = {
+  overdue: "Follow-up po termínu",
+  stale: `Beze změny déle než ${STALE_DAYS} dní`,
+  no_followup: "Bez naplánovaného follow-upu",
+};
+
+/** Důvody, proč otevřený případ potřebuje pozornost vedoucího. Uzavřené případy nikdy. */
+export function attentionReasons(r: DealStatRow, now: Date = new Date()): AttentionReason[] {
+  if (r.stage === "won" || r.stage === "lost") return [];
+  const out: AttentionReason[] = [];
+  const nowMs = now.getTime();
+  const fu = r.follow_up_at ? new Date(r.follow_up_at).getTime() : NaN;
+  if (Number.isFinite(fu) && fu < nowMs) out.push("overdue");
+  if (!r.follow_up_at) out.push("no_followup");
+  const since = new Date(r.stage_changed_at ?? r.created_at).getTime();
+  if (nowMs - since > STALE_DAYS * 86400_000) out.push("stale");
+  return out;
+}
+
+export function ownerControl(rows: DealStatRow[], now: Date = new Date()) {
+  const m = new Map<string, { open: number; won: number; lost: number; overdue: number; stale: number; noFollowUp: number }>();
+  for (const r of rows) {
+    const k = r.owner_name || "Nepřiřazeno";
+    const e = m.get(k) ?? { open: 0, won: 0, lost: 0, overdue: 0, stale: 0, noFollowUp: 0 };
+    if (r.stage === "won") e.won++;
+    else if (r.stage === "lost") e.lost++;
+    else e.open++;
+    const a = attentionReasons(r, now);
+    if (a.includes("overdue")) e.overdue++;
+    if (a.includes("stale")) e.stale++;
+    if (a.includes("no_followup")) e.noFollowUp++;
+    m.set(k, e);
+  }
+  return [...m.entries()].sort((a, b) => b[1].overdue + b[1].stale - (a[1].overdue + a[1].stale));
 }

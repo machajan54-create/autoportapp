@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowLeft, Car, CalendarClock, AlarmClock, Trophy, TrendingUp, Sparkles } from "lucide-react";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { listDeals, DEAL_STAGES, DEAL_STAGE_LABEL, DEAL_TYPE_LABEL } from "@/lib/deals.functions";
-import { computeDealStats, type DealStatRow } from "@/lib/deals-stats";
+import { computeDealStats, attentionReasons, ownerControl, ATTENTION_LABEL, type DealStatRow } from "@/lib/deals-stats";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const opts = queryOptions({ queryKey: ["deals"], queryFn: () => listDeals({}) });
 
@@ -52,8 +54,33 @@ function Bar({ value, max }: { value: number; max: number }) {
 
 function DealsDashboard() {
   const { data } = useSuspenseQuery(opts);
-  const rows = (data?.rows ?? []) as unknown as DealStatRow[];
+  const allRows = (data?.rows ?? []) as unknown as DealStatRow[];
+  const [owner, setOwner] = useState("all");
+  const [period, setPeriod] = useState("all");
+  const owners = useMemo(
+    () => [...new Set(allRows.map((r) => r.owner_name || "Nepřiřazeno"))].sort((a, b) => a.localeCompare(b, "cs")),
+    [allRows],
+  );
+  const rows = useMemo(() => {
+    const days = period === "30" ? 30 : period === "90" ? 90 : period === "365" ? 365 : 0;
+    const from = days ? Date.now() - days * 86400_000 : 0;
+    return allRows.filter(
+      (r) =>
+        (owner === "all" || (r.owner_name || "Nepřiřazeno") === owner) &&
+        (!from || new Date(r.created_at).getTime() >= from || (r.stage !== "won" && r.stage !== "lost")),
+    );
+  }, [allRows, owner, period]);
   const s = useMemo(() => computeDealStats(rows), [rows]);
+  const control = useMemo(() => ownerControl(rows), [rows]);
+  const attention = useMemo(
+    () =>
+      rows
+        .map((r) => ({ r, reasons: attentionReasons(r) }))
+        .filter((x) => x.reasons.length > 0)
+        .sort((a, b) => b.reasons.length - a.reasons.length)
+        .slice(0, 30),
+    [rows],
+  );
   const stageMap = new Map(s.byStage);
   const maxStage = Math.max(1, ...s.byStage.map(([, n]) => n));
   const maxVehicle = Math.max(1, ...s.byVehicle.map(([, v]) => v.open + v.won + v.lost));
@@ -73,6 +100,31 @@ function DealsDashboard() {
           </Button>
         </div>
 
+        <div className="flex flex-wrap gap-2">
+          <Select value={owner} onValueChange={setOwner}>
+            <SelectTrigger className="w-[200px]" aria-label="Prodejce">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Všichni prodejci</SelectItem>
+              {owners.map((o) => (
+                <SelectItem key={o} value={o}>{o}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={period} onValueChange={setPeriod}>
+            <SelectTrigger className="w-[200px]" aria-label="Období">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Celé období</SelectItem>
+              <SelectItem value="30">Posledních 30 dní</SelectItem>
+              <SelectItem value="90">Posledních 90 dní</SelectItem>
+              <SelectItem value="365">Poslední rok</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
         <div className="grid gap-3 grid-cols-2 lg:grid-cols-6">
           <Kpi icon={Car} label="Otevřené případy" value={s.open} />
           <Kpi icon={Sparkles} label="Nové tento měsíc" value={s.newThisMonth} />
@@ -81,6 +133,66 @@ function DealsDashboard() {
           <Kpi icon={CalendarClock} label="Zkušební jízdy (7 dní)" value={s.testDrivesNext7} />
           <Kpi icon={AlarmClock} label="Follow-up po termínu" value={s.overdueFollowUps} tone={s.overdueFollowUps ? "text-destructive" : ""} />
         </div>
+
+        <Card className="p-4">
+          <h2 className="mb-1 font-semibold">Kontrola prodejců</h2>
+          <p className="mb-3 text-xs text-muted-foreground">
+            Kolik otevřených případů má každý prodejce zanedbaných. Čím víc, tím výš v tabulce.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead className="text-xs text-muted-foreground">
+                <tr>
+                  <th className="text-left font-normal">Prodejce</th>
+                  <th className="text-right font-normal">Otevřené</th>
+                  <th className="text-right font-normal">Po termínu</th>
+                  <th className="text-right font-normal">Zaseklé 14+ dní</th>
+                  <th className="text-right font-normal">Bez follow-upu</th>
+                  <th className="text-right font-normal">Prodáno</th>
+                  <th className="text-right font-normal">Úspěšnost</th>
+                </tr>
+              </thead>
+              <tbody>
+                {control.map(([o, c]) => (
+                  <tr key={o} className="border-t border-border">
+                    <td className="py-1.5 font-medium">{o}</td>
+                    <td className="text-right">{c.open}</td>
+                    <td className={`text-right ${c.overdue ? "font-semibold text-destructive" : ""}`}>{c.overdue}</td>
+                    <td className={`text-right ${c.stale ? "font-semibold text-amber-700" : ""}`}>{c.stale}</td>
+                    <td className="text-right text-muted-foreground">{c.noFollowUp}</td>
+                    <td className="text-right text-emerald-700">{c.won}</td>
+                    <td className="text-right">{c.won + c.lost ? `${Math.round((c.won / (c.won + c.lost)) * 100)} %` : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <h2 className="mb-3 font-semibold">Případy k řešení ({attention.length})</h2>
+          {attention.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Všechny otevřené případy jsou v pořádku.</p>
+          ) : (
+            <ul className="divide-y divide-border text-sm">
+              {attention.map(({ r, reasons }) => (
+                <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 py-2 sm:flex sm:items-center">
+                  <div className="min-w-0 sm:flex-1">
+                    <div className="truncate font-medium">{r.vehicle || r.title} – {r.client_name || "bez jména"}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {r.owner_name || "Nepřiřazeno"} · {DEAL_STAGE_LABEL[r.stage]}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap justify-end gap-1">
+                    {reasons.map((x) => (
+                      <Badge key={x} variant={x === "overdue" ? "destructive" : "secondary"}>{ATTENTION_LABEL[x]}</Badge>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card className="p-4">

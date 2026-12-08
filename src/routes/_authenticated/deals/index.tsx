@@ -50,6 +50,7 @@ import {
   DEAL_FINANCING_LABEL,
 } from "@/lib/deals.functions";
 import { cn } from "@/lib/utils";
+import { attentionReasons, ATTENTION_LABEL } from "@/lib/deals-stats";
 
 const dealsListOptions = queryOptions({
   queryKey: ["deals"],
@@ -162,9 +163,21 @@ function DealsPage() {
   >([]);
   const [historyLoading, setHistoryLoading] = useState(false);
 
+  const [ownerFilter, setOwnerFilter] = useState("all");
+  const [onlyAttention, setOnlyAttention] = useState(false);
+  const owners = useMemo(
+    () => [...new Set(rows.map((r) => r.owner_name || "Nepřiřazeno"))].sort((a, b) => a.localeCompare(b, "cs")),
+    [rows],
+  );
   const filtered = useMemo(
-    () => (filter === "all" ? rows : rows.filter((r) => r.stage === filter)),
-    [rows, filter],
+    () =>
+      rows.filter(
+        (r) =>
+          (filter === "all" || r.stage === filter) &&
+          (ownerFilter === "all" || (r.owner_name || "Nepřiřazeno") === ownerFilter) &&
+          (!onlyAttention || attentionReasons(r as never).length > 0),
+      ),
+    [rows, filter, ownerFilter, onlyAttention],
   );
 
   const totals = useMemo(() => {
@@ -384,6 +397,22 @@ function DealsPage() {
             ))}
           </TabsList>
         </Tabs>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select value={ownerFilter} onValueChange={setOwnerFilter}>
+            <SelectTrigger className="w-[200px]" aria-label="Prodejce">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Všichni prodejci</SelectItem>
+              {owners.map((o) => (
+                <SelectItem key={o} value={o}>{o}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button variant={onlyAttention ? "default" : "outline"} size="sm" onClick={() => setOnlyAttention((v) => !v)}>
+            Jen případy k řešení
+          </Button>
+        </div>
 
         <Card className="overflow-hidden">
           <Table>
@@ -417,7 +446,16 @@ function DealsPage() {
                       {r.trade_in_vehicle ? ` · protiúčet: ${r.trade_in_vehicle}` : ""}
                     </div>
                   </TableCell>
-                  <TableCell>{r.client_name || "—"}</TableCell>
+                  <TableCell>
+                    {r.client_name || "—"}
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {attentionReasons(r as never).map((x) => (
+                        <Badge key={x} variant={x === "overdue" ? "destructive" : "secondary"} className="text-[10px]">
+                          {ATTENTION_LABEL[x]}
+                        </Badge>
+                      ))}
+                    </div>
+                  </TableCell>
                   <TableCell className="text-xs text-muted-foreground">
                     {r.contact || "—"}
                   </TableCell>
