@@ -35,6 +35,7 @@ Cíl: aplikace bude práci sama hlídat, připomínat a připravovat. Lidé jen 
 - Číslo verze 2.0.0 a jednorázové okno „Co je nového“.
 
 ## Co potřebuji od vás během práce
+- Poslat další Excely, které se teď používají. Podle nich plán doplním o propojení a import těchto agend.
 - Založit schránku na Seznam Profi a zadat její přihlašovací údaje (balík D).
 - Zveřejnit aplikaci, aby automatické e-maily a ranní plány běžely i v ostré verzi.
 
