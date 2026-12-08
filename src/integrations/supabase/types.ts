@@ -996,16 +996,21 @@ export type Database = {
           client_name: string | null
           contact: string | null
           created_at: string
+          deal_type: string
           expected_close_date: string | null
+          financing: string | null
           follow_up_at: string | null
           follow_up_notified_at: string | null
           id: string
+          lost_reason: string | null
           notes: string | null
           owner_id: string | null
           owner_name: string | null
           stage: string
           stage_changed_at: string
+          test_drive_at: string | null
           title: string
+          trade_in_vehicle: string | null
           updated_at: string
           value_czk: number | null
           vehicle: string | null
@@ -1015,16 +1020,21 @@ export type Database = {
           client_name?: string | null
           contact?: string | null
           created_at?: string
+          deal_type?: string
           expected_close_date?: string | null
+          financing?: string | null
           follow_up_at?: string | null
           follow_up_notified_at?: string | null
           id?: string
+          lost_reason?: string | null
           notes?: string | null
           owner_id?: string | null
           owner_name?: string | null
           stage?: string
           stage_changed_at?: string
+          test_drive_at?: string | null
           title: string
+          trade_in_vehicle?: string | null
           updated_at?: string
           value_czk?: number | null
           vehicle?: string | null
@@ -1033,16 +1043,21 @@ export type Database = {
           client_name?: string | null
           contact?: string | null
           created_at?: string
+          deal_type?: string
           expected_close_date?: string | null
+          financing?: string | null
           follow_up_at?: string | null
           follow_up_notified_at?: string | null
           id?: string
+          lost_reason?: string | null
           notes?: string | null
           owner_id?: string | null
           owner_name?: string | null
           stage?: string
           stage_changed_at?: string
+          test_drive_at?: string | null
           title?: string
+          trade_in_vehicle?: string | null
           updated_at?: string
           value_czk?: number | null
           vehicle?: string | null

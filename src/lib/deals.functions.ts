@@ -23,6 +23,20 @@ export const DEAL_VEHICLES = [
   "Citroën Jumper VU",
 ] as const;
 
+export const DEAL_TYPES = ["new", "used", "demo"] as const;
+export const DEAL_TYPE_LABEL: Record<string, string> = {
+  new: "Nový vůz",
+  used: "Ojetý vůz",
+  demo: "Předváděcí vůz",
+};
+export const DEAL_FINANCING = ["cash", "loan", "leasing", "operating_lease"] as const;
+export const DEAL_FINANCING_LABEL: Record<string, string> = {
+  cash: "Hotově / převodem",
+  loan: "Úvěr",
+  leasing: "Leasing",
+  operating_lease: "Operativní leasing",
+};
+
 const createInput = z.object({
   title: z.string().trim().min(1).max(200),
   client_name: z.string().trim().max(200).optional().nullable(),
@@ -36,6 +50,11 @@ const createInput = z.object({
     .optional()
     .nullable(),
   notes: z.string().trim().max(4000).optional().nullable(),
+  deal_type: z.enum(DEAL_TYPES).optional(),
+  test_drive_at: z.string().max(40).optional().nullable(),
+  trade_in_vehicle: z.string().trim().max(200).optional().nullable(),
+  financing: z.enum(DEAL_FINANCING).optional().nullable(),
+  lost_reason: z.string().trim().max(500).optional().nullable(),
   follow_up_at: z
     .string()
     .datetime({ offset: true })
@@ -119,6 +138,11 @@ export const createDeal = createServerFn({ method: "POST" })
         expected_close_date: data.expected_close_date || null,
         notes: data.notes || null,
         follow_up_at: data.follow_up_at || null,
+        deal_type: data.deal_type ?? "new",
+        test_drive_at: data.test_drive_at || null,
+        trade_in_vehicle: data.trade_in_vehicle || null,
+        financing: data.financing || null,
+        lost_reason: data.lost_reason || null,
         owner_id: userId,
         owner_name,
       })

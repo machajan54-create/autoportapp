@@ -43,6 +43,13 @@
       "when": 1794043345468,
       "tag": "0005_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796751738566,
+      "tag": "0006_deals_car_fields",
+      "breakpoints": true
     }
   ]
 }

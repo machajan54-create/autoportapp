@@ -34,6 +34,7 @@ import { Route as AuthenticatedAdminTemplatesRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminTvRouteImport } from './routes/_authenticated/admin/tv'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
 import { Route as AuthenticatedDealsIndexRouteImport } from './routes/_authenticated/deals/index'
+import { Route as AuthenticatedDealsDashboardRouteImport } from './routes/_authenticated/deals/dashboard'
 import { Route as AuthenticatedDemoOrdersIndexRouteImport } from './routes/_authenticated/demo-orders/index'
 import { Route as AuthenticatedDemoOrdersIdRouteImport } from './routes/_authenticated/demo-orders/$id'
 import { Route as AuthenticatedDochazkaIndexRouteImport } from './routes/_authenticated/dochazka/index'
@@ -188,6 +189,12 @@ const AuthenticatedDealsIndexRoute = AuthenticatedDealsIndexRouteImport.update({
   path: '/deals/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDealsDashboardRoute =
+  AuthenticatedDealsDashboardRouteImport.update({
+    id: '/deals/dashboard',
+    path: '/deals/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDemoOrdersIndexRoute =
   AuthenticatedDemoOrdersIndexRouteImport.update({
     id: '/demo-orders/',
@@ -353,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tv': typeof AuthenticatedAdminTvRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
@@ -404,6 +412,7 @@ export interface FileRoutesByTo {
   '/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/admin/tv': typeof AuthenticatedAdminTvRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
@@ -457,6 +466,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/templates': typeof AuthenticatedAdminTemplatesRoute
   '/_authenticated/admin/tv': typeof AuthenticatedAdminTvRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/_authenticated/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/_authenticated/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/_authenticated/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/admin/tv'
     | '/admin/users'
+    | '/deals/dashboard'
     | '/demo-orders/$id'
     | '/vykupy/$id'
     | '/vykupy/dashboard'
@@ -561,6 +572,7 @@ export interface FileRouteTypes {
     | '/admin/templates'
     | '/admin/tv'
     | '/admin/users'
+    | '/deals/dashboard'
     | '/demo-orders/$id'
     | '/vykupy/$id'
     | '/vykupy/dashboard'
@@ -613,6 +625,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/templates'
     | '/_authenticated/admin/tv'
     | '/_authenticated/admin/users'
+    | '/_authenticated/deals/dashboard'
     | '/_authenticated/demo-orders/$id'
     | '/_authenticated/vykupy/$id'
     | '/_authenticated/vykupy/dashboard'
@@ -849,6 +862,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDealsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/deals/dashboard': {
+      id: '/_authenticated/deals/dashboard'
+      path: '/deals/dashboard'
+      fullPath: '/deals/dashboard'
+      preLoaderRoute: typeof AuthenticatedDealsDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/demo-orders/': {
       id: '/_authenticated/demo-orders/'
       path: '/demo-orders'
@@ -1038,6 +1058,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminTemplatesRoute: typeof AuthenticatedAdminTemplatesRoute
   AuthenticatedAdminTvRoute: typeof AuthenticatedAdminTvRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedDealsDashboardRoute: typeof AuthenticatedDealsDashboardRoute
   AuthenticatedDemoOrdersIdRoute: typeof AuthenticatedDemoOrdersIdRoute
   AuthenticatedVykupyIdRoute: typeof AuthenticatedVykupyIdRoute
   AuthenticatedVykupyDashboardRoute: typeof AuthenticatedVykupyDashboardRoute
@@ -1064,6 +1085,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminTemplatesRoute: AuthenticatedAdminTemplatesRoute,
   AuthenticatedAdminTvRoute: AuthenticatedAdminTvRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
+  AuthenticatedDealsDashboardRoute: AuthenticatedDealsDashboardRoute,
   AuthenticatedDemoOrdersIdRoute: AuthenticatedDemoOrdersIdRoute,
   AuthenticatedVykupyIdRoute: AuthenticatedVykupyIdRoute,
   AuthenticatedVykupyDashboardRoute: AuthenticatedVykupyDashboardRoute,

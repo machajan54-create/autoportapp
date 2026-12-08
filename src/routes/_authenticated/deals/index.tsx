@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Briefcase, Plus, Pencil, Upload, History } from "lucide-react";
+import { Car, Plus, Pencil, Upload, History, LayoutDashboard } from "lucide-react";
 import { RequestDeleteButton } from "@/components/RequestDeleteButton";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
@@ -44,6 +44,10 @@ import {
   DEAL_STAGES,
   DEAL_STAGE_LABEL,
   DEAL_VEHICLES,
+  DEAL_TYPES,
+  DEAL_TYPE_LABEL,
+  DEAL_FINANCING,
+  DEAL_FINANCING_LABEL,
 } from "@/lib/deals.functions";
 import { cn } from "@/lib/utils";
 
@@ -53,6 +57,16 @@ const dealsListOptions = queryOptions({
 });
 
 export const Route = createFileRoute("/_authenticated/deals/")({
+  head: () => ({
+    meta: [
+      { title: "Obchodní případy – vozy | AUTOPORT" },
+      { name: "description", content: "Obchodní případy na prodej vozů: zájemci, zkušební jízdy, nabídky a follow-upy." },
+      { property: "og:title", content: "Obchodní případy – vozy | AUTOPORT" },
+      { property: "og:description", content: "Obchodní případy na prodej vozů." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(dealsListOptions),
   pendingComponent: () => (
     <div className="p-8 text-sm text-muted-foreground">Načítám případy…</div>
@@ -85,7 +99,20 @@ type DealRow = {
   notes: string | null;
   owner_name: string | null;
   created_at: string;
+  deal_type: string | null;
+  test_drive_at: string | null;
+  trade_in_vehicle: string | null;
+  financing: string | null;
+  lost_reason: string | null;
 };
+
+function toLocalInput(iso: string | null) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
 
 const emptyForm = {
   title: "",
@@ -96,18 +123,13 @@ const emptyForm = {
   stage: "lead" as (typeof DEAL_STAGES)[number],
   expected_close_date: "",
   notes: "",
+  deal_type: "new" as (typeof DEAL_TYPES)[number],
+  test_drive_at: "",
+  trade_in_vehicle: "",
+  financing: "",
+  lost_reason: "",
 };
 
-function formatCzk(v: number | string | null) {
-  if (v === null || v === "" || v === undefined) return "—";
-  const n = typeof v === "string" ? Number(v) : v;
-  if (!Number.isFinite(n)) return "—";
-  return new Intl.NumberFormat("cs-CZ", {
-    style: "currency",
-    currency: "CZK",
-    maximumFractionDigits: 0,
-  }).format(n);
-}
 
 function DealsPage() {
   const qc = useQueryClient();
@@ -148,8 +170,9 @@ function DealsPage() {
   const totals = useMemo(() => {
     const open = rows.filter((r) => r.stage !== "won" && r.stage !== "lost");
     const won = rows.filter((r) => r.stage === "won");
-    const sum = (xs: DealRow[]) => xs.reduce((acc, r) => acc + (Number(r.value_czk) || 0), 0);
-    return { openCount: open.length, openSum: sum(open), wonSum: sum(won) };
+    const now = Date.now();
+    const drives = rows.filter((r) => r.test_drive_at && new Date(r.test_drive_at).getTime() >= now).length;
+    return { openCount: open.length, wonCount: won.length, drives };
   }, [rows]);
 
   function openCreate() {
@@ -169,29 +192,39 @@ function DealsPage() {
       stage: (r.stage as (typeof DEAL_STAGES)[number]) ?? "lead",
       expected_close_date: r.expected_close_date ?? "",
       notes: r.notes ?? "",
+      deal_type: ((r.deal_type as (typeof DEAL_TYPES)[number]) ?? "new"),
+      test_drive_at: toLocalInput(r.test_drive_at),
+      trade_in_vehicle: r.trade_in_vehicle ?? "",
+      financing: r.financing ?? "",
+      lost_reason: r.lost_reason ?? "",
     });
     setOpen(true);
   }
 
   async function save() {
-    if (!form.title.trim()) {
-      toast.error("Zadejte název případu");
+    if (!form.vehicle.trim()) {
+      toast.error("Vyberte vůz");
       return;
     }
+    if (!form.client_name.trim()) {
+      toast.error("Zadejte zákazníka");
+      return;
+    }
+    const autoTitle = `${form.vehicle.trim()} – ${form.client_name.trim()}`;
     const payload = {
-      title: form.title.trim(),
+      title: form.title.trim() || autoTitle,
+      deal_type: form.deal_type,
+      test_drive_at: form.test_drive_at ? new Date(form.test_drive_at).toISOString() : null,
+      trade_in_vehicle: form.trade_in_vehicle.trim() || null,
+      financing: (form.financing || null) as (typeof DEAL_FINANCING)[number] | null,
+      lost_reason: form.stage === "lost" ? form.lost_reason.trim() || null : null,
       client_name: form.client_name.trim() || null,
       contact: form.contact.trim() || null,
-      value_czk: form.value_czk === "" ? null : Number(form.value_czk),
       vehicle: form.vehicle.trim() || null,
       stage: form.stage,
       expected_close_date: form.expected_close_date || null,
       notes: form.notes.trim() || null,
     };
-    if (payload.value_czk !== null && !Number.isFinite(payload.value_czk)) {
-      toast.error("Neplatná hodnota");
-      return;
-    }
     setSaving(true);
     try {
       if (editing) {
@@ -306,15 +339,22 @@ function DealsPage() {
       <div className="mx-auto max-w-7xl space-y-4 p-4 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Briefcase className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-semibold">Obchodní případy</h1>
+            <Car className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-semibold">Obchodní případy – vozy</h1>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild>
+            <Link to="/deals/dashboard">
+              <LayoutDashboard className="mr-1 h-4 w-4" /> Přehled
+            </Link>
+          </Button>
           <Button onClick={openCreate}>
             <Plus className="mr-1 h-4 w-4" /> Nový případ
           </Button>
           <Button variant="outline" onClick={() => setImportOpen(true)}>
             <Upload className="mr-1 h-4 w-4" /> Import klientů
           </Button>
+          </div>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
@@ -323,13 +363,13 @@ function DealsPage() {
             <div className="mt-1 text-2xl font-semibold">{totals.openCount}</div>
           </Card>
           <Card className="p-4">
-            <div className="text-xs text-muted-foreground">Hodnota pipeline</div>
-            <div className="mt-1 text-2xl font-semibold">{formatCzk(totals.openSum)}</div>
+            <div className="text-xs text-muted-foreground">Naplánované zkušební jízdy</div>
+            <div className="mt-1 text-2xl font-semibold">{totals.drives}</div>
           </Card>
           <Card className="p-4">
-            <div className="text-xs text-muted-foreground">Vyhráno (celkem)</div>
+            <div className="text-xs text-muted-foreground">Prodané vozy (celkem)</div>
             <div className="mt-1 text-2xl font-semibold text-emerald-700">
-              {formatCzk(totals.wonSum)}
+              {totals.wonCount}
             </div>
           </Card>
         </div>
@@ -349,13 +389,13 @@ function DealsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Název</TableHead>
-                <TableHead>Klient</TableHead>
-                <TableHead>Kontakt</TableHead>
                 <TableHead>Vůz</TableHead>
+                <TableHead>Zákazník</TableHead>
+                <TableHead>Kontakt</TableHead>
+                <TableHead>Zkušební jízda</TableHead>
                 <TableHead>Fáze</TableHead>
                 <TableHead>V této fázi</TableHead>
-                <TableHead>Uzavření</TableHead>
+                <TableHead>Předání</TableHead>
                 <TableHead>Vlastník</TableHead>
                 <TableHead className="text-right">Akce</TableHead>
               </TableRow>
@@ -370,12 +410,22 @@ function DealsPage() {
               )}
               {filtered.map((r) => (
                 <TableRow key={r.id}>
-                  <TableCell className="font-medium">{r.title}</TableCell>
+                  <TableCell>
+                    <div className="font-medium">{r.vehicle || r.title}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {DEAL_TYPE_LABEL[r.deal_type || "new"]}
+                      {r.trade_in_vehicle ? ` · protiúčet: ${r.trade_in_vehicle}` : ""}
+                    </div>
+                  </TableCell>
                   <TableCell>{r.client_name || "—"}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">
                     {r.contact || "—"}
                   </TableCell>
-                  <TableCell className="text-xs">{r.vehicle || "—"}</TableCell>
+                  <TableCell className="text-xs">
+                    {r.test_drive_at
+                      ? new Date(r.test_drive_at).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", dateStyle: "short", timeStyle: "short" })
+                      : "—"}
+                  </TableCell>
                   <TableCell>
                     <Select value={r.stage} onValueChange={(v) => quickStage(r, v)}>
                       <SelectTrigger className="h-7 w-[130px]">
@@ -439,15 +489,26 @@ function DealsPage() {
           </DialogHeader>
           <div className="grid gap-3">
             <div>
-              <Label>Název *</Label>
-              <Input
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-              />
+              <Label>Typ vozu</Label>
+              <Select
+                value={form.deal_type}
+                onValueChange={(v) => setForm({ ...form, deal_type: v as (typeof DEAL_TYPES)[number] })}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {DEAL_TYPES.map((t) => (
+                    <SelectItem key={t} value={t}>
+                      {DEAL_TYPE_LABEL[t]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Klient</Label>
+                <Label>Zákazník *</Label>
                 <Input
                   value={form.client_name}
                   onChange={(e) => setForm({ ...form, client_name: e.target.value })}
@@ -464,7 +525,7 @@ function DealsPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Vůz</Label>
+                <Label>Vůz *</Label>
                 <Select
                   value={form.vehicle || "__none__"}
                   onValueChange={(v) => setForm({ ...form, vehicle: v === "__none__" ? "" : v })}
@@ -503,23 +564,62 @@ function DealsPage() {
                 </Select>
               </div>
             </div>
-            <div>
-              <Label>Hodnota (Kč)</Label>
-              <Input
-                type="number"
-                min="0"
-                step="1"
-                value={form.value_czk}
-                onChange={(e) => setForm({ ...form, value_czk: e.target.value })}
-              />
+            {form.stage === "lost" && (
+              <div>
+                <Label>Důvod ztráty</Label>
+                <Input
+                  placeholder="např. cena, koupil jinde, dlouhá dodací lhůta"
+                  value={form.lost_reason}
+                  onChange={(e) => setForm({ ...form, lost_reason: e.target.value })}
+                />
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label>Zkušební jízda</Label>
+                <Input
+                  type="datetime-local"
+                  value={form.test_drive_at}
+                  onChange={(e) => setForm({ ...form, test_drive_at: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label>Předpokládané předání</Label>
+                <Input
+                  type="date"
+                  value={form.expected_close_date}
+                  onChange={(e) => setForm({ ...form, expected_close_date: e.target.value })}
+                />
+              </div>
             </div>
-            <div>
-              <Label>Očekávané uzavření</Label>
-              <Input
-                type="date"
-                value={form.expected_close_date}
-                onChange={(e) => setForm({ ...form, expected_close_date: e.target.value })}
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label>Vůz na protiúčet</Label>
+                <Input
+                  placeholder="např. Škoda Octavia 2017"
+                  value={form.trade_in_vehicle}
+                  onChange={(e) => setForm({ ...form, trade_in_vehicle: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label>Financování</Label>
+                <Select
+                  value={form.financing || "__none__"}
+                  onValueChange={(v) => setForm({ ...form, financing: v === "__none__" ? "" : v })}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="__none__">— Neuvedeno —</SelectItem>
+                    {DEAL_FINANCING.map((f) => (
+                      <SelectItem key={f} value={f}>
+                        {DEAL_FINANCING_LABEL[f]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <div>
               <Label>Poznámky</Label>
