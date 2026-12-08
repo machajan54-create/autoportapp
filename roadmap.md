@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Evidence zakázek: tři jména ve výběru Kdo a šest lokací ve formuláři a tabulce; vytvoření, úprava i opětovné načtení ověřeny na stránce, 13 testů prošlo.
 - [x] Opravit 6 dalších vybraných nálezů: 4 ochrany dotazů na cizí oprávnění a 2 úniky interních částek externího nacenění; skutečné testy rolí a uložení ceny přes stránku prošly.
 - [ ] Další rizikové změny: příjemci dokumentů, formáty veřejných příloh a délka sdílených odkazů čekají na potvrzení. Výběr příjemce absence uživatel potvrdil zachovat; TV a sdílené funkce neměnit.
 - [x] Opravit 12 z vybraných bezpečnostních nálezů: podvržení schválení při založení, exporty, zpracování e-mailů, podpisové události a hledání v auditu; ověřeno testy a čtyřmi skutečnými pokusy zaměstnance.

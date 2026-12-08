@@ -1,0 +1,2 @@
+ALTER TABLE public.evidence_orders ADD COLUMN lokace text;
+ALTER TABLE public.evidence_orders ADD CONSTRAINT evidence_orders_location_values CHECK (lokace IS NULL OR lokace IN ('Kalt','Zahrada','OP Tiger','Dvůr','Předávací místnost','Jiné'));

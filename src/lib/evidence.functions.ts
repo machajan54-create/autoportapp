@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { evidenceIdentity } from "@/lib/evidence-import";
+import { evidenceLocationSchema } from "@/lib/evidence-options";
 
 const loadNotify = () => import("@/lib/email/notify.server");
 const APP_BASE = "https://www.autoport-app.cz";
@@ -13,6 +14,7 @@ export const orderInput = z.object({
   den: z.string().max(20).optional().nullable(),
   hodina: z.string().max(20).optional().nullable(),
   kdo_predava: z.string().max(120).optional().nullable(),
+  lokace: evidenceLocationSchema,
   cislo_zakazky: z.string().max(50).optional().nullable(),
   poznamka: z.string().max(2000).optional().nullable(),
   montaze: z.string().max(2000).optional().nullable(),

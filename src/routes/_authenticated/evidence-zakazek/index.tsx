@@ -211,7 +211,7 @@ function OrdersTab() {
     }
   }
 
-  const filteredOrders = data.filter((row: any) => (statusFilter === "vse" || row.stav === (statusFilter === "aktivni" ? "nova" : statusFilter)) && [row.klient,row.vozidlo,row.vis,row.cislo_zakazky,row.kdo_predava,row.poznamka,row.montaze].some(value=>String(value ?? "").toLocaleLowerCase("cs-CZ").includes(search.toLocaleLowerCase("cs-CZ"))));
+  const filteredOrders = data.filter((row: any) => (statusFilter === "vse" || row.stav === (statusFilter === "aktivni" ? "nova" : statusFilter)) && [row.klient,row.vozidlo,row.vis,row.cislo_zakazky,row.kdo_predava,row.lokace,row.poznamka,row.montaze].some(value=>String(value ?? "").toLocaleLowerCase("cs-CZ").includes(search.toLocaleLowerCase("cs-CZ"))));
 
   const activeWashers = (washers ?? []).filter((w: any) => w.active);
 
@@ -259,6 +259,7 @@ function OrdersTab() {
                   <th className="py-2 pr-2">Hodina</th>
                   <th className="py-2 pr-2">Dokončit do</th>
                   <th className="py-2 pr-2">Kdo</th>
+                  <th className="py-2 pr-2">Lokace</th>
                   <th className="py-2 pr-2">Č. zakázky</th>
                   <th className="py-2 pr-2">Poznámky</th>
                   <th className="py-2 pr-2">Specifikace montáží</th>
@@ -280,6 +281,7 @@ function OrdersTab() {
                       <td className="py-2 pr-2">{o.hodina || "—"}</td>
                       <td className="py-2 pr-2">{fmtDt(o.complete_by) || "—"}</td>
                       <td className="py-2 pr-2">{o.kdo_predava ?? "—"}</td>
+                      <td className="py-2 pr-2">{o.lokace || "—"}</td>
                       <td className="py-2 pr-2 font-mono text-xs">{o.cislo_zakazky ?? "—"}</td>
                       <td className="max-w-52 whitespace-pre-wrap break-words py-2 pr-2">{o.poznamka || "—"}</td>
                       <td className="max-w-56 whitespace-pre-wrap break-words py-2 pr-2">{o.montaze || "—"}</td>

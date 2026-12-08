@@ -1638,6 +1638,7 @@ export type Database = {
           id: string
           kdo_predava: string | null
           klient: string
+          lokace: string | null
           montaze: string | null
           pickup_from: string | null
           poznamka: string | null
@@ -1660,6 +1661,7 @@ export type Database = {
           id?: string
           kdo_predava?: string | null
           klient: string
+          lokace?: string | null
           montaze?: string | null
           pickup_from?: string | null
           poznamka?: string | null
@@ -1681,6 +1683,7 @@ export type Database = {
           id?: string
           kdo_predava?: string | null
           klient?: string
+          lokace?: string | null
           montaze?: string | null
           pickup_from?: string | null
           poznamka?: string | null

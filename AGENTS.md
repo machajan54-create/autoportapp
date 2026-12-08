@@ -1,4 +1,5 @@
 # Architecture rules
+- Evidence form and validation share evidence-options; handover names remain text to preserve legacy imports, while locations are nullable and constrained to the shared option set.
 - Access helper functions bind ordinary callers to their own identity while retaining administrator/service checks; department-head checks bind the head argument to the caller so existing approval triggers remain functional.
 - Vehicle purchase reads use read_vykupy_scoped with an external allowlist; base-table policies exclude external-only accounts, whose writes use save_external_vykup_pricing restricted to assigned rows and pricing fields.
 - Legacy public demo entry points must fail closed without privileged imports; disable the legacy Auth account through the Admin API and remove its roles/modules so existing published callers cannot regain usable access.
