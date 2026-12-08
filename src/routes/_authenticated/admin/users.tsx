@@ -731,7 +731,7 @@ function UsersPage() {
                   Nové heslo (zobrazeno pouze jednou – uložte si ho):
                 </div>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 rounded bg-white px-2 py-1.5 font-mono text-sm">
+                  <code className="flex-1 rounded bg-card px-2 py-1.5 font-mono text-sm">
                     {pwdGenerated}
                   </code>
                   <Button

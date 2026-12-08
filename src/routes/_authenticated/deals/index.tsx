@@ -82,7 +82,7 @@ export const Route = createFileRoute("/_authenticated/deals/")({
 });
 
 const STAGE_STYLE: Record<string, string> = {
-  lead: "bg-slate-100 text-slate-700",
+  lead: "bg-muted text-foreground/80",
   contacted: "bg-blue-100 text-blue-700",
   offer: "bg-amber-100 text-amber-800",
   won: "bg-emerald-100 text-emerald-700",

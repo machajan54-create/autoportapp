@@ -165,8 +165,8 @@ function StorageStatsPage() {
                 label="Aplikace celkem"
                 value={formatBytes(data?.totals?.size ?? 0)}
                 sub={`${(data?.totals?.count ?? 0).toLocaleString("cs-CZ")} souborů ve všech bucketech`}
-                icon={<HardDrive className="h-5 w-5 text-slate-700" />}
-                tint="bg-slate-100"
+                icon={<HardDrive className="h-5 w-5 text-foreground/80" />}
+                tint="bg-muted"
               />
               <Stat
                 label="Fotografií celkem"
@@ -213,7 +213,7 @@ function StorageStatsPage() {
                           </div>
                           <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
                             <div
-                              className="h-full bg-slate-500"
+                              className="h-full bg-muted-foreground"
                               style={{ width: `${(b.size / max) * 100}%` }}
                             />
                           </div>

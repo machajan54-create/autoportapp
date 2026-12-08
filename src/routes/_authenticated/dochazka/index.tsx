@@ -856,7 +856,7 @@ function EmployeesTab() {
                             ? t === "DPP"
                               ? "border-violet-400 bg-violet-50 text-violet-800"
                               : "border-sky-400 bg-sky-50 text-sky-800"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300",
+                            : "border-border bg-card text-muted-foreground hover:border-input",
                         )}
                       >
                         {selected && <Check className="mr-1 inline h-3 w-3" />}
@@ -1263,7 +1263,7 @@ function MyStatsPanel({
           <StatCard
             label="Hodiny (rok)"
             value={`${stats.yearHours.toFixed(1)} h`}
-            accent="text-slate-700"
+            accent="text-foreground/80"
           />
           <StatCard label="Přesčas" value={`+${stats.over.toFixed(1)} h`} accent="text-amber-600" />
           <StatCard label="Podčas" value={`−${stats.under.toFixed(1)} h`} accent="text-rose-600" />
@@ -2472,7 +2472,7 @@ function ExportTab() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card className="p-4">
-          <Badge variant="outline" className="border-slate-300">
+          <Badge variant="outline" className="border-input">
             Univerzální
           </Badge>
           <h3 className="mt-2 text-sm font-semibold">Všichni zaměstnanci</h3>
@@ -2675,7 +2675,7 @@ function CalendarTab() {
     if (!s) return "bg-muted/30";
     if (s === "in") return "bg-amber-200 text-amber-900";
     if (s === "worked") return "bg-emerald-200 text-emerald-900";
-    if (s === "abs_pending") return "bg-slate-200 text-slate-700";
+    if (s === "abs_pending") return "bg-secondary text-foreground/80";
     if (s === "abs_rejected") return "bg-rose-100 text-rose-700";
     if (s.startsWith("abs_")) return "bg-sky-100 text-sky-800";
     return "bg-muted/30";
@@ -2765,7 +2765,7 @@ function CalendarTab() {
                           className={cn(
                             "flex h-7 w-7 items-center justify-center rounded text-[10px] font-semibold",
                             cellClasses(cell?.state),
-                            !cell && weekend && "bg-slate-100",
+                            !cell && weekend && "bg-muted",
                           )}
                         >
                           {cellLabel(cell?.state)}
@@ -2786,7 +2786,7 @@ function CalendarTab() {
           <Legend cls="bg-emerald-200 text-emerald-900" label="Odpracováno (✓)" />
           <Legend cls="bg-amber-200 text-amber-900" label="V práci (V)" />
           <Legend cls="bg-sky-100 text-sky-800" label="Absence (D/N/L)" />
-          <Legend cls="bg-slate-200 text-slate-700" label="Žádost čeká (?)" />
+          <Legend cls="bg-secondary text-foreground/80" label="Žádost čeká (?)" />
           <Legend cls="bg-rose-100 text-rose-700" label="Zamítnuto (✗)" />
         </div>
       </Card>

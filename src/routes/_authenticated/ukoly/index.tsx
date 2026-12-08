@@ -91,12 +91,12 @@ export const Route = createFileRoute("/_authenticated/ukoly/")({
 });
 
 const PRIORITY_STYLE: Record<string, string> = {
-  low: "bg-slate-100 text-slate-700",
+  low: "bg-muted text-foreground/80",
   medium: "bg-blue-100 text-blue-700",
   high: "bg-amber-100 text-amber-800",
 };
 const STATUS_STYLE: Record<string, string> = {
-  todo: "bg-slate-100 text-slate-700",
+  todo: "bg-muted text-foreground/80",
   in_progress: "bg-amber-100 text-amber-800",
   done: "bg-emerald-100 text-emerald-700",
 };

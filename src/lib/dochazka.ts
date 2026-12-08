@@ -44,13 +44,13 @@ export function avatarClasses(color: string | null | undefined): string {
     case "rose":
       return "bg-rose-100 text-rose-700 border-rose-300";
     default:
-      return "bg-slate-100 text-slate-800 border-slate-300";
+      return "bg-muted text-foreground border-input";
   }
 }
 
 export function shiftClasses(color: string | null | undefined): string {
   const found = SHIFT_COLORS.find((c) => c.value === color);
-  return found?.className ?? "bg-slate-100 text-slate-800 border-slate-300";
+  return found?.className ?? "bg-muted text-foreground border-input";
 }
 
 export function initials(name: string): string {
