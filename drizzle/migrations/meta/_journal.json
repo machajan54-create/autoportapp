@@ -50,6 +50,13 @@
       "when": 1796751738566,
       "tag": "0006_deals_car_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796753097903,
+      "tag": "0007_deals_ai_summary",
+      "breakpoints": true
     }
   ]
 }

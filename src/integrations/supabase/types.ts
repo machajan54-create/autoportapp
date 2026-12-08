@@ -993,6 +993,8 @@ export type Database = {
       }
       deals: {
         Row: {
+          ai_summary: string | null
+          ai_summary_at: string | null
           client_name: string | null
           contact: string | null
           created_at: string
@@ -1017,6 +1019,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ai_summary?: string | null
+          ai_summary_at?: string | null
           client_name?: string | null
           contact?: string | null
           created_at?: string
@@ -1040,6 +1044,8 @@ export type Database = {
           vehicle?: string | null
         }
         Update: {
+          ai_summary?: string | null
+          ai_summary_at?: string | null
           client_name?: string | null
           contact?: string | null
           created_at?: string

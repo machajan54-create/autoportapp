@@ -264,3 +264,14 @@ export function formatDuration(ms: number): string {
   if (mins > 0) return `${mins} min`;
   return `${sec} s`;
 }
+
+export const summarizeDeal = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ data, context }) => {
+    // RLS check: caller must be able to see the deal
+    const { data: visible } = await context.supabase.from("deals").select("id").eq("id", data.id).maybeSingle();
+    if (!visible) throw new Error("Případ nenalezen");
+    const { summarizeDealById } = await import("@/lib/deal-summary.server");
+    return summarizeDealById(data.id);
+  });

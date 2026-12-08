@@ -58,5 +58,7 @@ export async function processInboundMail(mail: InboundEmail, inboxEmail?: string
     .select("id")
     .single();
   if (error) return { status: "error", reason: error.message };
+  const { summarizeDealById } = await import("@/lib/deal-summary.server");
+  await summarizeDealById(row.id);
   return { status: "created", id: row.id };
 }

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Car, Plus, Pencil, Upload, History, LayoutDashboard } from "lucide-react";
+import { Sparkles, Car, Plus, Pencil, Upload, History, LayoutDashboard } from "lucide-react";
 import { RequestDeleteButton } from "@/components/RequestDeleteButton";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,7 @@ import {
   updateDeal,
   importDeals,
   listDealStageHistory,
+  summarizeDeal,
   DEAL_STAGES,
   DEAL_STAGE_LABEL,
   DEAL_VEHICLES,
@@ -105,6 +106,8 @@ type DealRow = {
   trade_in_vehicle: string | null;
   financing: string | null;
   lost_reason: string | null;
+  ai_summary: string | null;
+  ai_summary_at: string | null;
 };
 
 function toLocalInput(iso: string | null) {
@@ -138,6 +141,23 @@ function DealsPage() {
   const updateFn = useServerFn(updateDeal);
   const importFn = useServerFn(importDeals);
   const historyFn = useServerFn(listDealStageHistory);
+  const summarizeFn = useServerFn(summarizeDeal);
+  const [summarizing, setSummarizing] = useState<string | null>(null);
+
+  async function runSummary(id: string, quiet = false) {
+    setSummarizing(id);
+    try {
+      const res = await summarizeFn({ data: { id } });
+      if (!res.ok) toast.error(res.error);
+      else if (!quiet) toast.success("Shrnutí vytvořeno");
+      if (res.ok) setEditing((e) => (e && e.id === id ? { ...e, ai_summary: res.summary, ai_summary_at: new Date().toISOString() } : e));
+      qc.invalidateQueries({ queryKey: ["deals"] });
+    } catch {
+      toast.error("Shrnutí se nepodařilo vytvořit.");
+    } finally {
+      setSummarizing(null);
+    }
+  }
 
   const { data } = useSuspenseQuery(dealsListOptions);
   const rows = (data?.rows ?? []) as DealRow[];
@@ -245,8 +265,9 @@ function DealsPage() {
         res.warnings?.forEach((w) => toast.warning(w));
         toast.success("Uloženo");
       } else {
-        await createFn({ data: payload });
-        toast.success("Vytvořeno");
+        const created = await createFn({ data: payload });
+        toast.success("Vytvořeno, připravuji AI shrnutí…");
+        void runSummary(created.id, true);
       }
       setOpen(false);
       qc.invalidateQueries({ queryKey: ["deals"] });
@@ -526,6 +547,32 @@ function DealsPage() {
             <DialogTitle>{editing ? "Upravit případ" : "Nový obchodní případ"}</DialogTitle>
           </DialogHeader>
           <div className="grid gap-3">
+            {editing && (
+              <div className="rounded-md border border-violet-200 bg-violet-50 p-3 text-sm">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1 font-medium text-violet-900">
+                    <Sparkles className="h-4 w-4" /> AI shrnutí
+                  </span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={summarizing === editing.id}
+                    onClick={() => runSummary(editing.id)}
+                  >
+                    {summarizing === editing.id ? "Vytvářím…" : editing.ai_summary ? "Vytvořit znovu" : "Vytvořit shrnutí"}
+                  </Button>
+                </div>
+                {editing.ai_summary ? (
+                  <p className="whitespace-pre-line text-violet-950">{editing.ai_summary}</p>
+                ) : (
+                  <p className="text-muted-foreground">
+                    {summarizing === editing.id ? "AI připravuje shrnutí…" : "Shrnutí zatím není."}
+                  </p>
+                )}
+                <p className="mt-1 text-[11px] text-muted-foreground">Vytvořeno AI, před použitím ověřte.</p>
+              </div>
+            )}
             <div>
               <Label>Typ vozu</Label>
               <Select
