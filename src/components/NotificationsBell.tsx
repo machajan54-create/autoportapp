@@ -12,6 +12,7 @@ import { listPurchases } from "@/lib/approvals.functions";
 import { listTasks } from "@/lib/tasks.functions";
 import { listCleaning, isTaskDueOn, pragueToday } from "@/lib/cleaning.functions";
 import { getStorageUsage } from "@/lib/storage-usage.functions";
+import { getDealNotifications } from "@/lib/deal-notifications.functions";
 import { supabase } from "@/integrations/supabase/client";
 import {
   listAbsences as listDochAbsences,
@@ -32,7 +33,7 @@ type NotifItem = {
 // on the same browser don't share state.
 const LS_PREFIX = "notif-last-seen-v2:";
 const LS_DISMISSED_PREFIX = "notif-dismissed-v1:";
-type LastSeen = Partial<Record<"purchases" | "defects" | "absences" | "tasks", string>>;
+type LastSeen = Partial<Record<"purchases" | "defects" | "absences" | "tasks" | "deals", string>>;
 function readLastSeen(userId: string | null): LastSeen {
   if (typeof window === "undefined" || !userId) return {};
   try {
@@ -83,7 +84,7 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
         const now = new Date().toISOString();
         const init: LastSeen = { ...stored };
         let changed = false;
-        for (const k of ["purchases", "defects", "absences", "tasks"] as const) {
+        for (const k of ["purchases", "defects", "absences", "tasks", "deals"] as const) {
           if (!init[k]) {
             init[k] = now;
             changed = true;
@@ -105,6 +106,13 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
   const fetchPurchases = useServerFn(listPurchases);
   const fetchTasks = useServerFn(listTasks);
   const fetchCleaning = useServerFn(listCleaning);
+  const fetchDealNotifications = useServerFn(getDealNotifications);
+  const { data: dealNotifications } = useQuery({
+    queryKey: ["notif", "deals", userId, lastSeen.deals],
+    queryFn: () => fetchDealNotifications({ data: { since: lastSeen.deals || new Date().toISOString() } }),
+    enabled: !!userId && !!lastSeen.deals,
+    refetchInterval: 60_000,
+  });
   const cleaningDate = pragueToday();
   const { data: cleaning } = useQuery({
     queryKey: ["notif", "cleaning", cleaningDate],
@@ -178,6 +186,7 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
 
   const items = useMemo<NotifItem[]>(() => {
     const out: NotifItem[] = [];
+    if (userId) out.push(...(dealNotifications?.items ?? []));
 
     // ===== Personal notifications (all users): items I created whose status changed =====
     if (userId) {
@@ -401,6 +410,7 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
     cleaningDate,
     userId,
     lastSeen,
+    dealNotifications,
   ]);
 
   const visibleItems = useMemo(() => items.filter((it) => !dismissed[it.key]), [items, dismissed]);
@@ -418,7 +428,7 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
     setDismissed(pruned);
     writeDismissed(userId, pruned);
     const now = new Date().toISOString();
-    const seen: LastSeen = { purchases: now, defects: now, absences: now, tasks: now };
+    const seen: LastSeen = { purchases: now, defects: now, absences: now, tasks: now, deals: now };
     writeLastSeen(userId, seen);
     setLastSeen(seen);
   }

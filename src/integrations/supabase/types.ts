@@ -2583,6 +2583,7 @@ export type Database = {
     }
     Functions: {
       can_approve_attendance: { Args: { _uid: string }; Returns: boolean }
+      can_supervise_deal: { Args: { _owner_id: string }; Returns: boolean }
       get_attendance_pin_pepper: {
         Args: Record<PropertyKey, never>
         Returns: string
