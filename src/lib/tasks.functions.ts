@@ -211,6 +211,8 @@ export const createTask = createServerFn({ method: "POST" })
   .validator((d: unknown) => createInput.parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    const { data: canTasks } = await supabase.rpc("has_module", { _user_id: userId, _module: "tasks" });
+    if (!canTasks) throw new Error("Nemáte přístup k modulu Úkoly.");
     const creator_name = await lookupName(supabase, userId);
     const assignee_name = data.assignee_id ? await lookupName(supabase, data.assignee_id) : null;
     const { data: row, error } = await supabase

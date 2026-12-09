@@ -130,7 +130,7 @@ export const getClaim = createServerFn({ method: "POST" })
       (attachments ?? []).map(async (a) => {
         const { data: s } = await context.supabase.storage
           .from("claim-files")
-          .createSignedUrl(a.file_path, 3600);
+          .createSignedUrl(a.file_path, 300);
         return { ...a, url: s?.signedUrl ?? null };
       }),
     );
@@ -946,7 +946,9 @@ export const publicUploadPhoto = createServerFn({ method: "POST" })
 
 export const listEmployees = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async () => {
+  .handler(async ({ context }) => {
+    const { data: approved } = await context.supabase.rpc("is_approved_user", { _uid: context.userId });
+    if (!approved) throw new Error("Váš účet zatím není schválen.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin
       .from("profiles")
@@ -990,9 +992,12 @@ export const publicSubmissionUpload = createServerFn({ method: "POST" })
     const path = `${data.temp_id}/${data.category}/${Date.now()}-${safe}`;
     const bytes = Buffer.from(data.data_base64, "base64");
     if (bytes.byteLength > 10 * 1024 * 1024) throw new Error("Soubor je větší než 10 MB.");
+    const { mimeMatchesContent } = await import("./file-signature");
+    const realMime = mimeMatchesContent(data.mime_type, bytes);
+    if (!realMime) throw new Error("Obsah souboru neodpovídá povolenému typu (obrázek nebo PDF).");
     const { error: uerr } = await supabaseAdmin.storage
       .from("claim-files")
-      .upload(path, bytes, { contentType: data.mime_type, upsert: false });
+      .upload(path, bytes, { contentType: realMime, upsert: false });
     if (uerr) throw new Error(uerr.message);
     return {
       file_path: path,

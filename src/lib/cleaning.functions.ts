@@ -48,11 +48,17 @@ const dateInput = z.object({
     .optional(),
 });
 
+async function requireCleaningModule(supabase: any, userId: string) {
+  const { data } = await supabase.rpc("has_module", { _user_id: userId, _module: "cleaning" });
+  if (!data) throw new Error("Nemáte přístup k modulu Úklid.");
+}
+
 export const listCleaning = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .validator((d: unknown) => dateInput.parse(d ?? {}))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
+    await requireCleaningModule(supabase, context.userId);
     const date = data.date ?? pragueToday();
 
     const [{ data: tasks, error: tErr }, { data: logs, error: lErr }] = await Promise.all([
@@ -74,6 +80,7 @@ export const listCleaningHistory = createServerFn({ method: "GET" })
   .validator((d: unknown) => z.object({ days: z.number().int().min(1).max(60).default(14) }).parse(d ?? {}))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
+    await requireCleaningModule(supabase, context.userId);
     const from = new Date(Date.now() - data.days * 86400000).toISOString().slice(0, 10);
     const { data: rows, error } = await supabase
       .from("cleaning_logs")

@@ -1348,7 +1348,7 @@ export const getDocumentDownloadUrl = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: s } = await supabaseAdmin.storage
       .from("client-documents")
-      .createSignedUrl((row as any).storage_path, 3600);
+      .createSignedUrl((row as any).storage_path, 300);
     if (!s?.signedUrl) throw new Error("Nelze vytvořit odkaz");
     return { url: s.signedUrl, file_name: (row as any).file_name as string };
   });
