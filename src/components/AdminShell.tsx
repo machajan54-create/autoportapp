@@ -252,7 +252,7 @@ export function AdminShell({
           </button>
           <NotificationsBell isAdmin={isAdmin} />
         </header>
-        <header className="flex h-14 items-center justify-between border-b bg-card px-4 md:hidden">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-card/95 px-4 backdrop-blur md:hidden">
           <div className="flex items-center gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -296,13 +296,51 @@ export function AdminShell({
             </Link>
           </div>
           <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" aria-label="Hledat" onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }))}>
+              <Search className="h-5 w-5" />
+            </Button>
             <NotificationsBell isAdmin={isAdmin} />
             <Button variant="ghost" size="icon" onClick={logout} aria-label="Odhlásit">
               <LogOut className="h-4 w-4" />
             </Button>
           </div>
         </header>
-        <main className="min-w-0 flex-1 overflow-x-hidden">{denied ?? children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden pb-20 md:pb-0">{denied ?? children}</main>
+        <nav aria-label="Rychlá navigace" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar pb-[env(safe-area-inset-bottom)] text-sidebar-foreground md:hidden">
+          {[
+            (access?.isAdmin || can("dashboard")) ? { to: "/dashboard" as const, label: "Přehled", icon: LayoutDashboard } : null,
+            can("deals") ? { to: "/deals" as const, label: "Obchod", icon: Briefcase } : null,
+            (can("vykupy") || can("vykupy_external")) ? { to: "/vykupy" as const, label: "Vozy", icon: Car } : null,
+            { to: "/ukoly" as const, label: "Úkoly", icon: CheckSquare },
+          ]
+            .filter((x): x is { to: "/dashboard" | "/deals" | "/vykupy" | "/ukoly"; label: string; icon: typeof Car } => x !== null)
+            .slice(0, 4)
+            .map((item) => {
+              const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
+                    active ? "text-sidebar-primary" : "text-sidebar-muted hover:text-sidebar-foreground",
+                  )}
+                >
+                  <Icon className="h-5 w-5" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="col-start-5 flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-sidebar-muted hover:text-sidebar-foreground"
+          >
+            <Menu className="h-5 w-5" />
+            Menu
+          </button>
+        </nav>
       </div>
     </div>
   );

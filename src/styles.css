@@ -171,3 +171,21 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, [role="combobox"] {
+      min-height: 2.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

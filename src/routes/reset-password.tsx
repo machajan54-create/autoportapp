@@ -43,7 +43,7 @@ function ResetPasswordPage() {
 
   if (valid === null) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0F172A] text-white">
+      <div className="flex min-h-screen items-center justify-center bg-sidebar text-sidebar-foreground">
         Načítání…
       </div>
     );
@@ -51,11 +51,11 @@ function ResetPasswordPage() {
 
   if (!valid) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0F172A] px-4 text-white">
-        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0F172A] p-8 shadow-2xl text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-sidebar px-4 text-sidebar-foreground">
+        <div className="w-full max-w-md rounded-2xl border border-sidebar-border bg-sidebar p-8 shadow-2xl text-center">
           <h1 className="text-xl font-bold">Neplatný odkaz</h1>
-          <p className="mt-2 text-slate-400">Odkaz pro reset hesla je neplatný nebo vypršel.</p>
-          <Link to="/" className="mt-4 inline-block text-[#F97316] hover:underline">
+          <p className="mt-2 text-sidebar-muted">Odkaz pro reset hesla je neplatný nebo vypršel.</p>
+          <Link to="/" className="mt-4 inline-block text-primary hover:underline">
             Zpět na přihlášení
           </Link>
         </div>
@@ -65,29 +65,29 @@ function ResetPasswordPage() {
 
   return (
     <div
-      className="flex min-h-screen flex-col items-center justify-center gap-4 px-4"
-      style={{ background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)" }}
+      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-sidebar px-4"
+     
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0F172A] p-8 shadow-2xl">
-        <div className="flex items-center gap-3 text-lg font-semibold text-white">
+      <div className="w-full max-w-md rounded-2xl border border-sidebar-border bg-sidebar p-8 shadow-2xl">
+        <div className="flex items-center gap-3 text-lg font-semibold text-sidebar-foreground">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-lg"
-            style={{ backgroundColor: "#F97316" }}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary"
+           
           >
-            <Car className="h-5 w-5 text-white" />
+            <Car className="h-5 w-5 text-primary-foreground" />
           </span>
           <div className="flex flex-col leading-tight">
             <span>Autoport APP</span>
-            <span className="text-xs font-normal text-slate-400">Nové heslo</span>
+            <span className="text-xs font-normal text-sidebar-muted">Nové heslo</span>
           </div>
         </div>
 
         <form onSubmit={handleReset} className="mt-6 space-y-4">
           <div>
-            <Label className="text-slate-200">Nové heslo</Label>
+            <Label className="text-sidebar-foreground">Nové heslo</Label>
             <Input
               type="password"
-              className="mt-1 border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
+              className="mt-1 border-sidebar-border bg-sidebar-accent text-sidebar-foreground placeholder:text-sidebar-muted"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               minLength={6}
@@ -95,10 +95,10 @@ function ResetPasswordPage() {
             />
           </div>
           <div>
-            <Label className="text-slate-200">Potvrzení hesla</Label>
+            <Label className="text-sidebar-foreground">Potvrzení hesla</Label>
             <Input
               type="password"
-              className="mt-1 border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
+              className="mt-1 border-sidebar-border bg-sidebar-accent text-sidebar-foreground placeholder:text-sidebar-muted"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               minLength={6}
@@ -107,8 +107,8 @@ function ResetPasswordPage() {
           </div>
           <Button
             type="submit"
-            className="w-full text-white hover:opacity-90"
-            style={{ backgroundColor: "#F97316" }}
+            className="w-full hover:opacity-90"
+           
             disabled={busy}
           >
             Nastavit nové heslo
@@ -116,7 +116,7 @@ function ResetPasswordPage() {
         </form>
 
         <div className="mt-6 text-center text-sm">
-          <Link to="/" className="text-slate-400 hover:text-white">
+          <Link to="/" className="text-sidebar-muted hover:text-sidebar-foreground">
             ← Zpět na přihlášení
           </Link>
         </div>

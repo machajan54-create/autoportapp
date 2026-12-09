@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EmptyState } from "@/components/app/EmptyState";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -183,7 +184,7 @@ function DefectsPage() {
         </Tabs>
 
         {visible.length === 0 ? (
-          <Card className="p-12 text-center text-muted-foreground">Žádné závady k zobrazení.</Card>
+          <EmptyState icon={Wrench} title="Žádné závady k zobrazení" description="Vše je v pořádku, nebo zkuste změnit filtr." />
         ) : (
           <div className="grid gap-4">
             {visible.map((r) => {

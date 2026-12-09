@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EmptyState } from "@/components/app/EmptyState";
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -246,7 +247,7 @@ function OrdersTab() {
       </div>
       <div>
         {!filteredOrders.length ? (
-          <p className="text-sm text-muted-foreground">Žádné zakázky.</p>
+          <EmptyState icon={ClipboardList} title="Žádné zakázky" description="Přidejte zakázku nebo vložte tabulku z Excelu." />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1250px] text-sm">

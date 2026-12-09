@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EmptyState } from "@/components/app/EmptyState";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -328,7 +329,7 @@ function TasksPage() {
         </Card>
 
         {visible.length === 0 ? (
-          <Card className="p-12 text-center text-muted-foreground">Žádné úkoly k zobrazení.</Card>
+          <EmptyState icon={CheckSquare} title="Žádné úkoly k zobrazení" description="Zkuste změnit filtr, nebo vytvořte nový úkol." />
         ) : (
           <div className="grid gap-3">
             {visible.map((r) => (

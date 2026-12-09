@@ -113,7 +113,7 @@ function TerminalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 p-4">
+    <div className="min-h-screen bg-background p-4">
       <div className="mx-auto flex max-w-5xl items-center justify-between py-3">
         <Link
           to="/"
@@ -128,7 +128,7 @@ function TerminalPage() {
       </div>
 
       <div className="mx-auto mt-4 grid max-w-5xl gap-6 md:grid-cols-2">
-        <Card className="flex flex-col items-center justify-center gap-6 bg-white p-8 shadow-lg">
+        <Card className="flex flex-col items-center justify-center gap-6 bg-card p-8 shadow-lg">
           <div className="text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Aktuální čas
@@ -151,7 +151,7 @@ function TerminalPage() {
                   : "border-sky-300 bg-sky-50 text-sky-800",
               )}
             >
-              <div className="mx-auto mb-2 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white shadow">
+              <div className="mx-auto mb-2 inline-flex h-12 w-12 items-center justify-center rounded-full bg-card shadow">
                 {lastAction.action === "checked_in" ? (
                   <LogIn className="h-6 w-6" />
                 ) : (
@@ -164,7 +164,7 @@ function TerminalPage() {
               </p>
             </div>
           ) : (
-            <div className="w-full rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-muted-foreground">
+            <div className="w-full rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
               Zadejte svůj PIN pro píchnutí příchodu nebo odchodu.
             </div>
           )}
@@ -180,7 +180,7 @@ function TerminalPage() {
                   "rounded-full border px-3 py-1 text-xs font-medium transition",
                   shiftId === null
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-slate-400",
+                    : "border-border bg-card text-foreground hover:border-primary/50",
                 )}
               >
                 Bez směny
@@ -209,7 +209,7 @@ function TerminalPage() {
                 "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition",
                 geoEnabled
                   ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-400",
+                  : "border-border bg-card text-muted-foreground hover:border-primary/50",
               )}
               type="button"
             >
@@ -223,8 +223,8 @@ function TerminalPage() {
           </div>
         </Card>
 
-        <Card className="bg-white p-8 shadow-lg">
-          <div className="mb-4 flex h-16 items-center justify-center rounded-xl border-2 border-slate-200 bg-slate-50 font-mono text-3xl tracking-[0.5em]">
+        <Card className="bg-card p-8 shadow-lg">
+          <div className="mb-4 flex h-16 items-center justify-center rounded-xl border-2 border-border bg-muted font-mono text-3xl tracking-[0.5em]">
             {pin ? (
               "•".repeat(pin.length)
             ) : (
@@ -236,27 +236,27 @@ function TerminalPage() {
               <button
                 key={n}
                 onClick={() => press(String(n))}
-                className="h-16 rounded-xl border border-slate-200 bg-slate-50 text-2xl font-semibold text-slate-800 transition hover:bg-slate-100 active:scale-95"
+                className="h-16 rounded-xl border border-border bg-muted text-2xl font-semibold text-foreground transition hover:bg-accent active:scale-95"
               >
                 {n}
               </button>
             ))}
             <button
               onClick={backspace}
-              className="flex h-16 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 active:scale-95"
+              className="flex h-16 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground transition hover:bg-accent active:scale-95"
               aria-label="Smazat"
             >
               <Delete className="h-6 w-6" />
             </button>
             <button
               onClick={() => press("0")}
-              className="h-16 rounded-xl border border-slate-200 bg-slate-50 text-2xl font-semibold text-slate-800 transition hover:bg-slate-100 active:scale-95"
+              className="h-16 rounded-xl border border-border bg-muted text-2xl font-semibold text-foreground transition hover:bg-accent active:scale-95"
             >
               0
             </button>
             <button
               onClick={() => setPin("")}
-              className="h-16 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 active:scale-95"
+              className="h-16 rounded-xl border border-border bg-muted text-sm font-semibold text-muted-foreground transition hover:bg-accent active:scale-95"
             >
               C
             </button>

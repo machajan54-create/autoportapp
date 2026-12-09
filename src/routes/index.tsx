@@ -97,20 +97,20 @@ function IndexAuthPage() {
       <div className="w-full max-w-[440px]">
         {/* Brand header */}
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <div className="rounded-2xl bg-white px-6 py-3 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)]">
+          <div className="rounded-2xl bg-card px-6 py-3 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)]">
             <img src={autoportLogo.url} alt="Autoport APP" className="h-10 w-auto object-contain" />
           </div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
             Interní systém 2026
           </p>
         </div>
 
         {/* Auth card */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.15)] backdrop-blur">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card backdrop-blur">
           <div className="px-7 pb-7 pt-7">
             <div className="mb-2 text-center">
-              <h1 className="text-lg font-semibold text-slate-900">Přihlášení</h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <h1 className="text-lg font-semibold text-foreground">Přihlášení</h1>
+              <p className="mt-1 text-xs text-muted-foreground">
                 Účty zakládá administrátor. Pokud nemáte přístup, kontaktujte ho.
               </p>
             </div>
@@ -118,12 +118,12 @@ function IndexAuthPage() {
               {resetMode ? (
                 <form onSubmit={sendReset} className="mt-6 space-y-4">
                   <div>
-                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       E-mail pro reset hesla
                     </Label>
                     <Input
                       type="email"
-                      className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus-visible:border-[#F97316]/60 focus-visible:ring-[#F97316]/40"
+                      className="h-11 rounded-xl border-input bg-muted/40 text-foreground placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-primary/30"
                       value={resetEmail}
                       onChange={(e) => setResetEmail(e.target.value)}
                       required
@@ -131,8 +131,8 @@ function IndexAuthPage() {
                   </div>
                   <Button
                     type="submit"
-                    className="h-12 w-full rounded-xl text-white shadow-lg shadow-orange-500/20 hover:opacity-90"
-                    style={{ backgroundColor: "#F97316" }}
+                    className="h-12 w-full rounded-xl text-primary-foreground shadow-lg shadow-primary/20 hover:opacity-90"
+                   
                     disabled={busy}
                   >
                     Odeslat odkaz pro reset
@@ -140,7 +140,7 @@ function IndexAuthPage() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-11 w-full rounded-xl border-slate-200 bg-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    className="h-11 w-full rounded-xl border-input bg-transparent text-foreground hover:bg-muted hover:text-foreground"
                     onClick={() => setResetMode(false)}
                   >
                     Zpět na přihlášení
@@ -149,26 +149,26 @@ function IndexAuthPage() {
               ) : (
                 <form onSubmit={signIn} className="mt-6 space-y-4">
                   <div>
-                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       E-mail
                     </Label>
                     <Input
                       type="email"
                       placeholder="jmeno@autoport.cz"
-                      className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus-visible:border-[#F97316]/60 focus-visible:ring-[#F97316]/40"
+                      className="h-11 rounded-xl border-input bg-muted/40 text-foreground placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-primary/30"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
                     />
                   </div>
                   <div>
-                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       Heslo
                     </Label>
                     <Input
                       type="password"
                       placeholder="••••••••"
-                      className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus-visible:border-[#F97316]/60 focus-visible:ring-[#F97316]/40"
+                      className="h-11 rounded-xl border-input bg-muted/40 text-foreground placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-primary/30"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
@@ -176,8 +176,8 @@ function IndexAuthPage() {
                   </div>
                   <Button
                     type="submit"
-                    className="h-12 w-full rounded-xl text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition-transform hover:opacity-95 active:scale-[0.99]"
-                    style={{ backgroundColor: "#F97316" }}
+                    className="h-12 w-full rounded-xl text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:opacity-95 active:scale-[0.99]"
+                   
                     disabled={busy}
                   >
                     Přihlásit se
@@ -185,7 +185,7 @@ function IndexAuthPage() {
                   <button
                     type="button"
                     onClick={() => setResetMode(true)}
-                    className="block w-full text-center text-xs text-slate-500 transition-colors hover:text-orange-500"
+                    className="block w-full text-center text-xs text-muted-foreground transition-colors hover:text-primary"
                   >
                     Zapomenuté heslo?
                   </button>
