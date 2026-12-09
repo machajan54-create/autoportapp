@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { nakup, summarize, zisk, ziskSBonusem, type ProfitSale } from "@/lib/zisky";
 
 const base: ProfitSale = {
-  id: "1", year: 2026, month: 1, poradi: 1, counts: true, prihlaseno: true, reg_month: 1,
+  id: "1", year: 2026, month: 1, poradi: 1, counts: true, ddg: false, prihlaseno: true, reg_month: 1,
   model: "C3 AirCross", vis: "ST282647", prodejce: "Lenka", zakaznik: "Hercová Slivková",
   faktura: 508454, participace: 43140, prodej: 470661, naklady: 3264, dobropisy: 12000,
   nenarokove: 700, kanal: null, sleva: null, leasing: null, gap: null, provize: null,
