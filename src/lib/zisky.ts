@@ -23,9 +23,6 @@ export type ProfitSale = {
   gap: number | null;
   provize: number | null;
   bonus: number | null;
-  bonus_mesicni?: number | null;
-  bonus_mimoradny?: number | null;
-  prispevek_asistent?: number | null;
   doplnkove: number | null;
   poznamka: string | null;
 };
@@ -52,9 +49,9 @@ export function zisk(s: ProfitSale): number {
   return ziskZelezo(s) + n(s.provize);
 }
 
-/** Zisk včetně bonusů (cílový, měsíční za plnění, mimořádné) a příspěvku na asistenta/ku prodeje. */
+/** Zisk včetně cílového bonusu. */
 export function ziskSBonusem(s: ProfitSale): number {
-  return zisk(s) + n(s.bonus) + n(s.bonus_mesicni) + n(s.bonus_mimoradny) + n(s.prispevek_asistent);
+  return zisk(s) + n(s.bonus);
 }
 
 export type SellerSummary = { prodejce: string; kusy: number; zisk: number; ziskSBonusem: number; doplnkove: number };
@@ -88,3 +85,16 @@ export function summarize(sales: ProfitSale[], target: number) {
 
 export const czk = (v: number) =>
   new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 }).format(v);
+
+export type ProfitExtraKind = "bonus_mesicni" | "bonus_mimoradny" | "prispevek_asistent";
+export const EXTRA_KINDS: { key: ProfitExtraKind; label: string }[] = [
+  { key: "bonus_mesicni", label: "Měsíční bonus za plnění" },
+  { key: "bonus_mimoradny", label: "Mimořádný bonus" },
+  { key: "prispevek_asistent", label: "Příspěvek na asistenta/ku prodeje" },
+];
+export type ProfitExtra = { id: string; year: number; month: number; kind: ProfitExtraKind; amount: number; poznamka: string | null };
+
+/** Součet samostatných položek (bonusy, příspěvky) za období; nepatří k žádnému vozu. */
+export function sumExtras(extras: ProfitExtra[], month: number | null): number {
+  return extras.filter((e) => month === null || e.month === month).reduce((a, e) => a + Number(e.amount || 0), 0);
+}

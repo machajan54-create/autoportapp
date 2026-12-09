@@ -15,4 +15,4 @@
 - Shared page building blocks live in src/components/app (PageHeader, EmptyState, ListSkeleton, StatusBadge); mobile navigation is the bottom bar in AdminShell, so new list screens reuse these instead of ad-hoc markup.
 - App feedback uses the existing authenticated createDefect flow with a type prefix and pathname-only context, so administrators can track it in the existing defect list without duplicate storage or exposing URL parameters.
 - Profit module (Zisky): formulas live only in src/lib/zisky.ts and are tested; rows store raw Excel inputs, never computed profit, so a formula change applies to history.
-- Zisky bonuses (target, monthly, extraordinary, sales-assistant contribution) add only to ziskSBonusem, never to base zisk.
+- Zisky monthly/extraordinary bonuses and sales-assistant contributions are separate profit_extras rows per month, not per car; they add only to the overall total, never to a car's zisk.

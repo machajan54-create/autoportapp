@@ -15,8 +15,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getMyAccess } from "@/lib/claims.functions";
-import { deleteProfitSale, listProfits, saveProfitSale, setProfitTarget } from "@/lib/zisky.functions";
-import { MONTHS_CS, czk, nakup, summarize, zisk, ziskSBonusem, type ProfitSale } from "@/lib/zisky";
+import { deleteProfitExtra, deleteProfitSale, listProfits, saveProfitExtra, saveProfitSale, setProfitTarget } from "@/lib/zisky.functions";
+import { EXTRA_KINDS, MONTHS_CS, czk, nakup, sumExtras, summarize, zisk, ziskSBonusem, type ProfitExtraKind, type ProfitSale } from "@/lib/zisky";
 
 const YEAR = 2026;
 const accessOptions = queryOptions({ queryKey: ["my-access"], queryFn: () => getMyAccess({}) });
@@ -61,9 +61,6 @@ const MONEY_FIELDS: { key: keyof ProfitSale; label: string }[] = [
   { key: "leasing", label: "Leasing" },
   { key: "gap", label: "GAP" },
   { key: "bonus", label: "Cílový bonus" },
-  { key: "bonus_mesicni", label: "Měsíční bonus za plnění" },
-  { key: "bonus_mimoradny", label: "Mimořádné bonusy" },
-  { key: "prispevek_asistent", label: "Příspěvek na asistenta/ku prodeje" },
   { key: "doplnkove", label: "Doplňkové služby" },
 ];
 
@@ -143,6 +140,24 @@ function ZiskyPage() {
     onSuccess: () => { toast.success("Záznam smazán"); setEditing(null); void invalidate(); },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Smazání se nepodařilo."),
   });
+  const [extraOpen, setExtraOpen] = useState(false);
+  const [extra, setExtra] = useState<{ month: string; kind: ProfitExtraKind; amount: string; poznamka: string }>({ month: "1", kind: "bonus_mesicni", amount: "", poznamka: "" });
+  const saveExtra = useServerFn(saveProfitExtra);
+  const delExtra = useServerFn(deleteProfitExtra);
+  const extraMut = useMutation({
+    mutationFn: () => {
+      const amount = Number(extra.amount.replace(/\s/g, "").replace(",", "."));
+      if (!extra.amount.trim() || !Number.isFinite(amount)) throw new Error("Částka musí být číslo.");
+      return saveExtra({ data: { year: YEAR, month: Number(extra.month), kind: extra.kind, amount, poznamka: extra.poznamka.trim() || null } });
+    },
+    onSuccess: () => { toast.success("Položka přidána"); setExtraOpen(false); void invalidate(); },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Uložení se nepodařilo."),
+  });
+  const delExtraMut = useMutation({
+    mutationFn: (id: string) => delExtra({ data: { id } }),
+    onSuccess: () => { toast.success("Položka smazána"); void invalidate(); },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Smazání se nepodařilo."),
+  });
   const targetMut = useMutation({
     mutationFn: () => saveTarget({ data: { year: YEAR, month: monthNum ?? 1, target: Number(targetVal) || 0 } }),
     onSuccess: () => { toast.success("Cíl uložen"); setTargetOpen(false); void invalidate(); },
@@ -154,6 +169,8 @@ function ZiskyPage() {
     setForm(toForm(s === "new" ? null : s, monthNum ?? 1));
   };
   const pct = Math.round(summary.plneni * 100);
+  const periodExtras = data.extras.filter((e) => monthNum === null || e.month === monthNum);
+  const extrasTotal = sumExtras(data.extras, monthNum);
 
   return (
     <AdminShell requireModule="zisky">
@@ -211,8 +228,72 @@ function ZiskyPage() {
           </Card>
           <Kpi label="Zisk" value={czk(summary.zisk)} />
           <Kpi label="Zisk vč. bonusu" value={czk(summary.ziskSBonusem)} />
-          <Kpi label="Průměrný zisk na vůz" value={czk(summary.prumerZisk)} />
+          <Kpi label="Celkový zisk vč. bonusů a příspěvků" value={czk(summary.ziskSBonusem + extrasTotal)} />
         </div>
+
+        <Card>
+          <CardHeader className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 space-y-0">
+            <CardTitle className="text-base">Bonusy a příspěvky ({czk(extrasTotal)})</CardTitle>
+            <Button size="sm" variant="outline" onClick={() => { setExtra({ month: String(monthNum ?? 1), kind: "bonus_mesicni", amount: "", poznamka: "" }); setExtraOpen(true); }}>
+              <Plus className="mr-1 h-4 w-4" /> Přidat
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {periodExtras.length === 0 ? (
+              <p className="text-sm text-muted-foreground">V tomto období nejsou žádné bonusy ani příspěvky.</p>
+            ) : (
+              <ul className="divide-y">
+                {periodExtras.map((e) => (
+                  <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 py-2 text-sm">
+                    <div className="min-w-0">
+                      <div className="truncate font-medium">{EXTRA_KINDS.find((k) => k.key === e.kind)?.label}</div>
+                      <div className="truncate text-xs text-muted-foreground">{MONTHS_CS[e.month - 1]}{e.poznamka ? ` · ${e.poznamka}` : ""}</div>
+                    </div>
+                    <div className="font-semibold tabular-nums">{czk(e.amount)}</div>
+                    {isAdmin ? (
+                      <Button size="icon" variant="ghost" aria-label="Smazat položku" onClick={() => { if (confirm("Opravdu smazat tuto položku?")) delExtraMut.mutate(e.id); }}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    ) : <span />}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+
+        <Dialog open={extraOpen} onOpenChange={setExtraOpen}>
+          <DialogContent className="max-w-md">
+            <DialogHeader><DialogTitle>Přidat bonus nebo příspěvek</DialogTitle></DialogHeader>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <Label>Druh</Label>
+                <Select value={extra.kind} onValueChange={(v) => setExtra({ ...extra, kind: v as ProfitExtraKind })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>{EXTRA_KINDS.map((k) => <SelectItem key={k.key} value={k.key}>{k.label}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label>Měsíc</Label>
+                <Select value={extra.month} onValueChange={(v) => setExtra({ ...extra, month: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>{MONTHS_CS.map((m, i) => <SelectItem key={m} value={String(i + 1)}>{m}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="x-amount">Částka (Kč)</Label>
+                <Input id="x-amount" inputMode="decimal" value={extra.amount} onChange={(e) => setExtra({ ...extra, amount: e.target.value })} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="x-note">Poznámka</Label>
+                <Input id="x-note" value={extra.poznamka} maxLength={500} onChange={(e) => setExtra({ ...extra, poznamka: e.target.value })} />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button onClick={() => extraMut.mutate()} disabled={extraMut.isPending}>Uložit</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         <Card>
           <CardHeader><CardTitle className="text-base">Prodejci</CardTitle></CardHeader>

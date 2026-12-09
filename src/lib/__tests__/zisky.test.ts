@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nakup, summarize, zisk, ziskSBonusem, type ProfitSale } from "@/lib/zisky";
+import { nakup, summarize, zisk, ziskSBonusem, sumExtras, type ProfitSale } from "@/lib/zisky";
 
 const base: ProfitSale = {
   id: "1", year: 2026, month: 1, poradi: 1, counts: true, ddg: false, prihlaseno: true, reg_month: 1,
@@ -27,8 +27,12 @@ describe("zisky", () => {
     expect(r.plneni).toBe(0.25);
     expect(r.zbyva).toBe(3);
   });
-  it("měsíční a mimořádné bonusy i příspěvek na asistenta se přičítají jen k zisku s bonusem", () => {
-    const s = { ...base, bonus: 1000, bonus_mesicni: 2000, bonus_mimoradny: 3000, prispevek_asistent: 4000 };
-    expect(ziskSBonusem(s) - zisk(s)).toBe(10000);
+  it("bonusy a příspěvky se sčítají za vybraný měsíc nebo celý rok, nezávisle na vozech", () => {
+    const ex = [
+      { id: "a", year: 2026, month: 1, kind: "bonus_mesicni" as const, amount: 10000, poznamka: null },
+      { id: "b", year: 2026, month: 2, kind: "prispevek_asistent" as const, amount: 5000, poznamka: null },
+    ];
+    expect(sumExtras(ex, 1)).toBe(10000);
+    expect(sumExtras(ex, null)).toBe(15000);
   });
 });

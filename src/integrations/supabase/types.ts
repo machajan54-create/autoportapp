@@ -1906,6 +1906,40 @@ export type Database = {
         }
         Relationships: []
       }
+      profit_extras: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          month: number
+          poznamka: string | null
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          month: number
+          poznamka?: string | null
+          year: number
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          month?: number
+          poznamka?: string | null
+          year?: number
+        }
+        Relationships: []
+      }
       profit_sales: {
         Row: {
           bonus: number | null
