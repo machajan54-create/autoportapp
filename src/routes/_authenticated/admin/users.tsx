@@ -73,7 +73,8 @@ type ModuleKey =
   | "tasks"
   | "demo_orders"
   | "evidence_zakazek"
-  | "cleaning";
+  | "cleaning"
+  | "zisky";
 type DepartmentKey = "vedeni" | "obchod" | "servis" | "nahradni_dily";
 
 const DEPARTMENT_LIST: { key: DepartmentKey; label: string }[] = [
@@ -99,6 +100,7 @@ const MODULE_LIST: { key: ModuleKey; label: string }[] = [
   { key: "logbook", label: "Kniha jízd" },
   { key: "tasks", label: "Úkoly" },
   { key: "cleaning", label: "Úklid" },
+  { key: "zisky", label: "Zisky" },
   { key: "approvals", label: "Schvalování" },
   { key: "users", label: "Uživatelé" },
 ];

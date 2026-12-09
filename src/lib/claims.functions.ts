@@ -419,6 +419,7 @@ export const setUserModule = createServerFn({ method: "POST" })
           "demo_orders",
           "evidence_zakazek",
           "cleaning",
+          "zisky",
         ]),
         enable: z.boolean(),
       })
@@ -492,6 +493,7 @@ export const getMyAccess = createServerFn({ method: "GET" })
           "demo_orders",
           "evidence_zakazek",
           "cleaning",
+          "zisky",
         ] as const,
       };
     }

@@ -14,3 +14,4 @@
 - Visual direction is "modern automotive slate": graphite sidebar tokens, Manrope/JetBrains Mono fonts, success/warning/shadow-card tokens in src/styles.css; navigation is grouped into sections in AdminShell so new modules join an existing section.
 - Shared page building blocks live in src/components/app (PageHeader, EmptyState, ListSkeleton, StatusBadge); mobile navigation is the bottom bar in AdminShell, so new list screens reuse these instead of ad-hoc markup.
 - App feedback uses the existing authenticated createDefect flow with a type prefix and pathname-only context, so administrators can track it in the existing defect list without duplicate storage or exposing URL parameters.
+- Profit module (Zisky): formulas live only in src/lib/zisky.ts and are tested; rows store raw Excel inputs, never computed profit, so a formula change applies to history.

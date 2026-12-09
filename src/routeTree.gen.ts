@@ -46,6 +46,7 @@ import { Route as AuthenticatedVykupyIndexRouteImport } from './routes/_authenti
 import { Route as AuthenticatedVykupyIdRouteImport } from './routes/_authenticated/vykupy/$id'
 import { Route as AuthenticatedVykupyDashboardRouteImport } from './routes/_authenticated/vykupy/dashboard'
 import { Route as AuthenticatedZavadyIndexRouteImport } from './routes/_authenticated/zavady/index'
+import { Route as AuthenticatedZiskyIndexRouteImport } from './routes/_authenticated/zisky/index'
 import { Route as ApiPublicInboundEmailRouteImport } from './routes/api/public/inbound-email'
 import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as WashRespondActionTokenRouteImport } from './routes/wash-respond.$action.$token'
@@ -261,6 +262,11 @@ const AuthenticatedZavadyIndexRoute =
     path: '/zavady/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedZiskyIndexRoute = AuthenticatedZiskyIndexRouteImport.update({
+  id: '/zisky/',
+  path: '/zisky/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiPublicInboundEmailRoute = ApiPublicInboundEmailRouteImport.update({
   id: '/api/public/inbound-email',
   path: '/api/public/inbound-email',
@@ -398,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/ukoly/': typeof AuthenticatedUkolyIndexRoute
   '/vykupy/': typeof AuthenticatedVykupyIndexRoute
   '/zavady/': typeof AuthenticatedZavadyIndexRoute
+  '/zisky/': typeof AuthenticatedZiskyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
@@ -453,6 +460,7 @@ export interface FileRoutesByTo {
   '/ukoly': typeof AuthenticatedUkolyIndexRoute
   '/vykupy': typeof AuthenticatedVykupyIndexRoute
   '/zavady': typeof AuthenticatedZavadyIndexRoute
+  '/zisky': typeof AuthenticatedZiskyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
@@ -510,6 +518,7 @@ export interface FileRoutesById {
   '/_authenticated/ukoly/': typeof AuthenticatedUkolyIndexRoute
   '/_authenticated/vykupy/': typeof AuthenticatedVykupyIndexRoute
   '/_authenticated/zavady/': typeof AuthenticatedZavadyIndexRoute
+  '/_authenticated/zisky/': typeof AuthenticatedZiskyIndexRoute
   '/api/public/cron/backup': typeof ApiPublicCronBackupRoute
   '/api/public/cron/cleaning-reminders': typeof ApiPublicCronCleaningRemindersRoute
   '/api/public/cron/deal-leadership-reports': typeof ApiPublicCronDealLeadershipReportsRoute
@@ -567,6 +576,7 @@ export interface FileRouteTypes {
     | '/ukoly/'
     | '/vykupy/'
     | '/zavady/'
+    | '/zisky/'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/deal-leadership-reports'
@@ -622,6 +632,7 @@ export interface FileRouteTypes {
     | '/ukoly'
     | '/vykupy'
     | '/zavady'
+    | '/zisky'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/deal-leadership-reports'
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/_authenticated/ukoly/'
     | '/_authenticated/vykupy/'
     | '/_authenticated/zavady/'
+    | '/_authenticated/zisky/'
     | '/api/public/cron/backup'
     | '/api/public/cron/cleaning-reminders'
     | '/api/public/cron/deal-leadership-reports'
@@ -988,6 +1000,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedZavadyIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/zisky/': {
+      id: '/_authenticated/zisky/'
+      path: '/zisky'
+      fullPath: '/zisky/'
+      preLoaderRoute: typeof AuthenticatedZiskyIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/inbound-email': {
       id: '/api/public/inbound-email'
       path: '/api/public/inbound-email'
@@ -1135,6 +1154,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedUkolyIndexRoute: typeof AuthenticatedUkolyIndexRoute
   AuthenticatedVykupyIndexRoute: typeof AuthenticatedVykupyIndexRoute
   AuthenticatedZavadyIndexRoute: typeof AuthenticatedZavadyIndexRoute
+  AuthenticatedZiskyIndexRoute: typeof AuthenticatedZiskyIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1163,6 +1183,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedUkolyIndexRoute: AuthenticatedUkolyIndexRoute,
   AuthenticatedVykupyIndexRoute: AuthenticatedVykupyIndexRoute,
   AuthenticatedZavadyIndexRoute: AuthenticatedZavadyIndexRoute,
+  AuthenticatedZiskyIndexRoute: AuthenticatedZiskyIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

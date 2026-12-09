@@ -41,7 +41,8 @@ type ModuleKey =
   | "tasks"
   | "demo_orders"
   | "evidence_zakazek"
-  | "cleaning";
+  | "cleaning"
+  | "zisky";
 
 export function CommandPalette({
   isAdmin,
@@ -119,6 +120,7 @@ export function CommandPalette({
       list.push({ label: "Schvalování", to: "/approvals", icon: CheckSquare });
     if (can("logbook")) list.push({ label: "Kniha jízd", to: "/logbook", icon: BookOpen });
     if (can("evidence_zakazek")) list.push({ label: "Evidence zakázek", to: "/evidence-zakazek", icon: FileText });
+    if (can("zisky")) list.push({ label: "Zisky", to: "/zisky", icon: FileText });
     if (isAdmin) list.push({ label: "Uživatelé", to: "/admin/users", icon: Users });
     if (isAdmin) list.push({ label: "Šablony dokumentů", to: "/admin/templates", icon: FileText });
     return list;

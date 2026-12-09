@@ -120,6 +120,20 @@
       "when": 1796807524938,
       "tag": "0016_require_module_for_record_access",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796833977162,
+      "tag": "0017_add_zisky_module_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796833995067,
+      "tag": "0018_create_profit_tables",
+      "breakpoints": true
     }
   ]
 }

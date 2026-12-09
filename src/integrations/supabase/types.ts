@@ -1906,6 +1906,122 @@ export type Database = {
         }
         Relationships: []
       }
+      profit_sales: {
+        Row: {
+          bonus: number | null
+          counts: boolean
+          created_at: string
+          created_by: string | null
+          dobropisy: number | null
+          doplnkove: number | null
+          faktura: number | null
+          gap: number | null
+          id: string
+          kanal: string | null
+          leasing: number | null
+          model: string | null
+          month: number
+          naklady: number | null
+          nenarokove: number | null
+          participace: number | null
+          poradi: number | null
+          poznamka: string | null
+          prihlaseno: boolean | null
+          prodej: number | null
+          prodejce: string | null
+          provize: number | null
+          reg_month: number | null
+          sleva: number | null
+          updated_at: string
+          vis: string | null
+          year: number
+          zakaznik: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bonus?: number | null
+          counts?: boolean
+          created_at?: string
+          created_by?: string | null
+          dobropisy?: number | null
+          doplnkove?: number | null
+          faktura?: number | null
+          gap?: number | null
+          id?: string
+          kanal?: string | null
+          leasing?: number | null
+          model?: string | null
+          month: number
+          naklady?: number | null
+          nenarokove?: number | null
+          participace?: number | null
+          poradi?: number | null
+          poznamka?: string | null
+          prihlaseno?: boolean | null
+          prodej?: number | null
+          prodejce?: string | null
+          provize?: number | null
+          reg_month?: number | null
+          sleva?: number | null
+          updated_at?: string
+          vis?: string | null
+          year: number
+          zakaznik?: string | null
+        }
+        Update: {
+          bonus?: number | null
+          counts?: boolean
+          created_at?: string
+          created_by?: string | null
+          dobropisy?: number | null
+          doplnkove?: number | null
+          faktura?: number | null
+          gap?: number | null
+          id?: string
+          kanal?: string | null
+          leasing?: number | null
+          model?: string | null
+          month?: number
+          naklady?: number | null
+          nenarokove?: number | null
+          participace?: number | null
+          poradi?: number | null
+          poznamka?: string | null
+          prihlaseno?: boolean | null
+          prodej?: number | null
+          prodejce?: string | null
+          provize?: number | null
+          reg_month?: number | null
+          sleva?: number | null
+          updated_at?: string
+          vis?: string | null
+          year?: number
+          zakaznik?: string | null
+        }
+        Relationships: []
+      }
+      profit_targets: {
+        Row: {
+          month: number
+          target: number
+          updated_at: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          month: number
+          target?: number
+          updated_at?: string
+          year: number
+        }
+        Update: {
+          month?: number
+          target?: number
+          updated_at?: string
+          year?: number
+        }
+        Relationships: []
+      }
       purchases: {
         Row: {
           amount: number | null
@@ -2679,6 +2795,7 @@ export type Database = {
         | "demo_orders"
         | "evidence_zakazek"
         | "cleaning"
+        | "zisky"
       app_role: "admin" | "employee"
       approval_status: "pending" | "approved" | "rejected"
       claim_status:
@@ -2846,6 +2963,7 @@ export const Constants = {
         "demo_orders",
         "evidence_zakazek",
         "cleaning",
+        "zisky",
       ],
       app_role: ["admin", "employee"],
       approval_status: ["pending", "approved", "rejected"],
