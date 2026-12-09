@@ -182,7 +182,7 @@ function ZiskyPage() {
               {sellers.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
             </SelectContent>
           </Select>
-          <div className="relative min-w-0 flex-1 sm:max-w-xs">
+          <div className="relative w-full min-w-0 sm:w-auto sm:max-w-xs sm:flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Model, VIS, zákazník…" className="pl-8" />
           </div>
@@ -217,7 +217,7 @@ function ZiskyPage() {
             <Table>
               <TableHeader><TableRow>
                 <TableHead>Prodejce</TableHead><TableHead className="text-right">Předáno</TableHead>
-                <TableHead className="text-right">Zisk</TableHead><TableHead className="text-right">Zisk vč. bonusu</TableHead>
+                <TableHead className="text-right">Zisk</TableHead><TableHead className="hidden text-right sm:table-cell">Zisk vč. bonusu</TableHead>
               </TableRow></TableHeader>
               <TableBody>
                 {summary.sellers.map((s) => (
@@ -225,7 +225,7 @@ function ZiskyPage() {
                     <TableCell className="font-medium">{s.prodejce}</TableCell>
                     <TableCell className="text-right tabular-nums">{s.kusy}</TableCell>
                     <TableCell className="text-right tabular-nums">{czk(s.zisk)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{czk(s.ziskSBonusem)}</TableCell>
+                    <TableCell className="hidden text-right tabular-nums sm:table-cell">{czk(s.ziskSBonusem)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -246,7 +246,7 @@ function ZiskyPage() {
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                         <div className="min-w-0">
                           <div className="truncate font-medium">{s.zakaznik ?? "—"}</div>
-                          <div className="truncate text-xs text-muted-foreground">{s.model} · <span className="font-mono">{s.vis}</span> · {s.prodejce}</div>
+                          <div className="truncate text-xs text-muted-foreground">{monthNum === null ? `${MONTHS_CS[s.month - 1]} · ` : ""}{s.model} · <span className="font-mono">{s.vis}</span> · {s.prodejce}</div>
                         </div>
                         <div className={`text-right font-semibold tabular-nums ${zisk(s) < 0 ? "text-destructive" : ""}`}>{czk(zisk(s))}</div>
                       </div>
