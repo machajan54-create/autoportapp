@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nakup, summarize, zisk, ziskSBonusem, sumExtras, type ProfitSale } from "@/lib/zisky";
+import { nakup, summarize, zisk, ziskSBonusem, sumExtras, groupStats, monthlyStats, type ProfitSale } from "@/lib/zisky";
 
 const base: ProfitSale = {
   id: "1", year: 2026, month: 1, poradi: 1, counts: true, ddg: false, prihlaseno: true, reg_month: 1,
@@ -34,5 +34,14 @@ describe("zisky", () => {
     ];
     expect(sumExtras(ex, 1)).toBe(10000);
     expect(sumExtras(ex, null)).toBe(15000);
+  });
+  it("statistiky po skupinách počítají kusy, zisk a průměr", () => {
+    const g = groupStats([{ ...base, model: "C4" }, { ...base, model: "C4" }, { ...base, model: null }], "model");
+    expect(g[0]).toMatchObject({ name: "C4", kusy: 2, prumer: zisk(base) });
+    expect(g[1]!.name).toBe("Neuvedeno");
+  });
+  it("měsíční statistika počítá do kusů jen započítané vozy", () => {
+    const m = monthlyStats([base, { ...base, counts: false }], { 1: 20 }, []);
+    expect(m[0]).toMatchObject({ kusy: 1, cil: 20 });
   });
 });

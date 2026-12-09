@@ -98,3 +98,31 @@ export type ProfitExtra = { id: string; year: number; month: number; kind: Profi
 export function sumExtras(extras: ProfitExtra[], month: number | null): number {
   return extras.filter((e) => month === null || e.month === month).reduce((a, e) => a + Number(e.amount || 0), 0);
 }
+
+export type MonthStat = { month: number; label: string; kusy: number; cil: number; zisk: number; extras: number };
+
+/** Měsíční přehled roku: předané kusy (jen započítané), cíl, zisk vozů vč. bonusu a samostatné položky. */
+export function monthlyStats(sales: ProfitSale[], targets: Record<number, number>, extras: ProfitExtra[]): MonthStat[] {
+  return MONTHS_CS.map((label, i) => {
+    const m = i + 1;
+    const ms = sales.filter((s) => s.month === m);
+    return {
+      month: m, label: label.slice(0, 3), kusy: ms.filter((s) => s.counts).length, cil: targets[m] ?? 0,
+      zisk: ms.reduce((a, s) => a + ziskSBonusem(s), 0), extras: sumExtras(extras, m),
+    };
+  });
+}
+
+export type GroupStat = { name: string; kusy: number; zisk: number; prumer: number };
+
+/** Seskupení vozů podle pole (model, kanál) s počtem, ziskem a průměrem na vůz. */
+export function groupStats(sales: ProfitSale[], key: "model" | "kanal"): GroupStat[] {
+  const map = new Map<string, { kusy: number; zisk: number }>();
+  for (const s of sales) {
+    const name = s[key]?.trim() || "Neuvedeno";
+    const cur = map.get(name) ?? { kusy: 0, zisk: 0 };
+    cur.kusy += 1; cur.zisk += zisk(s);
+    map.set(name, cur);
+  }
+  return [...map.entries()].map(([name, v]) => ({ name, ...v, prumer: v.kusy ? v.zisk / v.kusy : 0 })).sort((a, b) => b.kusy - a.kusy);
+}

@@ -4,6 +4,7 @@ import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@ta
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Pencil, Plus, Search, Target, Trash2, TrendingUp } from "lucide-react";
+import { ZiskyStats } from "@/components/ZiskyStats";
 import { AdminShell } from "@/components/AdminShell";
 import { EmptyState } from "@/components/app/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -294,6 +295,8 @@ function ZiskyPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <ZiskyStats sales={data.sales} periodSales={periodSales} targets={data.targets} extras={data.extras} />
 
         <Card>
           <CardHeader><CardTitle className="text-base">Prodejci</CardTitle></CardHeader>
