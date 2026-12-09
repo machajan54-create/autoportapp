@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Pencil, Plus, Search, Target, Trash2, TrendingUp } from "lucide-react";
+import { BarChart3, Pencil, Plus, Search, Target, Trash2, TrendingUp } from "lucide-react";
 import { ZiskyStats } from "@/components/ZiskyStats";
 import { AdminShell } from "@/components/AdminShell";
 import { EmptyState } from "@/components/app/EmptyState";
@@ -92,6 +92,7 @@ function ZiskyPage() {
   const [editing, setEditing] = useState<ProfitSale | "new" | null>(null);
   const [form, setForm] = useState<Form>({});
   const [targetOpen, setTargetOpen] = useState(false);
+  const [showStats, setShowStats] = useState(false);
   const [targetVal, setTargetVal] = useState("");
 
   const save = useServerFn(saveProfitSale);
@@ -183,9 +184,14 @@ function ZiskyPage() {
             </h1>
             <p className="text-sm text-muted-foreground">Prodané nové vozy, plnění cílů a zisk po prodejcích</p>
           </div>
+          <div className="flex shrink-0 gap-2">
+          <Button variant={showStats ? "default" : "outline"} onClick={() => setShowStats((v) => !v)} aria-pressed={showStats}>
+            <BarChart3 className="mr-1 h-4 w-4" /> Dashboard
+          </Button>
           <Button onClick={() => openEdit("new")} className="shrink-0">
             <Plus className="mr-1 h-4 w-4" /> Přidat vůz
           </Button>
+          </div>
         </header>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -208,6 +214,10 @@ function ZiskyPage() {
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Model, VIS, zákazník…" className="pl-8" />
           </div>
         </div>
+
+        {showStats && (
+          <ZiskyStats sales={data.sales} periodSales={periodSales} targets={data.targets} extras={data.extras} />
+        )}
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Card>
@@ -295,8 +305,6 @@ function ZiskyPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-
-        <ZiskyStats sales={data.sales} periodSales={periodSales} targets={data.targets} extras={data.extras} />
 
         <Card>
           <CardHeader><CardTitle className="text-base">Prodejci</CardTitle></CardHeader>
