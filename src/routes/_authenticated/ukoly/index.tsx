@@ -84,7 +84,7 @@ export const Route = createFileRoute("/_authenticated/ukoly/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám úkoly…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -93,13 +93,13 @@ export const Route = createFileRoute("/_authenticated/ukoly/")({
 
 const PRIORITY_STYLE: Record<string, string> = {
   low: "bg-muted text-foreground/80",
-  medium: "bg-blue-100 text-blue-700",
-  high: "bg-amber-100 text-amber-800",
+  medium: "bg-primary/10 text-primary",
+  high: "bg-warning/10 text-warning-foreground",
 };
 const STATUS_STYLE: Record<string, string> = {
   todo: "bg-muted text-foreground/80",
-  in_progress: "bg-amber-100 text-amber-800",
-  done: "bg-emerald-100 text-emerald-700",
+  in_progress: "bg-warning/10 text-warning-foreground",
+  done: "bg-success/10 text-success",
 };
 
 function TasksPage() {
@@ -225,7 +225,7 @@ function TasksPage() {
               <CheckSquare className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold">Úkoly</h1>
+              <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Úkoly</h1>
               <p className="text-sm text-muted-foreground">Sledování úkolů, přiřazení a stavu.</p>
             </div>
           </div>
@@ -381,7 +381,7 @@ function TasksPage() {
                         if (!isNewActivity) return null;
                         return (
                           <div className="mt-2">
-                            <Badge className="border-transparent bg-amber-100 text-amber-800">
+                            <Badge className="border-transparent bg-warning/10 text-warning-foreground">
                               Nová aktivita
                             </Badge>
                           </div>
@@ -439,8 +439,8 @@ function TasksPage() {
                                 className={cn(
                                   "border-transparent",
                                   newComment
-                                    ? "bg-rose-100 text-rose-700"
-                                    : "bg-amber-100 text-amber-800",
+                                    ? "bg-destructive/10 text-destructive"
+                                    : "bg-warning/10 text-warning-foreground",
                                 )}
                               >
                                 {newComment ? "Nový komentář" : "Nová aktivita"}

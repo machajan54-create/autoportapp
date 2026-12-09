@@ -74,7 +74,7 @@ export const Route = createFileRoute("/_authenticated/deals/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám případy…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -83,10 +83,10 @@ export const Route = createFileRoute("/_authenticated/deals/")({
 
 const STAGE_STYLE: Record<string, string> = {
   lead: "bg-muted text-foreground/80",
-  contacted: "bg-blue-100 text-blue-700",
-  offer: "bg-amber-100 text-amber-800",
-  won: "bg-emerald-100 text-emerald-700",
-  lost: "bg-red-100 text-red-700",
+  contacted: "bg-primary/10 text-primary",
+  offer: "bg-warning/10 text-warning-foreground",
+  won: "bg-success/10 text-success",
+  lost: "bg-destructive/10 text-destructive",
 };
 
 type DealRow = {
@@ -374,7 +374,7 @@ function DealsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Car className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-semibold">Obchodní případy – vozy</h1>
+            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Obchodní případy</h1>
           </div>
           <div className="flex flex-wrap gap-2">
           <Button variant="outline" asChild>
@@ -402,7 +402,7 @@ function DealsPage() {
           </Card>
           <Card className="p-4">
             <div className="text-xs text-muted-foreground">Prodané vozy (celkem)</div>
-            <div className="mt-1 text-2xl font-semibold text-emerald-700">
+            <div className="mt-1 text-2xl font-semibold text-success">
               {totals.wonCount}
             </div>
           </Card>

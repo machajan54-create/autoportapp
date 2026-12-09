@@ -67,7 +67,7 @@ export const Route = createFileRoute("/_authenticated/logbook/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám knihu jízd…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -570,7 +570,7 @@ function LogbookPage() {
                 const v = vehicleById.get(e.vehicle_id);
                 const isRefuel = num(e.fuel_liters) !== null;
                 return (
-                  <TableRow key={e.id} className={isRefuel ? "bg-amber-50/40" : undefined}>
+                  <TableRow key={e.id} className={isRefuel ? "bg-warning/10/40" : undefined}>
                     <TableCell className="whitespace-nowrap">{e.entry_date}</TableCell>
                     {selectedVehicleId === "all" && (
                       <TableCell className="whitespace-nowrap text-xs">
@@ -596,7 +596,7 @@ function LogbookPage() {
                           href={receiptUrls[e.receipt_path]}
                           target="_blank"
                           rel="noreferrer"
-                          className="mr-1 inline-flex h-9 w-9 items-center justify-center rounded-md text-amber-700 hover:bg-muted"
+                          className="mr-1 inline-flex h-9 w-9 items-center justify-center rounded-md text-warning-foreground hover:bg-muted"
                           aria-label="Otevřít účtenku"
                           title="Otevřít účtenku"
                         >
@@ -651,7 +651,7 @@ function LogbookPage() {
                     <TableCell>{v.responsible_person || "—"}</TableCell>
                     <TableCell>
                       {v.active ? (
-                        <Badge variant="outline" className="bg-emerald-50 text-emerald-700">
+                        <Badge variant="outline" className="bg-success/10 text-success">
                           Aktivní
                         </Badge>
                       ) : (
@@ -825,7 +825,7 @@ function LogbookPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 rounded-md border border-amber-200 bg-amber-50/50 p-3">
+            <div className="grid grid-cols-2 gap-3 rounded-md border border-warning/30 bg-warning/10/50 p-3">
               <div>
                 <Label>Tankování – PHM (l)</Label>
                 <Input

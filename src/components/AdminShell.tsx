@@ -306,7 +306,7 @@ export function AdminShell({
           </div>
         </header>
         <main className="min-w-0 flex-1 overflow-x-hidden pb-20 md:pb-0">{denied ?? children}</main>
-        <nav aria-label="Rychlá navigace" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar pb-[env(safe-area-inset-bottom)] text-sidebar-foreground md:hidden">
+        <nav aria-label="Rychlá navigace" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-sidebar-border bg-sidebar pb-[env(safe-area-inset-bottom)] text-sidebar-foreground md:hidden">
           {[
             (access?.isAdmin || can("dashboard")) ? { to: "/dashboard" as const, label: "Přehled", icon: LayoutDashboard } : null,
             can("deals") ? { to: "/deals" as const, label: "Obchod", icon: Briefcase } : null,
@@ -323,7 +323,7 @@ export function AdminShell({
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
+                    "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
                     active ? "text-sidebar-primary" : "text-sidebar-muted hover:text-sidebar-foreground",
                   )}
                 >
@@ -335,7 +335,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="col-start-5 flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-sidebar-muted hover:text-sidebar-foreground"
+            className="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-sidebar-muted hover:text-sidebar-foreground"
           >
             <Menu className="h-5 w-5" />
             Menu

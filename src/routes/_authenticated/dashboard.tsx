@@ -48,12 +48,12 @@ function StorageUsageCard() {
   });
   if (!data) return null;
   const bar =
-    data.level === "critical" ? "bg-rose-500" : data.level === "warn" ? "bg-amber-500" : "bg-emerald-500";
+    data.level === "critical" ? "bg-destructive" : data.level === "warn" ? "bg-warning" : "bg-success";
   return (
     <div
       className={cn(
         "mt-6 rounded-2xl border bg-card p-4 shadow-card",
-        data.level === "critical" ? "border-rose-300" : data.level === "warn" ? "border-amber-300" : "border-border",
+        data.level === "critical" ? "border-destructive/30" : data.level === "warn" ? "border-warning/30" : "border-border",
       )}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -334,7 +334,7 @@ function DashboardPage() {
             </h1>
           </div>
           <div className="hidden text-sm font-medium text-muted-foreground sm:flex sm:items-center sm:gap-2">
-            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-success" />
             Aktualizováno: Právě teď
           </div>
         </header>
@@ -345,19 +345,19 @@ function DashboardPage() {
         <div className="mt-6 flex flex-wrap gap-2">
           <Link
             to="/vykupy"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-success px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-success"
           >
             <Plus className="h-4 w-4" /> Nový výkup
           </Link>
           <Link
             to="/ukoly"
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-primary"
           >
             <CheckSquare className="h-4 w-4" /> Nový úkol
           </Link>
           <Link
             to="/zavady"
-            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-rose-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-destructive px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-destructive"
           >
             <ClipboardList className="h-4 w-4" /> Hlášení závady
           </Link>
@@ -366,7 +366,7 @@ function DashboardPage() {
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12">
           {/* Pojistné události */}
           <div className="flex flex-col space-y-4 md:col-span-4">
-            <SectionHeader stripe="bg-blue-600" title="Pojistné události" to="/admin" />
+            <SectionHeader stripe="bg-primary" title="Pojistné události" to="/admin" />
             <div className="space-y-4 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-start justify-between">
                 <div className="min-w-0">
@@ -375,7 +375,7 @@ function DashboardPage() {
                     {activeClaims}
                   </p>
                 </div>
-                <div className="rounded-xl bg-blue-50 p-2.5 text-blue-600">
+                <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
                   <FolderOpen className="h-6 w-6" />
                 </div>
               </div>
@@ -385,8 +385,8 @@ function DashboardPage() {
                 className={cn(
                   "block rounded-xl border p-4 transition-colors",
                   unpaidVat > 0
-                    ? "border-red-100 bg-red-50 hover:bg-red-100/60"
-                    : "border-emerald-100 bg-emerald-50 hover:bg-emerald-100/60",
+                    ? "border-destructive/30 bg-destructive/10 hover:bg-destructive/10/60"
+                    : "border-success/30 bg-success/10 hover:bg-success/10/60",
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -394,7 +394,7 @@ function DashboardPage() {
                     <p
                       className={cn(
                         "text-xs font-bold uppercase tracking-wide",
-                        unpaidVat > 0 ? "text-red-700" : "text-emerald-700",
+                        unpaidVat > 0 ? "text-destructive" : "text-success",
                       )}
                     >
                       Neuhrazené DPH
@@ -402,7 +402,7 @@ function DashboardPage() {
                     <p
                       className={cn(
                         "text-2xl font-bold tabular-nums",
-                        unpaidVat > 0 ? "text-red-800" : "text-emerald-800",
+                        unpaidVat > 0 ? "text-destructive" : "text-success",
                       )}
                     >
                       {unpaidVat}
@@ -412,8 +412,8 @@ function DashboardPage() {
                     className={cn(
                       "flex h-8 w-8 items-center justify-center rounded-full",
                       unpaidVat > 0
-                        ? "animate-pulse bg-red-100 text-red-600"
-                        : "bg-emerald-100 text-emerald-600",
+                        ? "animate-pulse bg-destructive/10 text-destructive"
+                        : "bg-success/10 text-success",
                     )}
                   >
                     <AlertCircle className="h-5 w-5" />
@@ -430,7 +430,7 @@ function DashboardPage() {
 
           {/* Ojeté vozy */}
           <div className="flex flex-col space-y-4 md:col-span-8">
-            <SectionHeader stripe="bg-emerald-500" title="Ojeté vozy" to="/vykupy" />
+            <SectionHeader stripe="bg-success" title="Ojeté vozy" to="/vykupy" />
 
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <MiniStat label="Aktivní výkupy" value={aktivniVykupy} />
@@ -439,7 +439,7 @@ function DashboardPage() {
               <MiniStat
                 label="Marže"
                 value={formatKc(totalMarze)}
-                valueClassName={totalMarze >= 0 ? "text-emerald-600" : "text-rose-600"}
+                valueClassName={totalMarze >= 0 ? "text-success" : "text-destructive"}
               />
             </div>
 
@@ -456,7 +456,7 @@ function DashboardPage() {
 
           {/* Docházka */}
           <div className="flex flex-col space-y-4 md:col-span-8">
-            <SectionHeader stripe="bg-amber-500" title="Docházka & personálie" to="/dochazka" />
+            <SectionHeader stripe="bg-warning" title="Docházka & personálie" to="/dochazka" />
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <div className="rounded-2xl border border-border bg-card p-5 shadow-card lg:col-span-2">
@@ -471,7 +471,7 @@ function DashboardPage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="mb-1 text-[11px] font-bold uppercase text-amber-600">
+                    <p className="mb-1 text-[11px] font-bold uppercase text-warning-foreground">
                       DPP limit (300 h/rok)
                     </p>
                     <p className="text-xs text-muted-foreground">
@@ -493,7 +493,7 @@ function DashboardPage() {
                             <span
                               className={cn(
                                 "font-mono text-xs font-semibold tabular-nums",
-                                w.over ? "text-rose-700" : "text-amber-700",
+                                w.over ? "text-destructive" : "text-warning-foreground",
                               )}
                             >
                               {w.hours.toFixed(1)} / 300 h{w.over ? " · překročeno" : ""}
@@ -503,7 +503,7 @@ function DashboardPage() {
                             <div
                               className={cn(
                                 "h-full rounded-full",
-                                w.over ? "bg-rose-500" : "bg-amber-400",
+                                w.over ? "bg-destructive" : "bg-warning",
                               )}
                               style={{ width: `${pct}%` }}
                             />
@@ -529,7 +529,7 @@ function DashboardPage() {
                         className="flex items-center justify-between rounded-xl bg-muted/60 p-3"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                             {initials(r.name)}
                           </div>
                           <span className="truncate text-sm font-semibold text-foreground/80">
@@ -550,19 +550,19 @@ function DashboardPage() {
                   label="V práci"
                   value={dochStats.inWork}
                   icon={<LogIn className="h-6 w-6" />}
-                  tint="bg-emerald-50 text-emerald-600"
+                  tint="bg-success/10 text-success"
                 />
                 <SideStat
                   label="Čekající absence"
                   value={dochStats.pendingAbs}
                   icon={<PalmtreeIcon className="h-6 w-6" />}
-                  tint="bg-amber-50 text-amber-600"
+                  tint="bg-warning/10 text-warning-foreground"
                 />
                 <SideStat
                   label="Aktivní zaměstnanci"
                   value={dochStats.activeEmps}
                   icon={<Timer className="h-6 w-6" />}
-                  tint="bg-blue-50 text-blue-600"
+                  tint="bg-primary/10 text-primary"
                 />
               </div>
             </div>
@@ -570,7 +570,7 @@ function DashboardPage() {
 
           {/* Závady */}
           <div className="flex flex-col space-y-4 md:col-span-4">
-            <SectionHeader stripe="bg-red-600" title="Závady" to="/zavady" />
+            <SectionHeader stripe="bg-destructive" title="Závady" to="/zavady" />
 
             <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-card">
               <div className="flex items-center gap-4">
@@ -580,9 +580,9 @@ function DashboardPage() {
                     {defectStats.open}
                   </p>
                 </div>
-                <div className="flex-1 rounded-xl border border-emerald-100 bg-emerald-50 p-3">
-                  <p className="text-[10px] font-bold uppercase text-emerald-700">Vyřešené</p>
-                  <p className="text-xl font-bold tabular-nums text-emerald-800">
+                <div className="flex-1 rounded-xl border border-success/30 bg-success/10 p-3">
+                  <p className="text-[10px] font-bold uppercase text-success">Vyřešené</p>
+                  <p className="text-xl font-bold tabular-nums text-success">
                     {defectStats.resolved}
                   </p>
                 </div>
@@ -591,7 +591,7 @@ function DashboardPage() {
               <div
                 className={cn(
                   "relative flex items-center justify-between overflow-hidden rounded-xl p-4 text-white",
-                  defectStats.critical > 0 ? "bg-rose-700" : "bg-sidebar",
+                  defectStats.critical > 0 ? "bg-destructive" : "bg-sidebar",
                 )}
               >
                 <div className="relative z-10">
@@ -603,7 +603,7 @@ function DashboardPage() {
                 <FileWarning
                   className={cn(
                     "absolute -bottom-2 -right-2 h-16 w-16",
-                    defectStats.critical > 0 ? "text-white opacity-20" : "text-rose-500 opacity-20",
+                    defectStats.critical > 0 ? "text-white opacity-20" : "text-destructive opacity-20",
                   )}
                 />
               </div>
@@ -645,7 +645,7 @@ function DashboardPage() {
               </div>
               <div className="flex justify-between border-t border-border/60 pt-2">
                 <span className="text-xs text-muted-foreground">Vyhráno · obrat</span>
-                <span className="text-xs font-bold tabular-nums text-emerald-700">
+                <span className="text-xs font-bold tabular-nums text-success">
                   {dealStats.wonCount} · {formatKc(dealStats.won)}
                 </span>
               </div>
@@ -705,7 +705,7 @@ function DashboardPage() {
                   "block rounded-xl border p-4 transition-colors",
                   approvalsStats.pendingPurchases + approvalsStats.pendingSuppliers > 0
                     ? "border-purple-100 bg-purple-50 hover:bg-purple-100/60"
-                    : "border-emerald-100 bg-emerald-50 hover:bg-emerald-100/60",
+                    : "border-success/30 bg-success/10 hover:bg-success/10/60",
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -715,7 +715,7 @@ function DashboardPage() {
                         "text-xs font-bold uppercase tracking-wide",
                         approvalsStats.pendingPurchases + approvalsStats.pendingSuppliers > 0
                           ? "text-purple-700"
-                          : "text-emerald-700",
+                          : "text-success",
                       )}
                     >
                       Čeká na schválení
@@ -725,7 +725,7 @@ function DashboardPage() {
                         "text-3xl font-bold tabular-nums",
                         approvalsStats.pendingPurchases + approvalsStats.pendingSuppliers > 0
                           ? "text-purple-800"
-                          : "text-emerald-800",
+                          : "text-success",
                       )}
                     >
                       {approvalsStats.pendingPurchases + approvalsStats.pendingSuppliers}
@@ -736,7 +736,7 @@ function DashboardPage() {
                       "flex h-10 w-10 items-center justify-center rounded-full",
                       approvalsStats.pendingPurchases + approvalsStats.pendingSuppliers > 0
                         ? "bg-purple-100 text-purple-600"
-                        : "bg-emerald-100 text-emerald-600",
+                        : "bg-success/10 text-success",
                     )}
                   >
                     <CheckSquare className="h-5 w-5" />
@@ -780,7 +780,7 @@ function SectionHeader({ stripe, title, to }: { stripe: string; title: string; t
       </h2>
       <Link
         to={to}
-        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary"
       >
         Otevřít modul <ArrowRight className="h-3 w-3" />
       </Link>
@@ -877,7 +877,7 @@ function PricerLeaderboard({
       {list.map((r) => (
         <div key={r.name} className="flex items-center justify-between py-2.5 text-sm">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success/10 text-xs font-bold text-success">
               {initials(r.name)}
             </div>
             <span className="truncate font-semibold text-foreground/80">{r.name}</span>
@@ -886,7 +886,7 @@ function PricerLeaderboard({
             <span>{r.deals} obchodů</span>
             <span className="hidden sm:inline">obrat {formatKc(r.obrat)}</span>
             <span
-              className={cn("font-semibold", r.marze >= 0 ? "text-emerald-600" : "text-rose-600")}
+              className={cn("font-semibold", r.marze >= 0 ? "text-success" : "text-destructive")}
             >
               {formatKc(r.marze)}
             </span>
@@ -911,35 +911,35 @@ const MODULE_META: Record<
     label: "Pojistné zakázky",
     to: "/admin",
     description: "Spravujte pojistné události.",
-    color: "bg-blue-500",
+    color: "bg-primary",
     icon: FolderOpen,
   },
   vykupy: {
     label: "Ojeté vozy",
     to: "/vykupy",
     description: "Výkupy a prodeje vozidel.",
-    color: "bg-emerald-500",
+    color: "bg-success",
     icon: CarIcon,
   },
   vykupy_external: {
     label: "Ojeté vozy – externí",
     to: "/vykupy",
     description: "Externí nacenění výkupů.",
-    color: "bg-emerald-400",
+    color: "bg-success",
     icon: CarIcon,
   },
   dochazka: {
     label: "Docházka",
     to: "/dochazka",
     description: "Vaše příchody, odchody a dovolené.",
-    color: "bg-amber-500",
+    color: "bg-warning",
     icon: Timer,
   },
   defects: {
     label: "Závady",
     to: "/zavady",
     description: "Hlášení a řešení závad.",
-    color: "bg-rose-500",
+    color: "bg-destructive",
     icon: AlertTriangle,
   },
   deals: {
@@ -967,7 +967,7 @@ const MODULE_META: Record<
     label: "Schvalování",
     to: "/approvals",
     description: "Vaše žádosti a nákupy.",
-    color: "bg-orange-500",
+    color: "bg-primary",
     icon: ClipboardList,
   },
   users: {
@@ -1099,7 +1099,7 @@ function UserDashboard({ modules }: { modules: string[] }) {
                     <UserStat
                       label="Po termínu"
                       value={myTaskStats.overdue}
-                      valueClassName={myTaskStats.overdue > 0 ? "text-rose-600" : ""}
+                      valueClassName={myTaskStats.overdue > 0 ? "text-destructive" : ""}
                     />
                   </div>
                 );
@@ -1110,12 +1110,12 @@ function UserDashboard({ modules }: { modules: string[] }) {
                     <UserStat
                       label="V práci"
                       value={myDochStats.inWork ? "Ano" : "Ne"}
-                      valueClassName={myDochStats.inWork ? "text-emerald-600" : "text-muted-foreground"}
+                      valueClassName={myDochStats.inWork ? "text-success" : "text-muted-foreground"}
                     />
                     <UserStat
                       label="Žádosti"
                       value={myDochStats.pendingAbs}
-                      valueClassName={myDochStats.pendingAbs > 0 ? "text-amber-600" : ""}
+                      valueClassName={myDochStats.pendingAbs > 0 ? "text-warning-foreground" : ""}
                     />
                   </div>
                 );
@@ -1125,7 +1125,7 @@ function UserDashboard({ modules }: { modules: string[] }) {
                     <UserStat
                       label="Čeká"
                       value={myApprovalStats.pending}
-                      valueClassName={myApprovalStats.pending > 0 ? "text-amber-600" : ""}
+                      valueClassName={myApprovalStats.pending > 0 ? "text-warning-foreground" : ""}
                     />
                     <UserStat label="Schváleno" value={myApprovalStats.approved} />
                     <UserStat label="Celkem" value={myApprovalStats.total} />

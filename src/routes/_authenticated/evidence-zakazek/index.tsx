@@ -117,7 +117,7 @@ function EvidencePage() {
     <AdminShell requireModule="evidence_zakazek">
       <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
         <header>
-          <h1 className="text-2xl font-semibold">Evidence zakázek</h1>
+          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Evidence zakázek</h1>
           <p className="text-sm text-muted-foreground">Plán předávání nových vozů a vozů CČR</p>
         </header>
         <Tabs defaultValue="orders">

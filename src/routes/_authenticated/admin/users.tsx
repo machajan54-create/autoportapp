@@ -397,7 +397,7 @@ function UsersPage() {
                   label="Aktivních"
                   value={activeCnt}
                   icon={<UserCheck className="h-4 w-4" />}
-                  tint="bg-emerald-100 text-emerald-700"
+                  tint="bg-success/10 text-success"
                 />
                 <StatTile
                   label="Super adminů"
@@ -409,7 +409,7 @@ function UsersPage() {
                   label="Čeká na schválení"
                   value={pendingCnt}
                   icon={<AlertCircle className="h-4 w-4" />}
-                  tint="bg-amber-100 text-amber-800"
+                  tint="bg-warning/10 text-warning-foreground"
                 />
               </div>
 
@@ -474,12 +474,12 @@ function UsersPage() {
                               </span>
                             )}
                             {pending && (
-                              <span className="rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
+                              <span className="rounded-md border border-warning/30 bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning-foreground">
                                 Čeká na schválení
                               </span>
                             )}
                             {banned && (
-                              <span className="rounded-md border border-rose-300 bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-900">
+                              <span className="rounded-md border border-destructive/30 bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
                                 Deaktivován
                               </span>
                             )}
@@ -726,8 +726,8 @@ function UsersPage() {
               nastavit nové, nebo vygenerovat náhodné.
             </p>
             {pwdGenerated ? (
-              <div className="rounded-md border bg-amber-50 p-3">
-                <div className="mb-1 text-xs font-medium text-amber-900">
+              <div className="rounded-md border bg-warning/10 p-3">
+                <div className="mb-1 text-xs font-medium text-warning-foreground">
                   Nové heslo (zobrazeno pouze jednou – uložte si ho):
                 </div>
                 <div className="flex items-center gap-2">
@@ -876,7 +876,7 @@ function IconAction({
       aria-label={label}
       className={cn(
         "inline-flex h-9 w-9 items-center justify-center rounded-md border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground",
-        destructive && "hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600",
+        destructive && "hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive",
       )}
     >
       {children}

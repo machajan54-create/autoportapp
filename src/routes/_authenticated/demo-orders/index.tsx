@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/demo-orders/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám objednávky…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -54,9 +54,9 @@ const STATUS_LABEL: Record<string, string> = {
 };
 const STATUS_CLASS: Record<string, string> = {
   draft: "bg-muted text-muted-foreground",
-  sent_for_signature: "bg-amber-100 text-amber-900 border-amber-300",
-  signed: "bg-emerald-100 text-emerald-900 border-emerald-300",
-  cancelled: "bg-rose-100 text-rose-900 border-rose-300",
+  sent_for_signature: "bg-warning/10 text-warning-foreground border-warning/30",
+  signed: "bg-success/10 text-success border-success/30",
+  cancelled: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
 function fmtKc(n: number | null | undefined) {
@@ -176,7 +176,7 @@ function DemoOrdersList() {
                       entityId={r.id}
                       entityLabel={`Objednávka ${r.order_number ?? ""}`}
                       size="icon"
-                      className="h-8 w-8 text-rose-600"
+                      className="h-8 w-8 text-destructive"
                       title="Požádat o smazání objednávky"
                     />
                   </TableCell>

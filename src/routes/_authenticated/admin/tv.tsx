@@ -569,7 +569,7 @@ function TvAdmin() {
                       e.stopPropagation();
                       remove(s.id);
                     }}
-                    className="rounded p-1 text-muted-foreground hover:bg-rose-50 hover:text-rose-600"
+                    className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -984,7 +984,7 @@ function NewsManager() {
             <Switch checked={n.active} onCheckedChange={() => toggle(n.id, n.active)} />
             <button
               onClick={() => del(n.id)}
-              className="rounded p-1 text-muted-foreground hover:bg-rose-50 hover:text-rose-600"
+              className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
             >
               <Trash2 className="h-4 w-4" />
             </button>

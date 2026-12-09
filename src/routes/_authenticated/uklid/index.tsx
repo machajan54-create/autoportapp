@@ -70,7 +70,7 @@ export const Route = createFileRoute("/_authenticated/uklid/")({
     ]),
   pendingComponent: () => <div className="p-8 text-sm text-muted-foreground">Načítám úklid…</div>,
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -225,7 +225,7 @@ function CleaningPage() {
                                 <span className="text-xs text-muted-foreground">{t.note}</span>
                               )}
                               {log && (
-                                <span className="text-xs text-emerald-600">
+                                <span className="text-xs text-success">
                                   <Check className="mr-1 inline h-3 w-3" />
                                   {log.done_by_name ?? "Splněno"}
                                 </span>

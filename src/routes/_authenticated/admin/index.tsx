@@ -39,11 +39,11 @@ const filters: { key: FilterKey; label: string }[] = [
 
 const statusMeta: Record<string, { label: string; cls: string }> = {
   new: { label: "Nová", cls: "bg-primary/10 text-primary border-primary/20" },
-  in_progress: { label: "V opravě", cls: "bg-amber-100 text-amber-900 border-amber-200" },
-  in_repair: { label: "V opravě", cls: "bg-amber-100 text-amber-900 border-amber-200" },
+  in_progress: { label: "V opravě", cls: "bg-warning/10 text-warning-foreground border-warning/30" },
+  in_repair: { label: "V opravě", cls: "bg-warning/10 text-warning-foreground border-warning/30" },
   waiting_vat: { label: "Čeká na DPH", cls: "bg-violet-100 text-violet-900 border-violet-200" },
-  closed: { label: "Dokončeno", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" },
-  done: { label: "Dokončeno", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" },
+  closed: { label: "Dokončeno", cls: "bg-success/10 text-success border-success/30" },
+  done: { label: "Dokončeno", cls: "bg-success/10 text-success border-success/30" },
 };
 
 function isActive(s: string) {
@@ -103,18 +103,18 @@ function AdminList() {
           <StatCard
             label="Neuhrazené DPH"
             value={stats.unpaidVat}
-            icon={<AlertCircle className="h-5 w-5 text-rose-600" />}
-            tint="bg-rose-100"
+            icon={<AlertCircle className="h-5 w-5 text-destructive" />}
+            tint="bg-destructive/10"
           />
           <StatCard
             label="Celkem v databázi"
             value={stats.total}
-            icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" />}
-            tint="bg-emerald-100"
+            icon={<CheckCircle2 className="h-5 w-5 text-success" />}
+            tint="bg-success/10"
           />
           <Link
             to="/nahlasit"
-            className="flex items-center justify-between rounded-xl bg-orange-500 p-5 text-white shadow-sm transition hover:bg-orange-600"
+            className="flex items-center justify-between rounded-xl bg-primary p-5 text-white shadow-sm transition hover:bg-primary"
           >
             <span className="text-lg font-semibold leading-tight">
               Zadat pojistnou
@@ -230,7 +230,7 @@ function AdminList() {
                       entityId={c.id}
                       entityLabel={`Zakázka ${c.pu_number ?? ""}`}
                       size="icon"
-                      className="rounded-md p-2 text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600"
+                      className="rounded-md p-2 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
                       title="Požádat o smazání zakázky"
                     />
                   </div>

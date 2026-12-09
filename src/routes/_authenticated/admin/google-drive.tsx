@@ -340,7 +340,7 @@ function GoogleDrivePage() {
                   {status.isLoading ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : connected ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 text-success" />
                   ) : (
                     <XCircle className="h-5 w-5 text-destructive" />
                   )}
@@ -743,7 +743,7 @@ function GoogleDrivePage() {
                   {runs.data.runs.map((r: any) => (
                     <li key={r.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                       {r.status === "success" ? (
-                        <Badge className="bg-green-600 hover:bg-green-600">
+                        <Badge className="bg-success hover:bg-success">
                           <CheckCircle2 className="mr-1 h-3 w-3" /> Hotovo
                         </Badge>
                       ) : r.status === "running" ? (
@@ -1053,9 +1053,9 @@ function GoogleDrivePage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {!ghStatus.data?.hasToken && (
-              <div className="rounded-md border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
+              <div className="rounded-md border border-warning/40 bg-warning/5 p-3 text-sm">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-foreground" />
                   <div>
                     <div className="font-medium">Chybí GitHub token</div>
                     <p className="text-xs text-muted-foreground">
@@ -1113,7 +1113,7 @@ function GoogleDrivePage() {
             {ghStatus.data?.repo && (
               <div className="rounded-md border bg-muted/30 p-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  <CheckCircle2 className="h-4 w-4 text-success" />
                   <span className="font-medium">{ghStatus.data.repo.full_name}</span>
                   <Badge variant="outline" className="text-xs">
                     {ghStatus.data.repo.private ? "privátní" : "veřejný"}
@@ -1229,7 +1229,7 @@ function GoogleDrivePage() {
                   {ghRuns.data.runs.map((r: any) => (
                     <li key={r.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                       {r.status === "success" ? (
-                        <Badge className="bg-green-600 hover:bg-green-600">
+                        <Badge className="bg-success hover:bg-success">
                           <CheckCircle2 className="mr-1 h-3 w-3" /> Hotovo
                         </Badge>
                       ) : r.status === "running" ? (
@@ -1373,7 +1373,7 @@ function ValidationReport({ result }: { result: any }) {
   return (
     <div
       className={`mt-2 space-y-1 rounded-md border p-3 text-xs ${
-        ok ? "border-emerald-500/40 bg-emerald-500/5" : "border-destructive/50 bg-destructive/5"
+        ok ? "border-success/40 bg-success/5" : "border-destructive/50 bg-destructive/5"
       }`}
     >
       <p className="font-medium">
@@ -1403,7 +1403,7 @@ function ValidationReport({ result }: { result: any }) {
         </ul>
       )}
       {result.warnings?.length > 0 && (
-        <ul className="list-disc space-y-0.5 pl-4 text-amber-600">
+        <ul className="list-disc space-y-0.5 pl-4 text-warning-foreground">
           {result.warnings.map((w: string, i: number) => (
             <li key={i}>{w}</li>
           ))}
@@ -1532,7 +1532,7 @@ function BackupHistoryCard() {
                   <TableRow key={r.id} className={r.status === "error" ? "bg-destructive/5" : ""}>
                     <TableCell>
                       {r.status === "success" ? (
-                        <Badge variant="outline" className="gap-1 text-emerald-600">
+                        <Badge variant="outline" className="gap-1 text-success">
                           <CheckCircle2 className="h-3 w-3" /> OK
                         </Badge>
                       ) : r.status === "error" ? (

@@ -73,7 +73,7 @@ export const Route = createFileRoute("/_authenticated/approvals")({
     <div className="p-8 text-sm text-muted-foreground">Načítám schválení…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/_authenticated/approvals")({
 
 function StatusBadge({ status }: { status: string }) {
   if (status === "approved")
-    return <Badge className="bg-green-600 hover:bg-green-600">Schváleno</Badge>;
+    return <Badge className="bg-success hover:bg-success">Schváleno</Badge>;
   if (status === "rejected") return <Badge variant="destructive">Zamítnuto</Badge>;
   return <Badge variant="secondary">Čeká</Badge>;
 }

@@ -47,13 +47,13 @@ export const Route = createFileRoute("/_authenticated/admin/$id")({
 
 const statusOptions: { value: string; label: string; cls: string }[] = [
   { value: "new", label: "Nová", cls: "bg-primary/10 text-primary border-primary/20" },
-  { value: "in_repair", label: "V opravě", cls: "bg-amber-100 text-amber-900 border-amber-200" },
+  { value: "in_repair", label: "V opravě", cls: "bg-warning/10 text-warning-foreground border-warning/30" },
   {
     value: "waiting_vat",
     label: "Čeká na DPH",
     cls: "bg-violet-100 text-violet-900 border-violet-200",
   },
-  { value: "done", label: "Dokončeno", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" },
+  { value: "done", label: "Dokončeno", cls: "bg-success/10 text-success border-success/30" },
 ];
 
 function statusMeta(s: string) {
@@ -287,7 +287,7 @@ function ClaimDetail() {
                 entityId={id}
                 entityLabel={`Zakázka ${c.pu_number ?? ""}`}
                 variant="outline"
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                 title="Požádat o smazání zakázky"
               >
                 <Trash2 className="mr-1.5 h-4 w-4" /> Smazat

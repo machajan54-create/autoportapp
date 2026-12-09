@@ -121,7 +121,7 @@ function StorageStatsPage() {
         {isLoading ? (
           <p className="mt-10 text-sm text-muted-foreground">Načítám statistiky úložiště…</p>
         ) : error ? (
-          <p className="mt-10 text-sm text-rose-600">
+          <p className="mt-10 text-sm text-destructive">
             Nepodařilo se načíst statistiky: {(error as Error).message}
           </p>
         ) : (
@@ -138,7 +138,7 @@ function StorageStatsPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-muted-foreground">Ušetřeno</span>
-                  <span className="text-lg font-bold tabular-nums text-emerald-600">
+                  <span className="text-lg font-bold tabular-nums text-success">
                     {Math.round((1 - ratio) * 100)} %
                   </span>
                 </div>
@@ -177,15 +177,15 @@ function StorageStatsPage() {
               <Stat
                 label="Aktuálně zabírají"
                 value={formatBytes(stats.currentTotal)}
-                icon={<Database className="h-5 w-5 text-blue-600" />}
-                tint="bg-blue-100"
+                icon={<Database className="h-5 w-5 text-primary" />}
+                tint="bg-primary/10"
               />
               <Stat
                 label="Ušetřeno"
                 value={formatBytes(stats.saved)}
                 sub={`${Math.round((1 - ratio) * 100)} % · bez zmenšení by fotky zabíraly ${formatBytes(stats.originalTotal)}`}
-                icon={<TrendingDown className="h-5 w-5 text-emerald-600" />}
-                tint="bg-emerald-100"
+                icon={<TrendingDown className="h-5 w-5 text-success" />}
+                tint="bg-success/10"
                 highlight
               />
             </div>
@@ -254,7 +254,7 @@ function StorageStatsPage() {
                           <span className="font-medium">{BUCKET_LABELS[b.bucket] ?? b.bucket}</span>
                           <span className="tabular-nums text-muted-foreground">
                             {b.count.toLocaleString("cs-CZ")} ks · {formatBytes(b.size)}
-                            <span className="ml-2 font-semibold text-emerald-600">
+                            <span className="ml-2 font-semibold text-success">
                               −{formatBytes(saved)}
                             </span>
                           </span>
@@ -266,7 +266,7 @@ function StorageStatsPage() {
                             title={`Aktuální: ${formatBytes(b.size)}`}
                           />
                           <div
-                            className="h-full bg-emerald-500/70"
+                            className="h-full bg-success/70"
                             style={{ width: `${(saved / max) * 100}%` }}
                             title={`Ušetřeno: ${formatBytes(saved)}`}
                           />
@@ -280,7 +280,7 @@ function StorageStatsPage() {
                       zabírá
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-500/70" />{" "}
+                      <span className="inline-block h-2.5 w-2.5 rounded-sm bg-success/70" />{" "}
                       Ušetřeno
                     </span>
                   </div>
@@ -313,7 +313,7 @@ function Stat({
     <div
       className={cn(
         "flex items-center justify-between rounded-xl border bg-card p-4",
-        highlight && "border-emerald-300 bg-emerald-50/50",
+        highlight && "border-success/30 bg-success/10/50",
       )}
     >
       <div className="min-w-0">
@@ -323,7 +323,7 @@ function Stat({
         <p
           className={cn(
             "mt-1 truncate text-xl font-bold md:text-2xl",
-            highlight && "text-emerald-700",
+            highlight && "text-success",
           )}
         >
           {value}
@@ -371,7 +371,7 @@ function MonthlyChart({
       <div className="flex h-40 items-end gap-2">
         {bars.map((b) => (
           <div key={b.label} className="flex flex-1 flex-col items-center gap-1">
-            <div className="text-[10px] tabular-nums text-emerald-600">
+            <div className="text-[10px] tabular-nums text-success">
               {b.saved > 0 ? formatBytesShort(b.saved) : ""}
             </div>
             <div
@@ -380,7 +380,7 @@ function MonthlyChart({
               title={`${b.label}: ${b.count} ks · aktuální ${formatBytes(b.size)} · úspora ${formatBytes(b.saved)}`}
             >
               <div
-                className="absolute inset-x-0 top-0 bg-emerald-500/70"
+                className="absolute inset-x-0 top-0 bg-success/70"
                 style={{ height: `${(b.saved / (b.original || 1)) * 100}%` }}
               />
               <div
@@ -397,7 +397,7 @@ function MonthlyChart({
           <span className="inline-block h-2.5 w-2.5 rounded-sm bg-primary" /> Aktuálně
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-500/70" /> Ušetřeno
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-success/70" /> Ušetřeno
         </span>
       </div>
     </div>
@@ -473,21 +473,21 @@ function CumulativeChart({
       <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs">
         <div className="text-muted-foreground">
           <span className="mr-3">
-            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-amber-500" />
+            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-warning" />
             Bez zmenšení
           </span>
           <span className="mr-3">
-            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-blue-500" />
+            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-primary" />
             Aktuálně
           </span>
           <span>
-            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-emerald-500/40" />
+            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-success/40" />
             Úspora
           </span>
         </div>
         <div className="tabular-nums">
           <span className="text-muted-foreground">Celkem ušetřeno: </span>
-          <span className="font-semibold text-emerald-600">{formatBytes(last.saved)}</span>
+          <span className="font-semibold text-success">{formatBytes(last.saved)}</span>
         </div>
       </div>
     </div>

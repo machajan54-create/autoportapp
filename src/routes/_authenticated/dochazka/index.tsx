@@ -157,8 +157,8 @@ function DochazkaPage() {
           Divize Provoz
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="flex items-center gap-2 text-2xl font-bold md:text-3xl">
-            <Clock className="h-7 w-7 text-sky-500" />
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight md:text-3xl">
+            <Clock className="h-7 w-7 text-primary" />
             Docházka
           </h1>
           <Button asChild variant="outline">
@@ -380,14 +380,14 @@ function StatsTab() {
   return (
     <div className="mt-4 space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Aktuálně v práci" value={stats.openToday} accent="text-emerald-600" />
-        <StatCard label="Dokončeno dnes" value={stats.closedToday} accent="text-sky-600" />
+        <StatCard label="Aktuálně v práci" value={stats.openToday} accent="text-success" />
+        <StatCard label="Dokončeno dnes" value={stats.closedToday} accent="text-primary" />
         <StatCard
           label="Odpracováno (měsíc)"
           value={`${stats.totalHours.toFixed(1)} h`}
           accent="text-purple-600"
         />
-        <StatCard label="Čekající absence" value={stats.pendingAbs} accent="text-amber-600" />
+        <StatCard label="Čekající absence" value={stats.pendingAbs} accent="text-warning-foreground" />
       </div>
       <Card className="p-4">
         <h3 className="text-sm font-semibold">Kdo je právě v práci</h3>
@@ -422,7 +422,7 @@ function StatsTab() {
                 <span className="flex-1 truncate text-sm font-medium">{r.name}</span>
                 <div className="h-2 w-32 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full bg-sky-500"
+                    className="h-full bg-primary"
                     style={{
                       width: `${Math.min(100, (r.hours / Math.max(...stats.ranking.map((x) => x.hours))) * 100)}%`,
                     }}
@@ -480,7 +480,7 @@ function StatsTab() {
                         {e.employment_types.includes("HPP") && (
                           <Badge
                             variant="outline"
-                            className="border-sky-300 bg-sky-50 text-sky-700"
+                            className="border-primary/30 bg-primary/10 text-primary"
                           >
                             HPP
                           </Badge>
@@ -752,7 +752,7 @@ function EmployeesTab() {
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       {((e as any).employment_types ?? []).includes("HPP") && (
-                        <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-700">
+                        <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary">
                           HPP
                         </Badge>
                       )}
@@ -769,14 +769,14 @@ function EmployeesTab() {
                   <TableCell className="font-mono text-xs">••••</TableCell>
                   <TableCell>
                     {e.can_approve_absences ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-success" />
                     ) : (
                       <X className="h-4 w-4 text-muted-foreground" />
                     )}
                   </TableCell>
                   <TableCell>
                     {e.active ? (
-                      <Badge variant="secondary" className="bg-emerald-100 text-emerald-700">
+                      <Badge variant="secondary" className="bg-success/10 text-success">
                         Aktivní
                       </Badge>
                     ) : (
@@ -855,7 +855,7 @@ function EmployeesTab() {
                           selected
                             ? t === "DPP"
                               ? "border-violet-400 bg-violet-50 text-violet-800"
-                              : "border-sky-400 bg-sky-50 text-sky-800"
+                              : "border-primary bg-primary/10 text-primary"
                             : "border-border bg-card text-muted-foreground hover:border-input",
                         )}
                       >
@@ -1252,9 +1252,9 @@ function MyStatsPanel({
           <StatCard
             label="Hodiny (měsíc)"
             value={`${stats.totalHours.toFixed(1)} h`}
-            accent="text-sky-600"
+            accent="text-primary"
           />
-          <StatCard label="Odpracované dny" value={stats.days} accent="text-emerald-600" />
+          <StatCard label="Odpracované dny" value={stats.days} accent="text-success" />
           <StatCard
             label="Průměr / den"
             value={`${stats.avg.toFixed(1)} h`}
@@ -1265,13 +1265,13 @@ function MyStatsPanel({
             value={`${stats.yearHours.toFixed(1)} h`}
             accent="text-foreground/80"
           />
-          <StatCard label="Přesčas" value={`+${stats.over.toFixed(1)} h`} accent="text-amber-600" />
-          <StatCard label="Podčas" value={`−${stats.under.toFixed(1)} h`} accent="text-rose-600" />
-          <StatCard label="Absence – čeká" value={stats.pendingAbs} accent="text-amber-600" />
+          <StatCard label="Přesčas" value={`+${stats.over.toFixed(1)} h`} accent="text-warning-foreground" />
+          <StatCard label="Podčas" value={`−${stats.under.toFixed(1)} h`} accent="text-destructive" />
+          <StatCard label="Absence – čeká" value={stats.pendingAbs} accent="text-warning-foreground" />
           <StatCard
             label="Absence – schváleno"
             value={stats.approvedAbs}
-            accent="text-emerald-600"
+            accent="text-success"
           />
         </div>
 
@@ -1463,10 +1463,10 @@ function RecordsTab() {
             <>
               <span className="text-xs text-muted-foreground">Vybráno: {selected.size}</span>
               <Button size="sm" variant="outline" onClick={() => bulk("approved")}>
-                <Check className="mr-1 h-4 w-4 text-emerald-600" /> Schválit
+                <Check className="mr-1 h-4 w-4 text-success" /> Schválit
               </Button>
               <Button size="sm" variant="outline" onClick={() => bulk("rejected")}>
-                <X className="mr-1 h-4 w-4 text-rose-600" /> Zamítnout
+                <X className="mr-1 h-4 w-4 text-destructive" /> Zamítnout
               </Button>
             </>
           )}
@@ -1570,7 +1570,7 @@ function RecordsTab() {
                           {leftEarlyMin > 0 && (
                             <Badge
                               variant="outline"
-                              className="border-rose-300 bg-rose-50 text-rose-700 text-[10px]"
+                              className="border-destructive/30 bg-destructive/10 text-destructive text-[10px]"
                             >
                               Dříve o{" "}
                               {leftEarlyMin >= 60
@@ -1580,7 +1580,7 @@ function RecordsTab() {
                           )}
                         </div>
                       ) : (
-                        <Badge variant="secondary" className="bg-amber-100 text-amber-700">
+                        <Badge variant="secondary" className="bg-warning/10 text-warning-foreground">
                           v práci
                         </Badge>
                       )}
@@ -1592,19 +1592,19 @@ function RecordsTab() {
                         diffMinutes > 0 ? (
                           <Badge
                             variant="outline"
-                            className="border-amber-300 bg-amber-50 text-amber-700 text-[10px]"
+                            className="border-warning/30 bg-warning/10 text-warning-foreground text-[10px]"
                           >
                             +{formatHours(diffMinutes / 60)}
                           </Badge>
                         ) : diffMinutes < 0 ? (
                           <Badge
                             variant="outline"
-                            className="border-rose-300 bg-rose-50 text-rose-700 text-[10px]"
+                            className="border-destructive/30 bg-destructive/10 text-destructive text-[10px]"
                           >
                             −{formatHours(Math.abs(diffMinutes) / 60)}
                           </Badge>
                         ) : (
-                          <span className="text-xs text-emerald-600">0h 0m</span>
+                          <span className="text-xs text-success">0h 0m</span>
                         )
                       ) : (
                         <span className="text-muted-foreground">—</span>
@@ -1613,17 +1613,17 @@ function RecordsTab() {
                     <TableCell>
                       {status === "draft" && <Badge variant="outline">Koncept</Badge>}
                       {status === "submitted" && (
-                        <Badge variant="secondary" className="bg-sky-100 text-sky-700">
+                        <Badge variant="secondary" className="bg-primary/10 text-primary">
                           Ke schválení
                         </Badge>
                       )}
                       {status === "approved" && (
-                        <Badge variant="secondary" className="bg-emerald-100 text-emerald-700">
+                        <Badge variant="secondary" className="bg-success/10 text-success">
                           Schváleno
                         </Badge>
                       )}
                       {status === "rejected" && (
-                        <Badge variant="secondary" className="bg-rose-100 text-rose-700">
+                        <Badge variant="secondary" className="bg-destructive/10 text-destructive">
                           Zamítnuto
                         </Badge>
                       )}
@@ -1637,7 +1637,7 @@ function RecordsTab() {
                             onClick={() => submit(r.id)}
                             title="Odeslat ke schválení"
                           >
-                            <Send className="h-4 w-4 text-sky-600" />
+                            <Send className="h-4 w-4 text-primary" />
                           </Button>
                         )}
                         {canApprove && status !== "draft" && (
@@ -1649,7 +1649,7 @@ function RecordsTab() {
                                 onClick={() => decide(r.id, "approved")}
                                 title={status === "rejected" ? "Změnit na schváleno" : "Schválit"}
                               >
-                                <Check className="h-4 w-4 text-emerald-600" />
+                                <Check className="h-4 w-4 text-success" />
                               </Button>
                             )}
                             {status !== "rejected" && (
@@ -1659,7 +1659,7 @@ function RecordsTab() {
                                 onClick={() => decide(r.id, "rejected")}
                                 title={status === "approved" ? "Změnit na zamítnuto" : "Zamítnout"}
                               >
-                                <X className="h-4 w-4 text-rose-600" />
+                                <X className="h-4 w-4 text-destructive" />
                               </Button>
                             )}
                           </>
@@ -1907,17 +1907,17 @@ function AbsencesTab() {
                   </TableCell>
                   <TableCell>
                     {a.status === "pending" && (
-                      <Badge variant="secondary" className="bg-amber-100 text-amber-700">
+                      <Badge variant="secondary" className="bg-warning/10 text-warning-foreground">
                         Čeká
                       </Badge>
                     )}
                     {a.status === "approved" && (
-                      <Badge variant="secondary" className="bg-emerald-100 text-emerald-700">
+                      <Badge variant="secondary" className="bg-success/10 text-success">
                         Schváleno
                       </Badge>
                     )}
                     {a.status === "rejected" && (
-                      <Badge variant="secondary" className="bg-rose-100 text-rose-700">
+                      <Badge variant="secondary" className="bg-destructive/10 text-destructive">
                         Zamítnuto
                       </Badge>
                     )}
@@ -1937,7 +1937,7 @@ function AbsencesTab() {
                             onClick={() => decide(a.id, "approved")}
                             title="Schválit"
                           >
-                            <Check className="h-4 w-4 text-emerald-600" />
+                            <Check className="h-4 w-4 text-success" />
                           </Button>
                           <Button
                             size="icon"
@@ -1945,7 +1945,7 @@ function AbsencesTab() {
                             onClick={() => decide(a.id, "rejected")}
                             title="Zamítnout"
                           >
-                            <X className="h-4 w-4 text-rose-600" />
+                            <X className="h-4 w-4 text-destructive" />
                           </Button>
                         </>
                       )}
@@ -2489,7 +2489,7 @@ function ExportTab() {
         </Card>
 
         <Card className="p-4">
-          <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-700">
+          <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary">
             HPP
           </Badge>
           <h3 className="mt-2 text-sm font-semibold">Měsíční výkaz HPP</h3>
@@ -2534,7 +2534,7 @@ function ExportTab() {
       <Card className="p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Badge variant="outline" className="border-emerald-300 bg-emerald-50 text-emerald-700">
+            <Badge variant="outline" className="border-success/30 bg-success/10 text-success">
               XLSX
             </Badge>
             <h3 className="mt-2 text-sm font-semibold">Měsíční přehled pro mzdovou účtárnu</h3>
@@ -2550,7 +2550,7 @@ function ExportTab() {
       </Card>
 
       <Card className="p-4">
-        <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-700">
+        <Badge variant="outline" className="border-warning/30 bg-warning/10 text-warning-foreground">
           Zaměstnanec
         </Badge>
         <h3 className="mt-2 text-sm font-semibold">Měsíční export pro konkrétního zaměstnance</h3>
@@ -2673,11 +2673,11 @@ function CalendarTab() {
 
   function cellClasses(s?: string) {
     if (!s) return "bg-muted/30";
-    if (s === "in") return "bg-amber-200 text-amber-900";
-    if (s === "worked") return "bg-emerald-200 text-emerald-900";
+    if (s === "in") return "bg-warning/20 text-warning-foreground";
+    if (s === "worked") return "bg-success/20 text-success";
     if (s === "abs_pending") return "bg-secondary text-foreground/80";
-    if (s === "abs_rejected") return "bg-rose-100 text-rose-700";
-    if (s.startsWith("abs_")) return "bg-sky-100 text-sky-800";
+    if (s === "abs_rejected") return "bg-destructive/10 text-destructive";
+    if (s.startsWith("abs_")) return "bg-primary/10 text-primary";
     return "bg-muted/30";
   }
   function cellLabel(s?: string) {
@@ -2730,7 +2730,7 @@ function CalendarTab() {
                   return (
                     <th
                       key={d}
-                      className={cn("w-7 p-1 text-center font-mono", weekend && "text-rose-400")}
+                      className={cn("w-7 p-1 text-center font-mono", weekend && "text-destructive")}
                     >
                       {d}
                     </th>
@@ -2783,11 +2783,11 @@ function CalendarTab() {
       <Card className="p-3 text-xs">
         <p className="mb-2 font-semibold">Legenda</p>
         <div className="flex flex-wrap gap-3 text-muted-foreground">
-          <Legend cls="bg-emerald-200 text-emerald-900" label="Odpracováno (✓)" />
-          <Legend cls="bg-amber-200 text-amber-900" label="V práci (V)" />
-          <Legend cls="bg-sky-100 text-sky-800" label="Absence (D/N/L)" />
+          <Legend cls="bg-success/20 text-success" label="Odpracováno (✓)" />
+          <Legend cls="bg-warning/20 text-warning-foreground" label="V práci (V)" />
+          <Legend cls="bg-primary/10 text-primary" label="Absence (D/N/L)" />
           <Legend cls="bg-secondary text-foreground/80" label="Žádost čeká (?)" />
-          <Legend cls="bg-rose-100 text-rose-700" label="Zamítnuto (✗)" />
+          <Legend cls="bg-destructive/10 text-destructive" label="Zamítnuto (✗)" />
         </div>
       </Card>
     </div>
@@ -2898,11 +2898,11 @@ function GenerateTab() {
   return (
     <Card className="mt-4 max-w-3xl space-y-3 p-5">
       <div className="flex items-center gap-2">
-        <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-700">
+        <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary">
           HPP
         </Badge>
         <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <Sparkles className="h-5 w-5 text-sky-500" />
+          <Sparkles className="h-5 w-5 text-primary" />
           Generování docházky pro HPP
         </h2>
       </div>
@@ -2994,11 +2994,11 @@ function GenerateTab() {
         </div>
       </div>
 
-      <p className="rounded bg-amber-50 p-2 text-xs text-amber-800">
+      <p className="rounded bg-warning/10 p-2 text-xs text-warning-foreground">
         Dny s již existujícím záznamem nebo schválenou/čekající absencí budou přeskočeny.
       </p>
 
-      <label className="flex items-start gap-2 rounded bg-rose-50 p-2 text-xs text-rose-900">
+      <label className="flex items-start gap-2 rounded bg-destructive/10 p-2 text-xs text-destructive">
         <input
           type="checkbox"
           className="mt-0.5"
@@ -3217,12 +3217,12 @@ function GenerateDppTab() {
         </div>
       </div>
 
-      <p className="rounded bg-amber-50 p-2 text-xs text-amber-800">
+      <p className="rounded bg-warning/10 p-2 text-xs text-warning-foreground">
         Hodiny se rovnoměrně rozprostřou mezi pracovní dny (krok 0,25 h). Dny s existujícím záznamem
         nebo absencí budou přeskočeny.
       </p>
 
-      <label className="flex items-start gap-2 rounded bg-rose-50 p-2 text-xs text-rose-900">
+      <label className="flex items-start gap-2 rounded bg-destructive/10 p-2 text-xs text-destructive">
         <input
           type="checkbox"
           className="mt-0.5"
@@ -3278,7 +3278,7 @@ function FilesTab() {
   return (
     <Card className="mt-4 max-w-3xl space-y-3 p-5">
       <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <FileSpreadsheet className="h-5 w-5 text-emerald-500" />
+        <FileSpreadsheet className="h-5 w-5 text-success" />
         Archiv výkazů docházky
       </h2>
       <p className="text-sm text-muted-foreground">

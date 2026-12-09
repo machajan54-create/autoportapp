@@ -79,7 +79,7 @@ function VykupyDashboard() {
               Divize Ojeté Vozy
             </p>
             <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold md:text-3xl">
-              <BarChart3 className="h-7 w-7 text-orange-500" />
+              <BarChart3 className="h-7 w-7 text-primary" />
               Dashboard výkupů
             </h1>
           </div>
@@ -101,7 +101,7 @@ function VykupyDashboard() {
               className={cn(
                 "rounded-md px-3 py-1.5 font-medium transition",
                 period === p
-                  ? "bg-orange-500 text-white"
+                  ? "bg-primary text-white"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -119,8 +119,8 @@ function VykupyDashboard() {
               <Stat
                 label="Prodáno aut"
                 value={prodano.length}
-                icon={<TrendingUp className="h-5 w-5 text-emerald-600" />}
-                tint="bg-emerald-100"
+                icon={<TrendingUp className="h-5 w-5 text-success" />}
+                tint="bg-success/10"
               />
               <Stat
                 label="Obrat"
@@ -132,14 +132,14 @@ function VykupyDashboard() {
                 label="Marže celkem"
                 value={formatKc(marzeTotal)}
                 sub={`${marzePct.toFixed(1)} %`}
-                icon={<Award className="h-5 w-5 text-amber-600" />}
-                tint="bg-amber-100"
+                icon={<Award className="h-5 w-5 text-warning-foreground" />}
+                tint="bg-warning/10"
               />
               <Stat
                 label="Ø marže / auto"
                 value={formatKc(Math.round(avgMarze))}
-                icon={<BarChart3 className="h-5 w-5 text-emerald-600" />}
-                tint="bg-emerald-100"
+                icon={<BarChart3 className="h-5 w-5 text-success" />}
+                tint="bg-success/10"
               />
             </div>
 
@@ -147,26 +147,26 @@ function VykupyDashboard() {
               <Stat
                 label="V nacenění"
                 value={naceneni.length}
-                icon={<Clock className="h-5 w-5 text-amber-600" />}
-                tint="bg-amber-100"
+                icon={<Clock className="h-5 w-5 text-warning-foreground" />}
+                tint="bg-warning/10"
               />
               <Stat
                 label="Skladem (vykoupeno)"
                 value={vykoupeno.length}
-                icon={<Car className="h-5 w-5 text-blue-600" />}
-                tint="bg-blue-100"
+                icon={<Car className="h-5 w-5 text-primary" />}
+                tint="bg-primary/10"
               />
               <Stat
                 label="Vázaný kapitál"
                 value={formatKc(vazanyKapital)}
-                icon={<Coins className="h-5 w-5 text-blue-600" />}
-                tint="bg-blue-100"
+                icon={<Coins className="h-5 w-5 text-primary" />}
+                tint="bg-primary/10"
               />
               <Stat
                 label="Zamítnuto"
                 value={zamitnuto.length}
-                icon={<TrendingDown className="h-5 w-5 text-rose-600" />}
-                tint="bg-rose-100"
+                icon={<TrendingDown className="h-5 w-5 text-destructive" />}
+                tint="bg-destructive/10"
               />
             </div>
 
@@ -201,7 +201,7 @@ function VykupyDashboard() {
                           <span
                             className={cn(
                               "font-semibold",
-                              r.marze >= 0 ? "text-emerald-600" : "text-rose-600",
+                              r.marze >= 0 ? "text-success" : "text-destructive",
                             )}
                           >
                             {formatKc(r.marze)}
@@ -227,15 +227,15 @@ function VykupyDashboard() {
                   <Stat
                     label="Vyplaceno"
                     value={formatKc(provizeVyplacena)}
-                    icon={<Award className="h-5 w-5 text-emerald-600" />}
-                    tint="bg-emerald-100"
+                    icon={<Award className="h-5 w-5 text-success" />}
+                    tint="bg-success/10"
                   />
                   <Stat
                     label="K vyrovnání"
                     value={formatKc(provizeKVyplate)}
                     sub={`${nevyplacene.length} vozů`}
-                    icon={<Clock className="h-5 w-5 text-amber-600" />}
-                    tint="bg-amber-100"
+                    icon={<Clock className="h-5 w-5 text-warning-foreground" />}
+                    tint="bg-warning/10"
                   />
                 </div>
                 <Panel title="Nevyplacené provize">
@@ -346,7 +346,7 @@ function BarList({ items }: { items: { label: string; value: number; secondary?:
             </div>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full bg-orange-500"
+                className="h-full bg-primary"
                 style={{ width: `${(i.value / max) * 100}%` }}
               />
             </div>
@@ -365,7 +365,7 @@ function MonthlyBars({ data }: { data: { key: string; count: number; marze: numb
         <div key={d.key} className="flex flex-1 flex-col items-center gap-1">
           <div className="text-[10px] tabular-nums text-muted-foreground">{d.count}</div>
           <div
-            className="w-full rounded-t bg-orange-500"
+            className="w-full rounded-t bg-primary"
             style={{ height: `${(d.count / max) * 100}%`, minHeight: d.count > 0 ? 4 : 0 }}
             title={`${d.key}: ${d.count} ks, marže ${formatKc(d.marze)}`}
           />
@@ -400,7 +400,7 @@ function DealList({ rows, positive }: { rows: Vykup[]; positive?: boolean }) {
             <div
               className={cn(
                 "tabular-nums font-semibold",
-                positive ? "text-emerald-600" : m < 0 ? "text-rose-600" : "text-emerald-600",
+                positive ? "text-success" : m < 0 ? "text-destructive" : "text-success",
               )}
             >
               {formatKc(m)}

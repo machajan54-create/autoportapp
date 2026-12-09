@@ -45,7 +45,7 @@ export const Route = createFileRoute("/_authenticated/vykupy/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám výkupy…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -74,8 +74,8 @@ function VykupyList() {
           Divize Ojeté Vozy
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="flex items-center gap-2 text-2xl font-bold md:text-3xl">
-            <Car className="h-7 w-7 text-orange-500" />
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight md:text-3xl">
+            <Car className="h-7 w-7 text-primary" />
             Výkupy
           </h1>
           {canFull && (
@@ -88,7 +88,7 @@ function VykupyList() {
               </Button>
               <Button
                 onClick={() => navigate({ to: "/vykupy/$id", params: { id: "novy" } })}
-                className="bg-orange-500 text-white hover:bg-orange-600"
+                className="bg-primary text-white hover:bg-primary"
               >
                 <Plus className="mr-1 h-4 w-4" />
                 Nový výkup
@@ -159,8 +159,8 @@ function VykupyList() {
                       <span
                         className={cn(
                           "tabular-nums font-medium",
-                          m < 0 && "text-rose-600",
-                          m > 0 && "text-emerald-600",
+                          m < 0 && "text-destructive",
+                          m > 0 && "text-success",
                         )}
                       >
                         {m > 0 ? "+" : ""}
@@ -174,7 +174,7 @@ function VykupyList() {
                     <span>Provize: </span>
                     <span className="tabular-nums font-medium text-foreground">{formatKc(p)}</span>
                     {v.provize_vyplacena ? (
-                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-800">
+                      <span className="rounded bg-success/10 px-1.5 py-0.5 text-[10px] font-medium text-success">
                         vyplaceno
                       </span>
                     ) : null}
@@ -229,8 +229,8 @@ function VykupyList() {
                     <TableCell
                       className={cn(
                         "text-right tabular-nums font-medium",
-                        m != null && m < 0 && "text-rose-600",
-                        m != null && m > 0 && "text-emerald-600",
+                        m != null && m < 0 && "text-destructive",
+                        m != null && m > 0 && "text-success",
                       )}
                     >
                       {m == null ? "—" : formatKc(m)}
@@ -242,7 +242,7 @@ function VykupyList() {
                         <span className="inline-flex items-center gap-1">
                           {formatKc(p)}
                           {v.provize_vyplacena ? (
-                            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-800">
+                            <span className="rounded bg-success/10 px-1.5 py-0.5 text-[10px] font-medium text-success">
                               vyplaceno
                             </span>
                           ) : null}
@@ -281,7 +281,7 @@ function VykupyList() {
                             entityId={v.id}
                             entityLabel={`Výkup: ${v.klient ?? ""}`}
                             size="icon"
-                            className="h-8 w-8 text-rose-600"
+                            className="h-8 w-8 text-destructive"
                             title="Požádat o smazání výkupu"
                           />
                         )}

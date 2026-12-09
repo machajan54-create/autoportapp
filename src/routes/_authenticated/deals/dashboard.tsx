@@ -129,7 +129,7 @@ function DealsDashboard() {
         <div className="grid gap-3 grid-cols-2 lg:grid-cols-6">
           <Kpi icon={Car} label="Otevřené případy" value={s.open} />
           <Kpi icon={Sparkles} label="Nové tento měsíc" value={s.newThisMonth} />
-          <Kpi icon={Trophy} label="Prodáno tento měsíc" value={s.wonThisMonth} tone="text-emerald-700" />
+          <Kpi icon={Trophy} label="Prodáno tento měsíc" value={s.wonThisMonth} tone="text-success" />
           <Kpi icon={TrendingUp} label="Úspěšnost uzavření" value={s.winRate == null ? "—" : `${s.winRate} %`} />
           <Kpi icon={CalendarClock} label="Zkušební jízdy (7 dní)" value={s.testDrivesNext7} />
           <Kpi icon={AlarmClock} label="Follow-up po termínu" value={s.overdueFollowUps} tone={s.overdueFollowUps ? "text-destructive" : ""} />
@@ -159,9 +159,9 @@ function DealsDashboard() {
                     <td className="py-1.5 font-medium">{o}</td>
                     <td className="text-right">{c.open}</td>
                     <td className={`text-right ${c.overdue ? "font-semibold text-destructive" : ""}`}>{c.overdue}</td>
-                    <td className={`text-right ${c.stale ? "font-semibold text-amber-700" : ""}`}>{c.stale}</td>
+                    <td className={`text-right ${c.stale ? "font-semibold text-warning-foreground" : ""}`}>{c.stale}</td>
                     <td className="text-right text-muted-foreground">{c.noFollowUp}</td>
-                    <td className="text-right text-emerald-700">{c.won}</td>
+                    <td className="text-right text-success">{c.won}</td>
                     <td className="text-right">{c.won + c.lost ? `${Math.round((c.won / (c.won + c.lost)) * 100)} %` : "—"}</td>
                   </tr>
                 ))}
@@ -246,7 +246,7 @@ function DealsDashboard() {
                   <span className="truncate">{v}</span>
                   <Bar value={c.open + c.won + c.lost} max={maxVehicle} />
                   <span className="text-right text-xs text-muted-foreground">
-                    {c.open} otevř. · <span className="text-emerald-700">{c.won} prod.</span>
+                    {c.open} otevř. · <span className="text-success">{c.won} prod.</span>
                   </span>
                 </div>
               ))}
@@ -269,7 +269,7 @@ function DealsDashboard() {
                   <tr key={o} className="border-t border-border">
                     <td className="py-1.5">{o}</td>
                     <td className="text-right">{c.open}</td>
-                    <td className="text-right text-emerald-700">{c.won}</td>
+                    <td className="text-right text-success">{c.won}</td>
                     <td className="text-right text-muted-foreground">{c.lost}</td>
                   </tr>
                 ))}

@@ -462,7 +462,7 @@ function DemoOrderForm() {
         </div>
 
         {locked && order && (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning-foreground">
             <Lock className="h-4 w-4 shrink-0" />
             <span className="flex-1">
               Objednávka je uzamčena (stav: {STATUS_LABEL[order.status] || order.status}). Po
@@ -616,7 +616,7 @@ function DemoOrderForm() {
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="col-span-1 text-rose-600"
+                      className="col-span-1 text-destructive"
                       onClick={() => removeItem(i)}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -674,7 +674,7 @@ function DemoOrderForm() {
                           </span>
                           <button
                             onClick={onClearSellerSignature}
-                            className="text-rose-600 hover:underline"
+                            className="text-destructive hover:underline"
                             disabled={busy === "clear-seller"}
                           >
                             odstranit

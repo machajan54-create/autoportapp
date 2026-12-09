@@ -62,7 +62,7 @@ export const Route = createFileRoute("/_authenticated/zavady/")({
     <div className="p-8 text-sm text-muted-foreground">Načítám závady…</div>
   ),
   errorComponent: ({ error }: { error: any }) => (
-    <div role="alert" className="p-8 text-red-600">
+    <div role="alert" className="p-8 text-destructive">
       {error instanceof Error ? error.message : "Načítání selhalo"}
     </div>
   ),
@@ -73,15 +73,15 @@ type Photo = { path: string; name: string };
 
 const PRIORITY_STYLE: Record<string, string> = {
   low: "bg-muted text-foreground/80",
-  medium: "bg-blue-100 text-blue-700",
-  high: "bg-amber-100 text-amber-800",
-  critical: "bg-red-100 text-red-700",
+  medium: "bg-primary/10 text-primary",
+  high: "bg-warning/10 text-warning-foreground",
+  critical: "bg-destructive/10 text-destructive",
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  new: "bg-blue-100 text-blue-700",
-  in_progress: "bg-amber-100 text-amber-800",
-  resolved: "bg-emerald-100 text-emerald-700",
+  new: "bg-primary/10 text-primary",
+  in_progress: "bg-warning/10 text-warning-foreground",
+  resolved: "bg-success/10 text-success",
   closed: "bg-secondary text-foreground/80",
 };
 
@@ -147,7 +147,7 @@ function DefectsPage() {
               <Wrench className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold">Závady</h1>
+              <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Závady</h1>
               <p className="text-sm text-muted-foreground">
                 Interní hlášení technických závad a problémů.
               </p>

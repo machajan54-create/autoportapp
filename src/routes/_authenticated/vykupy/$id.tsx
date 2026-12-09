@@ -658,10 +658,10 @@ function VykupForm() {
                     liveMarze == null && "bg-muted text-muted-foreground",
                     liveMarze != null &&
                       liveMarze >= 0 &&
-                      "border-emerald-200 bg-emerald-50 text-emerald-900",
+                      "border-success/30 bg-success/10 text-success",
                     liveMarze != null &&
                       liveMarze < 0 &&
-                      "border-rose-200 bg-rose-50 text-rose-900",
+                      "border-destructive/30 bg-destructive/10 text-destructive",
                   )}
                 >
                   <span className="font-medium">Marže: </span>
@@ -847,7 +847,7 @@ function VykupForm() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-orange-500 text-white hover:bg-orange-600"
+                className="bg-primary text-white hover:bg-primary"
               >
                 {saving ? "Ukládám…" : "Uložit"}
               </Button>
@@ -1126,8 +1126,8 @@ function ContractPdfButton({ vykupId }: { vykupId: string }) {
                 className={cn(
                   "rounded-md border p-3 text-sm",
                   missing.length
-                    ? "border-amber-300 bg-amber-50 text-amber-900"
-                    : "border-emerald-300 bg-emerald-50 text-emerald-900",
+                    ? "border-warning/30 bg-warning/10 text-warning-foreground"
+                    : "border-success/30 bg-success/10 text-success",
                 )}
               >
                 {missing.length ? (
@@ -1169,7 +1169,7 @@ function ContractPdfButton({ vykupId }: { vykupId: string }) {
                           ) : (
                             <Input
                               value={val}
-                              className={isMissing ? "border-amber-400" : undefined}
+                              className={isMissing ? "border-warning" : undefined}
                               onChange={(e) => updateField(f.key, e.target.value)}
                             />
                           )}
@@ -1382,7 +1382,7 @@ function PhotoGallery({ vykupId }: { vykupId: string }) {
         }}
         className={cn(
           "rounded-lg border-2 border-dashed p-6 text-center text-sm text-muted-foreground transition-colors",
-          dragOver ? "border-orange-400 bg-orange-50" : "border-muted-foreground/20",
+          dragOver ? "border-primary bg-primary/10" : "border-muted-foreground/20",
         )}
       >
         Přetáhněte fotografie sem nebo klikněte na „Nahrát fotky". Max 20 MB / soubor.
@@ -1395,7 +1395,7 @@ function PhotoGallery({ vykupId }: { vykupId: string }) {
               key={p.id}
               className={cn(
                 "group relative overflow-hidden rounded-lg border bg-muted",
-                p.has_defect && "ring-2 ring-rose-400",
+                p.has_defect && "ring-2 ring-destructive",
               )}
             >
               <div className="aspect-square w-full bg-muted">
@@ -1413,7 +1413,7 @@ function PhotoGallery({ vykupId }: { vykupId: string }) {
                 )}
               </div>
               {p.has_defect && (
-                <div className="absolute left-2 top-2 flex items-center gap-1 rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                <div className="absolute left-2 top-2 flex items-center gap-1 rounded bg-destructive px-1.5 py-0.5 text-[10px] font-semibold text-white">
                   <AlertTriangle className="h-3 w-3" /> VADA
                 </div>
               )}
@@ -1433,7 +1433,7 @@ function PhotoGallery({ vykupId }: { vykupId: string }) {
                   entityId={p.id}
                   entityLabel={`Fotka: ${p.file_name ?? ""}`}
                   size="icon"
-                  className="h-6 w-6 rounded bg-black/60 p-1 text-white hover:bg-rose-600"
+                  className="h-6 w-6 rounded bg-black/60 p-1 text-white hover:bg-destructive"
                   title="Požádat o smazání fotky"
                 />
               </div>
