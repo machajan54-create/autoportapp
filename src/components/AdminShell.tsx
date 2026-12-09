@@ -39,6 +39,7 @@ import { countPendingApprovalItems } from "@/lib/approvals.functions";
 import autoportLogo from "@/assets/autoport-logo.png.asset.json";
 import { NotificationsBell } from "@/components/NotificationsBell";
 import { CommandPalette } from "@/components/CommandPalette";
+import { ReportFeedback } from "@/components/app/ReportFeedback";
 
 type ModuleKey =
   | "claims"
@@ -236,6 +237,7 @@ export function AdminShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Desktop top bar with search + notifications */}
         <header className="sticky top-0 z-20 hidden h-14 items-center justify-end gap-2 border-b bg-card/90 px-6 backdrop-blur md:flex">
+          {access?.approved && <ReportFeedback />}
           <button
             type="button"
             onClick={() => {
@@ -296,6 +298,7 @@ export function AdminShell({
             </Link>
           </div>
           <div className="flex items-center gap-1">
+            {access?.approved && <ReportFeedback />}
             <Button variant="ghost" size="icon" aria-label="Hledat" onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }))}>
               <Search className="h-5 w-5" />
             </Button>
