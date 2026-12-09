@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { ProfitExtra, ProfitSale } from "@/lib/zisky";
+import { LEASING_COMPANIES, type ProfitExtra, type ProfitSale } from "@/lib/zisky";
 
 const money = z.number().finite().nullable().optional();
 const text = (max: number) => z.string().max(max).nullable().optional();
@@ -22,6 +22,8 @@ export const saleInput = z.object({
   dobropisy: money, nenarokove: money, sleva: money, leasing: money,
   gap: money, provize: money, bonus: money, doplnkove: money,
   poznamka: text(2000),
+  leasing_spolecnost: z.enum(LEASING_COMPANIES).nullable().optional(),
+  gap_ano: z.boolean().nullable().optional(),
 });
 
 export const listProfits = createServerFn({ method: "GET" })

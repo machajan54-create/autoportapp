@@ -21,6 +21,8 @@ export type ProfitSale = {
   sleva: number | null;
   leasing: number | null;
   gap: number | null;
+  leasing_spolecnost?: string | null;
+  gap_ano?: boolean | null;
   provize: number | null;
   bonus: number | null;
   doplnkove: number | null;
@@ -126,3 +128,5 @@ export function groupStats(sales: ProfitSale[], key: "model" | "kanal"): GroupSt
   }
   return [...map.entries()].map(([name, v]) => ({ name, ...v, prumer: v.kusy ? v.zisk / v.kusy : 0 })).sort((a, b) => b.kusy - a.kusy);
 }
+
+export const LEASING_COMPANIES = ["Essox", "Drivalia", "Arval", "Ayvens", "Business Lease", "Raiffeisenbank", "UniCredit Leasing"] as const;

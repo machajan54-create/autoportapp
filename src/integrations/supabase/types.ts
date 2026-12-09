@@ -1953,9 +1953,11 @@ export type Database = {
           doplnkove: number | null
           faktura: number | null
           gap: number | null
+          gap_ano: boolean | null
           id: string
           kanal: string | null
           leasing: number | null
+          leasing_spolecnost: string | null
           model: string | null
           month: number
           naklady: number | null
@@ -1988,9 +1990,11 @@ export type Database = {
           doplnkove?: number | null
           faktura?: number | null
           gap?: number | null
+          gap_ano?: boolean | null
           id?: string
           kanal?: string | null
           leasing?: number | null
+          leasing_spolecnost?: string | null
           model?: string | null
           month: number
           naklady?: number | null
@@ -2022,9 +2026,11 @@ export type Database = {
           doplnkove?: number | null
           faktura?: number | null
           gap?: number | null
+          gap_ano?: boolean | null
           id?: string
           kanal?: string | null
           leasing?: number | null
+          leasing_spolecnost?: string | null
           model?: string | null
           month?: number
           naklady?: number | null

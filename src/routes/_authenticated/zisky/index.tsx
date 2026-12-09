@@ -17,7 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getMyAccess } from "@/lib/claims.functions";
 import { deleteProfitExtra, deleteProfitSale, listProfits, saveProfitExtra, saveProfitSale, setProfitTarget } from "@/lib/zisky.functions";
-import { EXTRA_KINDS, MONTHS_CS, czk, nakup, sumExtras, summarize, zisk, ziskSBonusem, type ProfitExtraKind, type ProfitSale } from "@/lib/zisky";
+import { EXTRA_KINDS, LEASING_COMPANIES, MONTHS_CS, czk, nakup, sumExtras, summarize, zisk, ziskSBonusem, type ProfitExtraKind, type ProfitSale } from "@/lib/zisky";
 
 const YEAR = 2026;
 const accessOptions = queryOptions({ queryKey: ["my-access"], queryFn: () => getMyAccess({}) });
@@ -59,8 +59,6 @@ const MONEY_FIELDS: { key: keyof ProfitSale; label: string }[] = [
   { key: "nenarokove", label: "Nenárokové dobropisy (SPZ)" },
   { key: "sleva", label: "Leasingová sleva" },
   { key: "provize", label: "Provize z financování" },
-  { key: "leasing", label: "Leasing" },
-  { key: "gap", label: "GAP" },
   { key: "bonus", label: "Cílový bonus" },
   { key: "doplnkove", label: "Doplňkové služby" },
 ];
@@ -72,7 +70,7 @@ function toForm(s: Partial<ProfitSale> | null, month: number): Form {
     month: String(s?.month ?? month),
     model: s?.model ?? "", vis: s?.vis ?? "", prodejce: s?.prodejce ?? "",
     zakaznik: s?.zakaznik ?? "", kanal: s?.kanal ?? "", poznamka: s?.poznamka ?? "",
-    counts: s?.counts ?? true, prihlaseno: s?.prihlaseno ?? false, ddg: s?.ddg ?? false,
+    counts: s?.counts ?? true, prihlaseno: s?.prihlaseno ?? false, ddg: s?.ddg ?? false, leasing_spolecnost: s?.leasing_spolecnost ?? "", gap_ano: s?.gap_ano == null ? "" : s.gap_ano ? "ano" : "ne",
   };
   for (const m of MONEY_FIELDS) {
     const v = s?.[m.key];
@@ -121,7 +119,7 @@ function ZiskyPage() {
     mutationFn: () => {
       const values: Record<string, unknown> = {
         year: YEAR, month: Number(form["month"]),
-        counts: !!form["counts"], prihlaseno: !!form["prihlaseno"], ddg: !!form["ddg"],
+        counts: !!form["counts"], prihlaseno: !!form["prihlaseno"], ddg: !!form["ddg"], leasing_spolecnost: form["leasing_spolecnost"] || null, gap_ano: form["gap_ano"] === "" ? null : form["gap_ano"] === "ano",
       };
       for (const k of ["model", "vis", "prodejce", "zakaznik", "kanal", "poznamka"]) {
         const v = String(form[k] ?? "").trim();
@@ -402,6 +400,27 @@ function ZiskyPage() {
                 <Input id={`z-${k}`} value={String(form[k!] ?? "")} onChange={(e) => setForm({ ...form, [k!]: e.target.value })} />
               </div>
             ))}
+            <div className="space-y-1">
+              <Label>Leasing</Label>
+              <Select value={String(form["leasing_spolecnost"] || "none")} onValueChange={(v) => setForm({ ...form, leasing_spolecnost: v === "none" ? "" : v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Bez leasingu</SelectItem>
+                  {LEASING_COMPANIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label>GAP</Label>
+              <Select value={String(form["gap_ano"] || "none")} onValueChange={(v) => setForm({ ...form, gap_ano: v === "none" ? "" : v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Neuvedeno</SelectItem>
+                  <SelectItem value="ano">Ano</SelectItem>
+                  <SelectItem value="ne">Ne</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             {MONEY_FIELDS.map((m) => (
               <div key={m.key} className="space-y-1">
                 <Label htmlFor={`z-${m.key}`}>{m.label} (Kč)</Label>
