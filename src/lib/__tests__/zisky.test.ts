@@ -27,4 +27,8 @@ describe("zisky", () => {
     expect(r.plneni).toBe(0.25);
     expect(r.zbyva).toBe(3);
   });
+  it("měsíční a mimořádné bonusy i příspěvek na asistenta se přičítají jen k zisku s bonusem", () => {
+    const s = { ...base, bonus: 1000, bonus_mesicni: 2000, bonus_mimoradny: 3000, prispevek_asistent: 4000 };
+    expect(ziskSBonusem(s) - zisk(s)).toBe(10000);
+  });
 });

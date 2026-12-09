@@ -1,0 +1,1 @@
+ALTER TABLE public.profit_sales ADD COLUMN IF NOT EXISTS bonus_mesicni numeric, ADD COLUMN IF NOT EXISTS bonus_mimoradny numeric, ADD COLUMN IF NOT EXISTS prispevek_asistent numeric;

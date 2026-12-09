@@ -141,6 +141,13 @@
       "when": 1796834735071,
       "tag": "0019_profit_sales_ddg",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796835039751,
+      "tag": "0020_profit_sales_bonuses",
+      "breakpoints": true
     }
   ]
 }

@@ -23,6 +23,9 @@ export type ProfitSale = {
   gap: number | null;
   provize: number | null;
   bonus: number | null;
+  bonus_mesicni?: number | null;
+  bonus_mimoradny?: number | null;
+  prispevek_asistent?: number | null;
   doplnkove: number | null;
   poznamka: string | null;
 };
@@ -49,9 +52,9 @@ export function zisk(s: ProfitSale): number {
   return ziskZelezo(s) + n(s.provize);
 }
 
-/** Zisk včetně cílového bonusu. */
+/** Zisk včetně bonusů (cílový, měsíční za plnění, mimořádné) a příspěvku na asistenta/ku prodeje. */
 export function ziskSBonusem(s: ProfitSale): number {
-  return zisk(s) + n(s.bonus);
+  return zisk(s) + n(s.bonus) + n(s.bonus_mesicni) + n(s.bonus_mimoradny) + n(s.prispevek_asistent);
 }
 
 export type SellerSummary = { prodejce: string; kusy: number; zisk: number; ziskSBonusem: number; doplnkove: number };

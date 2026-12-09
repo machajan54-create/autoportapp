@@ -21,6 +21,7 @@ export const saleInput = z.object({
   faktura: money, participace: money, prodej: money, naklady: money,
   dobropisy: money, nenarokove: money, sleva: money, leasing: money,
   gap: money, provize: money, bonus: money, doplnkove: money,
+  bonus_mesicni: money, bonus_mimoradny: money, prispevek_asistent: money,
   poznamka: text(2000),
 });
 

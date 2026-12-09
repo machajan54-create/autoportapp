@@ -61,6 +61,9 @@ const MONEY_FIELDS: { key: keyof ProfitSale; label: string }[] = [
   { key: "leasing", label: "Leasing" },
   { key: "gap", label: "GAP" },
   { key: "bonus", label: "Cílový bonus" },
+  { key: "bonus_mesicni", label: "Měsíční bonus za plnění" },
+  { key: "bonus_mimoradny", label: "Mimořádné bonusy" },
+  { key: "prispevek_asistent", label: "Příspěvek na asistenta/ku prodeje" },
   { key: "doplnkove", label: "Doplňkové služby" },
 ];
 

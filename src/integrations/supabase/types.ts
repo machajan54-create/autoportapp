@@ -1909,6 +1909,8 @@ export type Database = {
       profit_sales: {
         Row: {
           bonus: number | null
+          bonus_mesicni: number | null
+          bonus_mimoradny: number | null
           counts: boolean
           created_at: string
           created_by: string | null
@@ -1928,6 +1930,7 @@ export type Database = {
           poradi: number | null
           poznamka: string | null
           prihlaseno: boolean | null
+          prispevek_asistent: number | null
           prodej: number | null
           prodejce: string | null
           provize: number | null
@@ -1941,6 +1944,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           bonus?: number | null
+          bonus_mesicni?: number | null
+          bonus_mimoradny?: number | null
           counts?: boolean
           created_at?: string
           created_by?: string | null
@@ -1960,6 +1965,7 @@ export type Database = {
           poradi?: number | null
           poznamka?: string | null
           prihlaseno?: boolean | null
+          prispevek_asistent?: number | null
           prodej?: number | null
           prodejce?: string | null
           provize?: number | null
@@ -1972,6 +1978,8 @@ export type Database = {
         }
         Update: {
           bonus?: number | null
+          bonus_mesicni?: number | null
+          bonus_mimoradny?: number | null
           counts?: boolean
           created_at?: string
           created_by?: string | null
@@ -1991,6 +1999,7 @@ export type Database = {
           poradi?: number | null
           poznamka?: string | null
           prihlaseno?: boolean | null
+          prispevek_asistent?: number | null
           prodej?: number | null
           prodejce?: string | null
           provize?: number | null
