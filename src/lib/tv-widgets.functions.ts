@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 // Public, token-scoped read of aggregated data for the TV Display.
 // Never returns PII. Validates the display token before returning data.
@@ -248,8 +249,12 @@ export const getTvWidgetData = createServerFn({ method: "POST" })
     throw new Error("Unknown widget");
   });
 
-// Public read of the first display token (TV preview page runs without login).
-export const getTvPublicToken = createServerFn({ method: "GET" }).handler(async () => {
+// Admin-only read of the first display token; the showroom TV itself uses its /tv/$token link.
+export const getTvPublicToken = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+  const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  if (isAdmin !== true) return { token: null as string | null };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("display_config")

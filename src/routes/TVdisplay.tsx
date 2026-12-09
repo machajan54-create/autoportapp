@@ -73,7 +73,7 @@ function TvDisplayPreview() {
         }}
       >
         <div style={{ fontSize: 32, fontWeight: 700 }}>TV display není nastaven</div>
-        <div style={{ opacity: 0.6 }}>Vytvořte konfiguraci v administraci.</div>
+        <div style={{ opacity: 0.6 }}>Přihlaste se jako administrátor, nebo otevřete odkaz televize z administrace TV.</div>
       </div>
     );
   }
