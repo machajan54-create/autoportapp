@@ -4,6 +4,7 @@ export type ProfitSale = {
   month: number;
   poradi: number | null;
   counts: boolean;
+  ddg: boolean;
   prihlaseno: boolean | null;
   reg_month: number | null;
   model: string | null;

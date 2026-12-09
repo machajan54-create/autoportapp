@@ -1,0 +1,1 @@
+ALTER TABLE public.profit_sales ADD COLUMN IF NOT EXISTS ddg boolean NOT NULL DEFAULT false;

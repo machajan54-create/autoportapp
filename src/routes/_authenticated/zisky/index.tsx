@@ -71,7 +71,7 @@ function toForm(s: Partial<ProfitSale> | null, month: number): Form {
     month: String(s?.month ?? month),
     model: s?.model ?? "", vis: s?.vis ?? "", prodejce: s?.prodejce ?? "",
     zakaznik: s?.zakaznik ?? "", kanal: s?.kanal ?? "", poznamka: s?.poznamka ?? "",
-    counts: s?.counts ?? true, prihlaseno: s?.prihlaseno ?? false,
+    counts: s?.counts ?? true, prihlaseno: s?.prihlaseno ?? false, ddg: s?.ddg ?? false,
   };
   for (const m of MONEY_FIELDS) {
     const v = s?.[m.key];
@@ -119,7 +119,7 @@ function ZiskyPage() {
     mutationFn: () => {
       const values: Record<string, unknown> = {
         year: YEAR, month: Number(form["month"]),
-        counts: !!form["counts"], prihlaseno: !!form["prihlaseno"],
+        counts: !!form["counts"], prihlaseno: !!form["prihlaseno"], ddg: !!form["ddg"],
       };
       for (const k of ["model", "vis", "prodejce", "zakaznik", "kanal", "poznamka"]) {
         const v = String(form[k] ?? "").trim();
@@ -250,6 +250,7 @@ function ZiskyPage() {
                         </div>
                         <div className={`text-right font-semibold tabular-nums ${zisk(s) < 0 ? "text-destructive" : ""}`}>{czk(zisk(s))}</div>
                       </div>
+                      {s.ddg && <div className="mt-1 text-xs font-medium text-success">DDG ✓</div>}
                       {!s.counts && <div className="mt-1 text-xs text-muted-foreground">Nezapočítává se do cíle</div>}
                     </button>
                   ))}
@@ -258,7 +259,7 @@ function ZiskyPage() {
                   <Table>
                     <TableHeader><TableRow>
                       <TableHead>Měsíc</TableHead><TableHead>Model</TableHead><TableHead>VIS</TableHead>
-                      <TableHead>Prodejce</TableHead><TableHead>Zákazník</TableHead>
+                      <TableHead>Prodejce</TableHead><TableHead>Zákazník</TableHead><TableHead>DDG</TableHead>
                       <TableHead className="text-right">Nákup</TableHead><TableHead className="text-right">Prodej</TableHead>
                       <TableHead className="text-right">Zisk</TableHead><TableHead className="text-right">Vč. bonusu</TableHead><TableHead />
                     </TableRow></TableHeader>
@@ -270,6 +271,7 @@ function ZiskyPage() {
                           <TableCell className="font-mono text-xs">{s.vis}</TableCell>
                           <TableCell>{s.prodejce}</TableCell>
                           <TableCell className="max-w-[14rem] truncate">{s.zakaznik}</TableCell>
+                          <TableCell>{s.ddg ? <span className="font-medium text-success">✓</span> : <span className="text-muted-foreground">—</span>}</TableCell>
                           <TableCell className="text-right tabular-nums">{s.faktura != null ? czk(nakup(s)) : "—"}</TableCell>
                           <TableCell className="text-right tabular-nums">{s.prodej != null ? czk(s.prodej) : "—"}</TableCell>
                           <TableCell className={`text-right font-semibold tabular-nums ${zisk(s) < 0 ? "text-destructive" : ""}`}>{czk(zisk(s))}</TableCell>
@@ -313,6 +315,7 @@ function ZiskyPage() {
             ))}
             <label className="flex items-center gap-2 text-sm"><Switch checked={!!form["counts"]} onCheckedChange={(v) => setForm({ ...form, counts: v })} /> Započítat do cíle</label>
             <label className="flex items-center gap-2 text-sm"><Switch checked={!!form["prihlaseno"]} onCheckedChange={(v) => setForm({ ...form, prihlaseno: v })} /> Přihlášeno</label>
+            <label className="flex items-center gap-2 text-sm"><Switch checked={!!form["ddg"]} onCheckedChange={(v) => setForm({ ...form, ddg: v })} /> DDG</label>
           </div>
           <DialogFooter className="gap-2">
             {isAdmin && editing && editing !== "new" && (

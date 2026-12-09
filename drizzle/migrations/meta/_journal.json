@@ -134,6 +134,13 @@
       "when": 1796833995067,
       "tag": "0018_create_profit_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796834735071,
+      "tag": "0019_profit_sales_ddg",
+      "breakpoints": true
     }
   ]
 }

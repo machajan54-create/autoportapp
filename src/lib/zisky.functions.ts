@@ -10,6 +10,7 @@ export const saleInput = z.object({
   year: z.number().int().min(2000).max(2100),
   month: z.number().int().min(1).max(12),
   counts: z.boolean().optional(),
+  ddg: z.boolean().optional(),
   prihlaseno: z.boolean().nullable().optional(),
   reg_month: z.number().int().min(1).max(12).nullable().optional(),
   model: text(120),

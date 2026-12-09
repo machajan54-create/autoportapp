@@ -1912,6 +1912,7 @@ export type Database = {
           counts: boolean
           created_at: string
           created_by: string | null
+          ddg: boolean
           dobropisy: number | null
           doplnkove: number | null
           faktura: number | null
@@ -1943,6 +1944,7 @@ export type Database = {
           counts?: boolean
           created_at?: string
           created_by?: string | null
+          ddg?: boolean
           dobropisy?: number | null
           doplnkove?: number | null
           faktura?: number | null
@@ -1973,6 +1975,7 @@ export type Database = {
           counts?: boolean
           created_at?: string
           created_by?: string | null
+          ddg?: boolean
           dobropisy?: number | null
           doplnkove?: number | null
           faktura?: number | null
