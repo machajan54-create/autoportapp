@@ -21,6 +21,7 @@ import {
   Users,
   FileText,
   BookOpen,
+  ShieldCheck,
 } from "lucide-react";
 import { listClaims } from "@/lib/claims.functions";
 import { listVykupy } from "@/lib/vykupy";
@@ -121,6 +122,7 @@ export function CommandPalette({
     if (can("logbook")) list.push({ label: "Kniha jízd", to: "/logbook", icon: BookOpen });
     if (can("evidence_zakazek")) list.push({ label: "Evidence zakázek", to: "/evidence-zakazek", icon: FileText });
     if (can("zisky")) list.push({ label: "Zisky", to: "/zisky", icon: FileText });
+    list.push({ label: "Zabezpečení", to: "/zabezpeceni", icon: ShieldCheck });
     if (isAdmin) list.push({ label: "Uživatelé", to: "/admin/users", icon: Users });
     if (isAdmin) list.push({ label: "Šablony dokumentů", to: "/admin/templates", icon: FileText });
     return list;

@@ -25,11 +25,13 @@ import {
   AtSign,
   Search,
   Shield,
+  ShieldOff,
   UserCheck,
   Users as UsersIcon,
   AlertCircle,
   Building2,
 } from "lucide-react";
+import { resetUserMfa } from "@/lib/mfa.functions";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -118,6 +120,7 @@ function UsersPage() {
   const deleteUser = useServerFn(adminDeleteUser);
   const sendWelcome = useServerFn(adminSendWelcomeEmail);
   const setDept = useServerFn(setUserDepartment);
+  const resetMfa = useServerFn(resetUserMfa);
   const { data, isLoading } = useQuery({ queryKey: ["users"], queryFn: () => fetch({}) });
   const [createOpen, setCreateOpen] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -200,6 +203,21 @@ function UsersPage() {
       await deleteUser({ data: { user_id } });
       qc.invalidateQueries({ queryKey: ["users"] });
       toast.success("Uživatel smazán");
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  }
+
+  async function resetMfaFor(user_id: string, email: string) {
+    if (!confirm(`Vypnout dvoufázové ověření pro ${email}? Uživatel se pak přihlásí jen heslem.`))
+      return;
+    try {
+      const r = await resetMfa({ data: { user_id } });
+      toast.success(
+        r.removed > 0
+          ? `Dvoufázové ověření vypnuto (${r.removed}).`
+          : "Tento uživatel nemá dvoufázové ověření zapnuté.",
+      );
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -516,6 +534,12 @@ function UsersPage() {
                             }}
                           >
                             <Mail className="h-4 w-4" />
+                          </IconAction>
+                          <IconAction
+                            label="Vypnout dvoufázové ověření"
+                            onClick={() => resetMfaFor(u.id, u.email ?? "")}
+                          >
+                            <ShieldOff className="h-4 w-4" />
                           </IconAction>
                           <IconAction
                             label="Smazat uživatele"

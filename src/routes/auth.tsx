@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import autoportLogo from "@/assets/autoport-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyAccess } from "@/lib/claims.functions";
+import { needsSecondFactor } from "@/lib/mfa";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
@@ -33,6 +34,11 @@ function AuthPage() {
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) return;
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (needsSecondFactor(aal)) {
+        navigate({ to: "/overeni-kodu", replace: true });
+        return;
+      }
       try {
         const acc = await fetchAccess({});
         navigate({ to: acc.isAdmin ? "/dashboard" : "/admin" });
@@ -58,6 +64,11 @@ function AuthPage() {
         return toast.error("Váš účet čeká na schválení super adminem.");
       }
       setBusy(false);
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (needsSecondFactor(aal)) {
+        navigate({ to: "/overeni-kodu", replace: true });
+        return;
+      }
       navigate({ to: acc.isAdmin ? "/dashboard" : "/admin" });
       return;
     } catch (e) {

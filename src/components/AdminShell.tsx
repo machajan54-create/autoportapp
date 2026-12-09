@@ -154,6 +154,7 @@ export function AdminShell({
         (access?.isAdmin || can("approvals")) && (
           <span key="a">{navItem("/approvals", "Schvalování", CheckSquare, approvalsBadge)}</span>
         ),
+        <span key="s">{navItem("/zabezpeceni", "Zabezpečení", ShieldCheck)}</span>,
       ])}
       {section("Prodej", [
         can("deals") && <span key="de">{navItem("/deals", "Obchodní případy", Briefcase)}</span>,

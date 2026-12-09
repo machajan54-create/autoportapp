@@ -15,11 +15,13 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
 import { Route as NahlasitRouteImport } from './routes/nahlasit'
+import { Route as OvereniKoduRouteImport } from './routes/overeni-kodu'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TerminalRouteImport } from './routes/terminal'
 import { Route as TvdisplayRouteImport } from './routes/tvdisplay'
 import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedZabezpeceniRouteImport } from './routes/_authenticated/zabezpeceni'
 import { Route as FeedbackTokenRouteImport } from './routes/feedback.$token'
 import { Route as SignTokenRouteImport } from './routes/sign.$token'
 import { Route as TvTokenRouteImport } from './routes/tv.$token'
@@ -94,6 +96,11 @@ const NahlasitRoute = NahlasitRouteImport.update({
   path: '/nahlasit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OvereniKoduRoute = OvereniKoduRouteImport.update({
+  id: '/overeni-kodu',
+  path: '/overeni-kodu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -119,6 +126,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedZabezpeceniRoute =
+  AuthenticatedZabezpeceniRouteImport.update({
+    id: '/zabezpeceni',
+    path: '/zabezpeceni',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const FeedbackTokenRoute = FeedbackTokenRouteImport.update({
   id: '/feedback/$token',
   path: '/feedback/$token',
@@ -370,11 +383,13 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/nahlasit': typeof NahlasitRoute
+  '/overeni-kodu': typeof OvereniKoduRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminal': typeof TerminalRoute
   '/tvdisplay': typeof TvdisplayRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
   '/tv/$token': typeof TvTokenRoute
@@ -426,11 +441,13 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/nahlasit': typeof NahlasitRoute
+  '/overeni-kodu': typeof OvereniKoduRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminal': typeof TerminalRoute
   '/tvdisplay': typeof TvdisplayRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
   '/tv/$token': typeof TvTokenRoute
@@ -484,11 +501,13 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/nahlasit': typeof NahlasitRoute
+  '/overeni-kodu': typeof OvereniKoduRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminal': typeof TerminalRoute
   '/tvdisplay': typeof TvdisplayRoute
   '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
   '/tv/$token': typeof TvTokenRoute
@@ -542,11 +561,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/manifest.webmanifest'
     | '/nahlasit'
+    | '/overeni-kodu'
     | '/reset-password'
     | '/terminal'
     | '/tvdisplay'
     | '/approvals'
     | '/dashboard'
+    | '/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
     | '/tv/$token'
@@ -598,11 +619,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/manifest.webmanifest'
     | '/nahlasit'
+    | '/overeni-kodu'
     | '/reset-password'
     | '/terminal'
     | '/tvdisplay'
     | '/approvals'
     | '/dashboard'
+    | '/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
     | '/tv/$token'
@@ -655,11 +678,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/manifest.webmanifest'
     | '/nahlasit'
+    | '/overeni-kodu'
     | '/reset-password'
     | '/terminal'
     | '/tvdisplay'
     | '/_authenticated/approvals'
     | '/_authenticated/dashboard'
+    | '/_authenticated/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
     | '/tv/$token'
@@ -713,6 +738,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
   NahlasitRoute: typeof NahlasitRoute
+  OvereniKoduRoute: typeof OvereniKoduRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TerminalRoute: typeof TerminalRoute
   TvdisplayRoute: typeof TvdisplayRoute
@@ -783,6 +809,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NahlasitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/overeni-kodu': {
+      id: '/overeni-kodu'
+      path: '/overeni-kodu'
+      fullPath: '/overeni-kodu'
+      preLoaderRoute: typeof OvereniKoduRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -816,6 +849,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/zabezpeceni': {
+      id: '/_authenticated/zabezpeceni'
+      path: '/zabezpeceni'
+      fullPath: '/zabezpeceni'
+      preLoaderRoute: typeof AuthenticatedZabezpeceniRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/feedback/$token': {
@@ -1132,6 +1172,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedZabezpeceniRoute: typeof AuthenticatedZabezpeceniRoute
   AuthenticatedAdminIdRoute: typeof AuthenticatedAdminIdRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminEmailyRoute: typeof AuthenticatedAdminEmailyRoute
@@ -1160,6 +1201,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedZabezpeceniRoute: AuthenticatedZabezpeceniRoute,
   AuthenticatedAdminIdRoute: AuthenticatedAdminIdRoute,
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
   AuthenticatedAdminEmailyRoute: AuthenticatedAdminEmailyRoute,
@@ -1196,6 +1238,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,
   NahlasitRoute: NahlasitRoute,
+  OvereniKoduRoute: OvereniKoduRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TerminalRoute: TerminalRoute,
   TvdisplayRoute: TvdisplayRoute,

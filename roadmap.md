@@ -19,3 +19,6 @@
 - Filtry v URL a vysouvací panel filtrů na mobilu
 - Detail výkupu rozdělit do záložek
 - „Zpět“ u mazání, upozornění na neuložené změny
+
+## Dvoufázové ověření (2FA)
+- [x] Stránka Zabezpečení: zapnutí kódu z autentizační aplikace (QR + tajný klíč), ověření kódu, vypnutí. Dobrovolné pro všechny schválené uživatele, nikdo nucený. Vypnuto: přihlášení vyzváno ke kódu, špatný kód odmítnut, správný kód vpuštěn, vypnutí na stránce, pak přihlášení bez kódu.
