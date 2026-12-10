@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { APP_VERSION, LAST_UPDATE_DATE } from "@/lib/version";
 import {
@@ -82,19 +83,19 @@ export function AdminShell({
     queryKey: ["pending-approvals"],
     queryFn: () => fetchPending({}),
     enabled: !!access?.isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: pendingDel } = useQuery({
     queryKey: ["pending-deletions"],
     queryFn: () => fetchPendingDeletions({}),
     enabled: !!access?.isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: pendingAppr } = useQuery({
     queryKey: ["pending-approval-items"],
     queryFn: () => fetchPendingApprovals({}),
     enabled: !!access?.isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const pendingCount = pending?.count ?? 0;
   const approvalsBadge = (pendingDel?.count ?? 0) + (pendingAppr?.count ?? 0);

@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -44,7 +45,7 @@ function StorageUsageCard() {
   const { data } = useQuery({
     queryKey: ["dashboard", "storage-usage"],
     queryFn: () => fetchUsage(),
-    refetchInterval: 30 * 60 * 1000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   if (!data) return null;
   const bar =
@@ -79,6 +80,16 @@ function StorageUsageCard() {
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Přehled | Autoport APP" },
+      { name: "description", content: "Souhrnný přehled obchodních případů, úkolů a provozu Autoport." },
+      { property: "og:title", content: "Přehled | Autoport APP" },
+      { property: "og:description", content: "Souhrnný přehled obchodních případů, úkolů a provozu Autoport." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: DashboardPage,
 });
 

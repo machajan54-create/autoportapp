@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { safeCsvCell } from "@/lib/csv-safety";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -115,6 +116,16 @@ import {
 } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/dochazka/")({
+  head: () => ({
+    meta: [
+      { title: "Docházka | Autoport APP" },
+      { name: "description", content: "Evidence docházky, absencí a pracovní doby týmu Autoport." },
+      { property: "og:title", content: "Docházka | Autoport APP" },
+      { property: "og:description", content: "Evidence docházky, absencí a pracovní doby týmu Autoport." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: DochazkaPage,
 });
 
@@ -286,7 +297,7 @@ function StatsTab() {
   const { data: records } = useQuery({
     queryKey: ["dochazka", "records"],
     queryFn: () => fetchRec({}),
-    refetchInterval: 30_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
     refetchOnWindowFocus: true,
   });
   const { data: absences } = useQuery({

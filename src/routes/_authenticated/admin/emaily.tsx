@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -90,13 +91,13 @@ function EmailLogPage() {
           limit: 300,
         },
       }),
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
 
   const { data: platform, isLoading: platformLoading } = useQuery({
     queryKey: ["email-platform-log"],
     queryFn: () => fetchPlatform({ data: { limit: 100 } }),
-    refetchInterval: 120_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
 
   const counts = data?.counts ?? {};

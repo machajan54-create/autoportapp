@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { useEffect, useMemo, useState } from "react";
 import { Bell, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -111,77 +112,77 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
     queryKey: ["notif", "deals", userId, lastSeen.deals],
     queryFn: () => fetchDealNotifications({ data: { since: lastSeen.deals || new Date().toISOString() } }),
     enabled: !!userId && !!lastSeen.deals,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const cleaningDate = pragueToday();
   const { data: cleaning } = useQuery({
     queryKey: ["notif", "cleaning", cleaningDate],
     queryFn: () => fetchCleaning({ data: { date: cleaningDate } }),
     enabled: !!userId,
-    refetchInterval: 5 * 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
 
   const { data: claims } = useQuery({
     queryKey: ["notif", "claims"],
     queryFn: () => fetchClaims({}),
     enabled: isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: defects } = useQuery({
     queryKey: ["notif", "defects"],
     queryFn: () => fetchDefects({}),
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   // Personal: my purchases + my absences (filtered server-side for non-admin)
   const { data: myPurchases } = useQuery({
     queryKey: ["notif", "my-purchases"],
     queryFn: () => fetchPurchases({}),
     enabled: !!userId,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: myAbsences } = useQuery({
     queryKey: ["notif", "my-absences"],
     queryFn: () => fetchAbs({}),
     enabled: !!userId && !isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: absences } = useQuery({
     queryKey: ["notif", "absences"],
     queryFn: () => fetchAbs({}),
     enabled: isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: emps } = useQuery({
     queryKey: ["notif", "emps"],
     queryFn: () => fetchEmp({}),
     enabled: isAdmin,
-    refetchInterval: 5 * 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const yearStart = new Date().getFullYear() + "-01-01";
   const { data: recs } = useQuery({
     queryKey: ["notif", "recs", yearStart],
     queryFn: () => fetchRec({ data: { from: yearStart } }),
     enabled: isAdmin,
-    refetchInterval: 5 * 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const fetchStorage = useServerFn(getStorageUsage);
   const { data: storageUsage } = useQuery({
     queryKey: ["notif", "storage-usage"],
     queryFn: () => fetchStorage(),
     enabled: isAdmin,
-    refetchInterval: 30 * 60 * 1000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: pending } = useQuery({
     queryKey: ["notif", "pending"],
     queryFn: () => fetchPending({}),
     enabled: isAdmin,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const { data: tasksData } = useQuery({
     queryKey: ["notif", "tasks"],
     queryFn: () => fetchTasks({}),
     enabled: !!userId,
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
 
   const items = useMemo<NotifItem[]>(() => {

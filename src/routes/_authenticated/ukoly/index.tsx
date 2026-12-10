@@ -1,3 +1,4 @@
+import { ADMIN_REFETCH_INTERVAL_MS } from "@/lib/polling";
 import { createFileRoute } from "@tanstack/react-router";
 import { EmptyState } from "@/components/app/EmptyState";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -75,6 +76,16 @@ const resolversOptions = queryOptions({
 });
 
 export const Route = createFileRoute("/_authenticated/ukoly/")({
+  head: () => ({
+    meta: [
+      { title: "Úkoly | Autoport APP" },
+      { name: "description", content: "Přehled úkolů, termínů a aktivity týmu Autoport." },
+      { property: "og:title", content: "Úkoly | Autoport APP" },
+      { property: "og:description", content: "Přehled úkolů, termínů a aktivity týmu Autoport." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(tasksListOptions),
@@ -119,7 +130,7 @@ function TasksPage() {
   const { data: activity } = useQuery({
     queryKey: ["task-activity-summary"],
     queryFn: () => fetchActivity({}),
-    refetchInterval: 60_000,
+    refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });
   const summary = (activity?.summary ?? {}) as Record<
     string,
