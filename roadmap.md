@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Pracovní report: reporty celého týmu vidí i vedoucí oddělení (nejen administrátor); ověřeno přihlášením vedoucího (4 položek, filtr zaměstnanců, tabulka „Čas podle zaměstnance“) i zaměstnance (3 vlastní položky, cizí nevidí).
 - [x] Pracovní report: zadání činností a minut, vložení seznamu z e-mailu, přehled a dashboard; ověřeno uložení 21 položek, opětovné načtení, úprava a smazání, týmový přehled správce i odebrání přístupu; 6 testů prošlo.
 - [x] Nastavit připomínky task-reminders a autoport-followup-reminders a pravidelné obnovování administrace na 60 minut; oba plány potvrzeny, 2 testy prošly a přehled, e-maily, úkoly i docházka ověřeny na testovacím účtu.
 - [x] Evidence zakázek: tři jména ve výběru Kdo a šest lokací ve formuláři a tabulce; vytvoření, úprava i opětovné načtení ověřeny na stránce, 13 testů prošlo.

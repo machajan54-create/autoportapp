@@ -21,6 +21,9 @@ export function parseWorkReport(text: string): WorkItem[] {
   });
 }
 
+export function canSeeTeamReports(access: { isAdmin: boolean; isDepartmentHead: boolean }) {
+  return access.isAdmin || access.isDepartmentHead;
+}
 export function workReportStats(rows: WorkEntry[]) {
   const groups = (key: (row: WorkEntry) => string) => {
     const result = new Map<string, { name: string; minutes: number; count: number }>();

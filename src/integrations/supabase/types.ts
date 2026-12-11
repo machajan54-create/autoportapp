@@ -2831,6 +2831,7 @@ export type Database = {
         Returns: boolean
       }
       is_approved_user: { Args: { _uid: string }; Returns: boolean }
+      is_department_head_user: { Args: { _uid: string }; Returns: boolean }
       is_dept_head_of: {
         Args: { _head: string; _requester: string }
         Returns: boolean

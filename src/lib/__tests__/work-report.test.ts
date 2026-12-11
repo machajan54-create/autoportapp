@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseWorkReport, workReportStats, workItemInput, workDateInput, type WorkEntry } from "@/lib/work-report";
+import { canSeeTeamReports, parseWorkReport, workReportStats, workItemInput, workDateInput, type WorkEntry } from "@/lib/work-report";
 
 const sample = `Podklady Intercars – 25 min
 Nabijení předávačka – 5 min
@@ -45,6 +45,11 @@ describe("Pracovní report", () => {
   it("nezapisuje nulový nebo necelý čas", () => {
     expect(workItemInput.safeParse({ activity: "Podklady", minutes: 0 }).success).toBe(false);
     expect(workItemInput.safeParse({ activity: "Podklady", minutes: 1.5 }).success).toBe(false);
+  });
+  it("reporty celého týmu vidí administrátor i vedoucí oddělení", () => {
+    expect(canSeeTeamReports({ isAdmin: false, isDepartmentHead: true })).toBe(true);
+    expect(canSeeTeamReports({ isAdmin: true, isDepartmentHead: false })).toBe(true);
+    expect(canSeeTeamReports({ isAdmin: false, isDepartmentHead: false })).toBe(false);
   });
   it("odmítne neexistující datum", () => {
     expect(workDateInput.safeParse("2027-02-29").success).toBe(false);

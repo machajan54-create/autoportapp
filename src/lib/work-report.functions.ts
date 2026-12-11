@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { workDateInput, workItemInput, type WorkEntry } from "@/lib/work-report";
+import { canSeeTeamReports, workDateInput, workItemInput, type WorkEntry } from "@/lib/work-report";
 
 const periodInput = z.object({ from: workDateInput, to: workDateInput }).refine(
   ({ from, to }) => from <= to && (Date.parse(to) - Date.parse(from)) / 86400000 <= 366,
@@ -15,6 +15,8 @@ export const listWorkReports = createServerFn({ method: "GET" })
     const { data: allowed, error: accessError } = await context.supabase.rpc("can_use_work_reports");
     if (accessError || !allowed) throw new Error("Nemáte přístup k Pracovnímu reportu.");
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    const { data: isDepartmentHead } = await context.supabase.rpc("is_department_head_user", { _uid: context.userId });
+    const canSeeTeam = canSeeTeamReports({ isAdmin: !!isAdmin, isDepartmentHead: !!isDepartmentHead });
     const rows: WorkEntry[] = [];
     const people: Record<string, string> = {};
     for (let offset = 0; offset < 50000; offset += 500) {
@@ -28,7 +30,7 @@ export const listWorkReports = createServerFn({ method: "GET" })
         const { profiles: _profile, ...entry } = row;
         rows.push(entry);
       }
-      if ((result.data?.length ?? 0) < 500) return { rows, people, isAdmin: !!isAdmin, userId: context.userId };
+      if ((result.data?.length ?? 0) < 500) return { rows, people, isAdmin: !!isAdmin, canSeeTeam, userId: context.userId };
     }
     throw new Error("Období obsahuje příliš mnoho položek. Zkraťte vybrané období.");
   });
