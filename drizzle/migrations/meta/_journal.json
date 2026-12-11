@@ -183,6 +183,13 @@
       "when": 1796980536106,
       "tag": "0025_work_report_department_head_read",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796988520245,
+      "tag": "0026_deal_contacts",
+      "breakpoints": true
     }
   ]
 }

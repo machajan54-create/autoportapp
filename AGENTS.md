@@ -18,3 +18,4 @@
 - App feedback uses the existing authenticated createDefect flow with a type prefix and pathname-only context, so administrators can track it in the existing defect list without duplicate storage or exposing URL parameters.
 - Profit module (Zisky): formulas live only in src/lib/zisky.ts and are tested; rows store raw Excel inputs, never computed profit, so a formula change applies to history.
 - Zisky monthly/extraordinary bonuses and sales-assistant contributions are separate profit_extras rows per month, not per car; they add only to the overall total, never to a car's zisk.
+- Deal client contacts live in deal_contacts (RLS follows visibility of the parent deal); the client card dialog merges them with deal_stage_history into one timeline.

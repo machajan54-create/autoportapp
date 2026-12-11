@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Sparkles, Car, Plus, Pencil, Upload, History, LayoutDashboard } from "lucide-react";
 import { RequestDeleteButton } from "@/components/RequestDeleteButton";
 import { AdminShell } from "@/components/AdminShell";
+import { DealClientHistoryDialog } from "@/components/DealClientHistory";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -40,7 +41,6 @@ import {
   createDeal,
   updateDeal,
   importDeals,
-  listDealStageHistory,
   summarizeDeal,
   DEAL_STAGES,
   DEAL_STAGE_LABEL,
@@ -140,7 +140,6 @@ function DealsPage() {
   const createFn = useServerFn(createDeal);
   const updateFn = useServerFn(updateDeal);
   const importFn = useServerFn(importDeals);
-  const historyFn = useServerFn(listDealStageHistory);
   const summarizeFn = useServerFn(summarizeDeal);
   const [summarizing, setSummarizing] = useState<string | null>(null);
 
@@ -171,17 +170,6 @@ function DealsPage() {
   const [importText, setImportText] = useState("");
   const [importing, setImporting] = useState(false);
   const [historyDeal, setHistoryDeal] = useState<DealRow | null>(null);
-  const [history, setHistory] = useState<
-    Array<{
-      id: string;
-      from_stage: string | null;
-      to_stage: string;
-      changed_at: string;
-      duration_seconds: number | null;
-      changed_by_name: string | null;
-    }>
-  >([]);
-  const [historyLoading, setHistoryLoading] = useState(false);
 
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [onlyAttention, setOnlyAttention] = useState(false);
@@ -289,19 +277,10 @@ function DealsPage() {
     }
   }
 
-  async function openHistory(r: DealRow) {
+  function openHistory(r: DealRow) {
     setHistoryDeal(r);
-    setHistory([]);
-    setHistoryLoading(true);
-    try {
-      const res = await historyFn({ data: { deal_id: r.id } });
-      setHistory(res.rows);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Nelze načíst historii");
-    } finally {
-      setHistoryLoading(false);
-    }
   }
+
 
   function parseImport(text: string) {
     const lines = text
@@ -514,7 +493,7 @@ function DealsPage() {
                       variant="ghost"
                       size="icon"
                       onClick={() => openHistory(r)}
-                      aria-label="Historie fází"
+                      aria-label="Karta klienta a historie kontaktů"
                     >
                       <History className="h-4 w-4" />
                     </Button>
@@ -761,44 +740,7 @@ function DealsPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!historyDeal} onOpenChange={(o) => !o && setHistoryDeal(null)}>
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>Historie fází – {historyDeal?.title}</DialogTitle>
-          </DialogHeader>
-          {historyLoading ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Načítám…</p>
-          ) : history.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Žádné záznamy</p>
-          ) : (
-            <ol className="relative space-y-3 border-l border-border pl-5">
-              {history.map((h) => (
-                <li key={h.id} className="relative">
-                  <span className="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-primary" />
-                  <div className="text-sm font-medium">
-                    {h.from_stage ? `${DEAL_STAGE_LABEL[h.from_stage] || h.from_stage} → ` : ""}
-                    {DEAL_STAGE_LABEL[h.to_stage] || h.to_stage}
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    {new Date(h.changed_at).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" })}
-                    {h.changed_by_name ? ` · ${h.changed_by_name}` : ""}
-                  </div>
-                  {h.duration_seconds != null && h.from_stage ? (
-                    <div className="text-xs text-muted-foreground">
-                      Doba v předchozí fázi: {formatSeconds(h.duration_seconds)}
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          )}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setHistoryDeal(null)}>
-              Zavřít
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <DealClientHistoryDialog deal={historyDeal} onClose={() => setHistoryDeal(null)} />
     </AdminShell>
   );
 }

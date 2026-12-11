@@ -279,3 +279,71 @@ export const summarizeDeal = createServerFn({ method: "POST" })
     const { summarizeDealById } = await import("@/lib/deal-summary.server");
     return summarizeDealById(data.id);
   });
+
+export const DEAL_CONTACT_KINDS = ["call", "email", "meeting", "sms", "other"] as const;
+export const DEAL_CONTACT_LABEL: Record<string, string> = {
+  call: "Telefonát",
+  email: "E-mail",
+  meeting: "Schůzka",
+  sms: "SMS / zpráva",
+  other: "Jiné",
+};
+
+export type DealContact = {
+  id: string;
+  kind: string;
+  contact_at: string;
+  note: string;
+  author_id: string | null;
+  author_name: string | null;
+};
+
+export const listDealContacts = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: unknown) => z.object({ deal_id: z.string().uuid() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: rows, error } = await context.supabase
+      .from("deal_contacts")
+      .select("id,kind,contact_at,note,author_id,author_name")
+      .eq("deal_id", data.deal_id)
+      .order("contact_at", { ascending: false });
+    if (error) throw new Error("Kontakty se nepodařilo načíst.");
+    const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    return { rows: (rows ?? []) as DealContact[], userId: context.userId, isAdmin: !!isAdmin };
+  });
+
+export const addDealContact = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: unknown) =>
+    z
+      .object({
+        deal_id: z.string().uuid(),
+        kind: z.enum(DEAL_CONTACT_KINDS),
+        contact_at: z.string().datetime({ offset: true }),
+        note: z.string().trim().min(1, "Napište poznámku ke kontaktu.").max(4000),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data, context }) => {
+    const { data: prof } = await context.supabase
+      .from("profiles")
+      .select("full_name,email")
+      .eq("id", context.userId)
+      .maybeSingle();
+    const { error } = await context.supabase.from("deal_contacts").insert({
+      ...data,
+      author_id: context.userId,
+      author_name: prof?.full_name || prof?.email || null,
+    });
+    if (error) throw new Error("Kontakt se nepodařilo uložit.");
+    return { ok: true };
+  });
+
+export const deleteDealContact = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: rows, error } = await context.supabase.from("deal_contacts").delete().eq("id", data.id).select("id");
+    if (error || !rows?.length) throw new Error("Kontakt se nepodařilo smazat.");
+    return { ok: true };
+  });

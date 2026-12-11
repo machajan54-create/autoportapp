@@ -949,6 +949,48 @@ export type Database = {
         }
         Relationships: []
       }
+      deal_contacts: {
+        Row: {
+          author_id: string | null
+          author_name: string | null
+          contact_at: string
+          created_at: string
+          deal_id: string
+          id: string
+          kind: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          author_name?: string | null
+          contact_at?: string
+          created_at?: string
+          deal_id: string
+          id?: string
+          kind?: string
+          note: string
+        }
+        Update: {
+          author_id?: string | null
+          author_name?: string | null
+          contact_at?: string
+          created_at?: string
+          deal_id?: string
+          id?: string
+          kind?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deal_contacts_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       deal_stage_history: {
         Row: {
           changed_at: string
