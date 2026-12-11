@@ -54,7 +54,11 @@ function IndexAuthPage() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       setBusy(false);
-      return toast.error(error.message);
+      return toast.error(
+        error.message === "Invalid login credentials"
+          ? "Nesprávný e-mail nebo heslo. Zkuste to znovu, nebo si obnovte heslo."
+          : "Přihlášení se nezdařilo. Zkuste to prosím znovu.",
+      );
     }
     try {
       const acc = await fetchAccess({});
@@ -80,7 +84,7 @@ function IndexAuthPage() {
       redirectTo: window.location.origin + "/reset-password",
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) return toast.error("E-mail pro obnovu hesla se nepodařilo odeslat. Zkuste to prosím znovu.");
     toast.success("Pokud účet existuje, odeslali jsme e-mail s instrukcemi.");
     setResetMode(false);
     setResetEmail("");
@@ -184,7 +188,10 @@ function IndexAuthPage() {
                   </Button>
                   <button
                     type="button"
-                    onClick={() => setResetMode(true)}
+                    onClick={() => {
+                      setResetEmail(email);
+                      setResetMode(true);
+                    }}
                     className="block w-full text-center text-xs text-muted-foreground transition-colors hover:text-primary"
                   >
                     Zapomenuté heslo?

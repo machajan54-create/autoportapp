@@ -8,6 +8,16 @@ import { toast } from "sonner";
 import { Car } from "lucide-react";
 
 export const Route = createFileRoute("/reset-password")({
+  head: () => ({
+    meta: [
+      { title: "Nové heslo | Autoport APP" },
+      { name: "description", content: "Nastavení nového hesla do interního systému Autoport APP." },
+      { property: "og:title", content: "Nové heslo | Autoport APP" },
+      { property: "og:description", content: "Nastavení nového hesla do interního systému Autoport APP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: ResetPasswordPage,
 });
 
@@ -36,7 +46,7 @@ function ResetPasswordPage() {
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) return toast.error("Nové heslo se nepodařilo nastavit. Odkaz mohl vypršet; požádejte prosím o nový.");
     toast.success("Heslo bylo úspěšně změněno.");
     navigate({ to: "/" });
   }
