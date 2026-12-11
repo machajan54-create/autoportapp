@@ -1,4 +1,5 @@
 # Architecture rules
+- Work reports store individual dated activity/minute entries; shared parsing and aggregation live in work-report.ts, authenticated functions rely on owner-scoped RLS and module access, and only administrators read team-wide data to prevent cross-employee disclosure.
 - Recurring authenticated administration reads share the interval in src/lib/polling.ts; keep initial reads and mutation invalidations immediate, and leave active-operation progress and showroom TV polling independent.
 - Evidence form and validation share evidence-options; handover names remain text to preserve legacy imports, while locations are nullable and constrained to the shared option set.
 - Access helper functions bind ordinary callers to their own identity while retaining administrator/service checks; department-head checks bind the head argument to the caller so existing approval triggers remain functional.

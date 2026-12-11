@@ -2754,6 +2754,42 @@ export type Database = {
         }
         Relationships: []
       }
+      work_report_entries: {
+        Row: {
+          activity: string
+          created_at: string
+          id: string
+          minutes: number
+          user_id: string
+          work_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity: string
+          created_at?: string
+          id?: string
+          minutes: number
+          user_id: string
+          work_date: string
+        }
+        Update: {
+          activity?: string
+          created_at?: string
+          id?: string
+          minutes?: number
+          user_id?: string
+          work_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_report_entries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -2761,6 +2797,10 @@ export type Database = {
     Functions: {
       can_approve_attendance: { Args: { _uid: string }; Returns: boolean }
       can_supervise_deal: { Args: { _owner_id: string }; Returns: boolean }
+      can_use_work_reports: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       get_attendance_pin_pepper: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -2848,6 +2888,7 @@ export type Database = {
         | "evidence_zakazek"
         | "cleaning"
         | "zisky"
+        | "work_reports"
       app_role: "admin" | "employee"
       approval_status: "pending" | "approved" | "rejected"
       claim_status:
@@ -3016,6 +3057,7 @@ export const Constants = {
         "evidence_zakazek",
         "cleaning",
         "zisky",
+        "work_reports",
       ],
       app_role: ["admin", "employee"],
       approval_status: ["pending", "approved", "rejected"],

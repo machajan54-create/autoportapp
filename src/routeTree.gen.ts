@@ -21,6 +21,7 @@ import { Route as TerminalRouteImport } from './routes/terminal'
 import { Route as TvdisplayRouteImport } from './routes/tvdisplay'
 import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedPracovniReportRouteImport } from './routes/_authenticated/pracovni-report'
 import { Route as AuthenticatedZabezpeceniRouteImport } from './routes/_authenticated/zabezpeceni'
 import { Route as FeedbackTokenRouteImport } from './routes/feedback.$token'
 import { Route as SignTokenRouteImport } from './routes/sign.$token'
@@ -126,6 +127,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPracovniReportRoute =
+  AuthenticatedPracovniReportRouteImport.update({
+    id: '/pracovni-report',
+    path: '/pracovni-report',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedZabezpeceniRoute =
   AuthenticatedZabezpeceniRouteImport.update({
     id: '/zabezpeceni',
@@ -389,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/tvdisplay': typeof TvdisplayRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/pracovni-report': typeof AuthenticatedPracovniReportRoute
   '/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
@@ -447,6 +455,7 @@ export interface FileRoutesByTo {
   '/tvdisplay': typeof TvdisplayRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/pracovni-report': typeof AuthenticatedPracovniReportRoute
   '/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
@@ -507,6 +516,7 @@ export interface FileRoutesById {
   '/tvdisplay': typeof TvdisplayRoute
   '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/pracovni-report': typeof AuthenticatedPracovniReportRoute
   '/_authenticated/zabezpeceni': typeof AuthenticatedZabezpeceniRoute
   '/feedback/$token': typeof FeedbackTokenRoute
   '/sign/$token': typeof SignTokenRoute
@@ -567,6 +577,7 @@ export interface FileRouteTypes {
     | '/tvdisplay'
     | '/approvals'
     | '/dashboard'
+    | '/pracovni-report'
     | '/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
@@ -625,6 +636,7 @@ export interface FileRouteTypes {
     | '/tvdisplay'
     | '/approvals'
     | '/dashboard'
+    | '/pracovni-report'
     | '/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
@@ -684,6 +696,7 @@ export interface FileRouteTypes {
     | '/tvdisplay'
     | '/_authenticated/approvals'
     | '/_authenticated/dashboard'
+    | '/_authenticated/pracovni-report'
     | '/_authenticated/zabezpeceni'
     | '/feedback/$token'
     | '/sign/$token'
@@ -849,6 +862,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pracovni-report': {
+      id: '/_authenticated/pracovni-report'
+      path: '/pracovni-report'
+      fullPath: '/pracovni-report'
+      preLoaderRoute: typeof AuthenticatedPracovniReportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/zabezpeceni': {
@@ -1172,6 +1192,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedPracovniReportRoute: typeof AuthenticatedPracovniReportRoute
   AuthenticatedZabezpeceniRoute: typeof AuthenticatedZabezpeceniRoute
   AuthenticatedAdminIdRoute: typeof AuthenticatedAdminIdRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
@@ -1201,6 +1222,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedPracovniReportRoute: AuthenticatedPracovniReportRoute,
   AuthenticatedZabezpeceniRoute: AuthenticatedZabezpeceniRoute,
   AuthenticatedAdminIdRoute: AuthenticatedAdminIdRoute,
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,

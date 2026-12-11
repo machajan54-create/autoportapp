@@ -162,6 +162,20 @@
       "when": 1796835882622,
       "tag": "0022_profit_sales_leasing_gap_choice",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796979762787,
+      "tag": "0023_work_report_module",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796979777514,
+      "tag": "0024_work_report_entries",
+      "breakpoints": true
     }
   ]
 }

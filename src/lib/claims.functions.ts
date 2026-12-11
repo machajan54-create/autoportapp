@@ -420,6 +420,7 @@ export const setUserModule = createServerFn({ method: "POST" })
           "evidence_zakazek",
           "cleaning",
           "zisky",
+          "work_reports",
         ]),
         enable: z.boolean(),
       })
@@ -430,7 +431,7 @@ export const setUserModule = createServerFn({ method: "POST" })
       .from("user_roles")
       .select("role")
       .eq("user_id", context.userId);
-    if (!meRoles?.some((r) => r.role === "admin")) throw new Error("Forbidden");
+    if (!meRoles?.some((r) => r.role === "admin")) throw new Error("Nemáte oprávnění správce.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     if (data.enable) {
       await supabaseAdmin

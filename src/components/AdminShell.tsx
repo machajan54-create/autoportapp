@@ -58,7 +58,8 @@ type ModuleKey =
   | "demo_orders"
   | "evidence_zakazek"
   | "cleaning"
-  | "zisky";
+  | "zisky"
+  | "work_reports";
 
 export function AdminShell({
   children,
@@ -171,7 +172,10 @@ export function AdminShell({
         can("cleaning") && <span key="uk">{navItem("/uklid", "Úklid", Sparkles)}</span>,
         can("logbook") && <span key="l">{navItem("/logbook", "Kniha jízd", BookOpen)}</span>,
       ])}
-      {section("Tým", [can("dochazka") && <span key="dc">{navItem("/dochazka", "Docházka", Clock)}</span>])}
+      {section("Tým", [
+        can("dochazka") && <span key="dc">{navItem("/dochazka", "Docházka", Clock)}</span>,
+        (isAdmin || can("work_reports")) && <span key="wr">{navItem("/pracovni-report", "Pracovní report", FileText)}</span>,
+      ])}
       {access?.isAdmin && (
         <Collapsible defaultOpen={pathname.startsWith("/admin/")} className="mt-4 border-t border-sidebar-border pt-3">
           <CollapsibleTrigger className="group flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground">
