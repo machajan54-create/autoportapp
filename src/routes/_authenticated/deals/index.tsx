@@ -414,7 +414,7 @@ function DealsPage() {
           </Button>
         </div>
 
-        <Card className="overflow-hidden">
+        <Card className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -447,7 +447,18 @@ function DealsPage() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    {r.client_name || "—"}
+                    <button
+                      type="button"
+                      className="text-left font-medium text-primary underline-offset-2 hover:underline"
+                      onClick={() => openHistory(r)}
+                    >
+                      {r.client_name || "Bez jména"}
+                    </button>
+                    <div>
+                      <Button variant="outline" size="sm" className="mt-1 h-7 gap-1 px-2 text-xs" onClick={() => openHistory(r)}>
+                        <History className="h-3 w-3" /> Kontakty
+                      </Button>
+                    </div>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {attentionReasons(r as never).map((x) => (
                         <Badge key={x} variant={x === "overdue" ? "destructive" : "secondary"} className="text-[10px]">
@@ -695,6 +706,19 @@ function DealsPage() {
             </div>
           </div>
           <DialogFooter>
+            {editing ? (
+              <Button
+                variant="outline"
+                className="sm:mr-auto"
+                onClick={() => {
+                  const d = editing;
+                  setOpen(false);
+                  openHistory(d);
+                }}
+              >
+                <History className="mr-1 h-4 w-4" /> Kontakty a historie
+              </Button>
+            ) : null}
             <Button variant="outline" onClick={() => setOpen(false)}>
               Zrušit
             </Button>
