@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nakup, summarize, zisk, ziskSBonusem, sumExtras, groupStats, monthlyStats, type ProfitSale } from "@/lib/zisky";
+import { nakup, summarize, zisk, ziskSBonusem, sumExtras, groupStats, monthlyStats, profitYears, type ProfitSale } from "@/lib/zisky";
 
 const base: ProfitSale = {
   id: "1", year: 2026, month: 1, poradi: 1, counts: true, ddg: false, prihlaseno: true, reg_month: 1,
@@ -43,5 +43,14 @@ describe("zisky", () => {
   it("měsíční statistika počítá do kusů jen započítané vozy", () => {
     const m = monthlyStats([base, { ...base, counts: false }], { 1: 20 }, []);
     expect(m[0]).toMatchObject({ kusy: 1, cil: 20 });
+  });
+  it("přepínač roků nabídne roky s daty i aktuální rok, od nejnovějšího", () => {
+    expect(profitYears([2026, 2026, 2027], 2027)).toEqual([2027, 2026]);
+  });
+  it("nabídne aktuální rok, i když zatím nemá žádná data", () => {
+    expect(profitYears([], 2027)).toEqual([2027]);
+  });
+  it("přehlédne neplatné roky", () => {
+    expect(profitYears([null, undefined, 1999, 2101, 2026.5, 2026], 2027)).toEqual([2027, 2026]);
   });
 });

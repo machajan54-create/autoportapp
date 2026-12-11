@@ -130,3 +130,20 @@ export function groupStats(sales: ProfitSale[], key: "model" | "kanal"): GroupSt
 }
 
 export const LEASING_COMPANIES = ["Essox", "Drivalia", "Arval", "Ayvens", "Business Lease", "Raiffeisenbank", "UniCredit Leasing"] as const;
+
+/** Rok, do kterého se právě zapisuje: aktuální rok podle hodin zařízení. */
+export const currentProfitYear = (): number => new Date().getFullYear();
+
+/**
+ * Roky pro přepínač v Ziscích: všechny roky, ve kterých už něco je
+ * (vozy, cíle, bonusy), plus aktuální rok, aby se dalo zadat i do prázdného.
+ * Seřazeno od nejnovějšího.
+ */
+export function profitYears(available: (number | null | undefined)[], current: number): number[] {
+  const years = new Set<number>();
+  for (const y of available) {
+    if (typeof y === "number" && Number.isInteger(y) && y >= 2000 && y <= 2100) years.add(y);
+  }
+  years.add(current);
+  return [...years].sort((a, b) => b - a);
+}

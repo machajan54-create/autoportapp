@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useMutation, useQueryClient, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { BarChart3, Pencil, Plus, Search, Target, Trash2, TrendingUp } from "lucide-react";
@@ -17,9 +17,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getMyAccess } from "@/lib/claims.functions";
 import { deleteProfitExtra, deleteProfitSale, listProfits, saveProfitExtra, saveProfitSale, setProfitTarget } from "@/lib/zisky.functions";
-import { EXTRA_KINDS, LEASING_COMPANIES, MONTHS_CS, czk, nakup, sumExtras, summarize, zisk, ziskSBonusem, type ProfitExtraKind, type ProfitSale } from "@/lib/zisky";
+import { EXTRA_KINDS, LEASING_COMPANIES, MONTHS_CS, currentProfitYear, czk, nakup, profitYears, sumExtras, summarize, zisk, ziskSBonusem, type ProfitExtraKind, type ProfitSale } from "@/lib/zisky";
 
-const YEAR = 2026;
+type ProfitsData = Awaited<ReturnType<typeof listProfits>>;
+const EMPTY_PROFITS: ProfitsData = { sales: [], extras: [], targets: {}, years: [] };
 const accessOptions = queryOptions({ queryKey: ["my-access"], queryFn: () => getMyAccess({}) });
 const profitsOptions = (year: number) =>
   queryOptions({ queryKey: ["profits", year], queryFn: () => listProfits({ data: { year } }) });
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/zisky/")({
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(accessOptions),
-      context.queryClient.ensureQueryData(profitsOptions(YEAR)),
+      context.queryClient.ensureQueryData(profitsOptions(currentProfitYear())),
     ]),
   pendingComponent: () => <div className="p-8 text-sm text-muted-foreground">Načítám zisky…</div>,
   errorComponent: ({ error }: { error: unknown }) => (
@@ -81,7 +82,10 @@ function toForm(s: Partial<ProfitSale> | null, month: number): Form {
 
 function ZiskyPage() {
   const { data: access } = useSuspenseQuery(accessOptions);
-  const { data } = useSuspenseQuery(profitsOptions(YEAR));
+  const [year, setYear] = useState(currentProfitYear());
+  const profits = useQuery({ ...profitsOptions(year), placeholderData: keepPreviousData });
+  const raw = profits.data ?? EMPTY_PROFITS;
+  const data: ProfitsData = { ...raw, years: profitYears(raw.years, year) };
   const isAdmin = !!access?.isAdmin;
   const qc = useQueryClient();
   const [month, setMonth] = useState<string>(String(Math.min(12, new Date().getMonth() + 1)));
@@ -118,7 +122,7 @@ function ZiskyPage() {
   const saveMut = useMutation({
     mutationFn: () => {
       const values: Record<string, unknown> = {
-        year: YEAR, month: Number(form["month"]),
+        year, month: Number(form["month"]),
         counts: !!form["counts"], prihlaseno: !!form["prihlaseno"], ddg: !!form["ddg"], leasing_spolecnost: form["leasing_spolecnost"] || null, gap_ano: form["gap_ano"] === "" ? null : form["gap_ano"] === "ano",
       };
       for (const k of ["model", "vis", "prodejce", "zakaznik", "kanal", "poznamka"]) {
@@ -148,7 +152,7 @@ function ZiskyPage() {
     mutationFn: () => {
       const amount = Number(extra.amount.replace(/\s/g, "").replace(",", "."));
       if (!extra.amount.trim() || !Number.isFinite(amount)) throw new Error("Částka musí být číslo.");
-      return saveExtra({ data: { year: YEAR, month: Number(extra.month), kind: extra.kind, amount, poznamka: extra.poznamka.trim() || null } });
+      return saveExtra({ data: { year, month: Number(extra.month), kind: extra.kind, amount, poznamka: extra.poznamka.trim() || null } });
     },
     onSuccess: () => { toast.success("Položka přidána"); setExtraOpen(false); void invalidate(); },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Uložení se nepodařilo."),
@@ -159,7 +163,7 @@ function ZiskyPage() {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Smazání se nepodařilo."),
   });
   const targetMut = useMutation({
-    mutationFn: () => saveTarget({ data: { year: YEAR, month: monthNum ?? 1, target: Number(targetVal) || 0 } }),
+    mutationFn: () => saveTarget({ data: { year, month: monthNum ?? 1, target: Number(targetVal) || 0 } }),
     onSuccess: () => { toast.success("Cíl uložen"); setTargetOpen(false); void invalidate(); },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Uložení cíle se nepodařilo."),
   });
@@ -178,7 +182,7 @@ function ZiskyPage() {
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
           <div className="min-w-0">
             <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight md:text-3xl">
-              <TrendingUp className="h-6 w-6 shrink-0 text-primary" /> Zisky {YEAR}
+              <TrendingUp className="h-6 w-6 shrink-0 text-primary" /> Zisky {year}
             </h1>
             <p className="text-sm text-muted-foreground">Prodané nové vozy, plnění cílů a zisk po prodejcích</p>
           </div>
@@ -193,6 +197,10 @@ function ZiskyPage() {
         </header>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Select value={String(year)} onValueChange={(v) => setYear(Number(v))}>
+            <SelectTrigger className="w-28" aria-label="Rok"><SelectValue /></SelectTrigger>
+            <SelectContent>{data.years.map((y) => <SelectItem key={y} value={String(y)}>{y}</SelectItem>)}</SelectContent>
+          </Select>
           <Select value={month} onValueChange={setMonth}>
             <SelectTrigger className="w-44" aria-label="Období"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -211,6 +219,7 @@ function ZiskyPage() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Model, VIS, zákazník…" className="pl-8" />
           </div>
+          {profits.isPlaceholderData && <span className="text-xs text-muted-foreground">Načítám data…</span>}
         </div>
 
         {showStats && (

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { LEASING_COMPANIES, type ProfitExtra, type ProfitSale } from "@/lib/zisky";
+import { LEASING_COMPANIES, profitYears, type ProfitExtra, type ProfitSale } from "@/lib/zisky";
 
 const money = z.number().finite().nullable().optional();
 const text = (max: number) => z.string().max(max).nullable().optional();
@@ -30,19 +30,28 @@ export const listProfits = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .validator((d: unknown) => z.object({ year: z.number().int() }).parse(d))
   .handler(async ({ context, data }) => {
-    const [sales, targets, extras] = await Promise.all([
+    const [sales, targets, extras, salesYears, targetYears, extraYears] = await Promise.all([
       context.supabase.from("profit_sales").select("*").eq("year", data.year)
         .order("month").order("poradi", { nullsFirst: false }).order("created_at"),
       context.supabase.from("profit_targets").select("month,target").eq("year", data.year),
       context.supabase.from("profit_extras").select("id,year,month,kind,amount,poznamka").eq("year", data.year).order("month").order("created_at"),
+      context.supabase.from("profit_sales").select("year"),
+      context.supabase.from("profit_targets").select("year"),
+      context.supabase.from("profit_extras").select("year"),
     ]);
     if (extras.error) throw new Error("Nepodařilo se načíst bonusy a příspěvky.");
     if (sales.error) throw new Error("Nepodařilo se načíst prodeje.");
     if (targets.error) throw new Error("Nepodařilo se načíst cíle.");
+    const years = profitYears(
+      [...(salesYears.data ?? []), ...(targetYears.data ?? []), ...(extraYears.data ?? [])]
+        .map((r) => (r as { year: number }).year),
+      new Date().getFullYear(),
+    );
     return {
       sales: (sales.data ?? []) as unknown as ProfitSale[],
       extras: (extras.data ?? []).map((e) => ({ ...e, amount: Number(e.amount) })) as ProfitExtra[],
       targets: Object.fromEntries((targets.data ?? []).map((t) => [t.month, t.target])) as Record<number, number>,
+      years,
     };
   });
 
