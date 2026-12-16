@@ -35,6 +35,7 @@ export const BACKUP_TABLES = [
   "evidence_wash_assignments",
   "logbook_entries",
   "logbook_vehicles",
+  "photo_sets",
   "pin_attempt_log",
   "purchases",
   "suppliers",

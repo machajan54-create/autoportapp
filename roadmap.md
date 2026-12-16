@@ -25,3 +25,7 @@
 
 ## Dvoufázové ověření (2FA)
 - [x] Stránka Zabezpečení: zapnutí kódu z autentizační aplikace (QR + tajný klíč), ověření kódu, vypnutí. Dobrovolné pro všechny schválené uživatele, nikdo nucený. Vypnuto: přihlášení vyzváno ke kódu, špatný kód odmítnut, správný kód vpuštěn, vypnutí na stránce, pak přihlášení bez kódu.
+
+## Modul Fotky
+- [x] Focení vozů přímo na Google Disk: VIN (i přečtení foťákem), složka podle VIN, průvodce 21 kroků, kontrola a třídění; ověřeno v prohlížeči se zkušební složkou.
+- [ ] Administrátor musí vybrat hlavní složku na Disku a přidělit modul Fotky uživatelům.

@@ -1,0 +1,3 @@
+ALTER POLICY "Admin deletes sets" ON public.photo_sets USING ((SELECT public.has_role((SELECT auth.uid()), 'admin')));
+ALTER POLICY "Admin creates settings" ON public.photo_settings WITH CHECK ((SELECT public.has_role((SELECT auth.uid()), 'admin')));
+ALTER POLICY "Admin updates settings" ON public.photo_settings USING ((SELECT public.has_role((SELECT auth.uid()), 'admin'))) WITH CHECK ((SELECT public.has_role((SELECT auth.uid()), 'admin')));

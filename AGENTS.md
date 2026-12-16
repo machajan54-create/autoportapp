@@ -19,3 +19,4 @@
 - Profit module (Zisky): formulas live only in src/lib/zisky.ts and are tested; rows store raw Excel inputs, never computed profit, so a formula change applies to history.
 - Zisky monthly/extraordinary bonuses and sales-assistant contributions are separate profit_extras rows per month, not per car; they add only to the overall total, never to a car's zisk.
 - Deal client contacts live in deal_contacts (RLS follows visibility of the parent deal); the client card dialog merges them with deal_stage_history into one timeline.
+- Photos module (Fotky): image bytes live only in Google Drive VIN folders; photo_sets keeps metadata, the step is encoded in the Drive file name via the single catalog in src/lib/photos.ts, and uploads/previews go through bearer-authenticated routes under src/routes/api/photos so nothing is copied into app storage.

@@ -1892,6 +1892,73 @@ export type Database = {
         }
         Relationships: []
       }
+      photo_sets: {
+        Row: {
+          created_at: string
+          created_by: string
+          drive_folder_id: string
+          id: string
+          model: string | null
+          photo_count: number
+          status: string
+          updated_at: string
+          vin: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          drive_folder_id: string
+          id?: string
+          model?: string | null
+          photo_count?: number
+          status?: string
+          updated_at?: string
+          vin: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          drive_folder_id?: string
+          id?: string
+          model?: string | null
+          photo_count?: number
+          status?: string
+          updated_at?: string
+          vin?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "photo_sets_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      photo_settings: {
+        Row: {
+          root_folder_id: string | null
+          root_folder_name: string | null
+          singleton: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          root_folder_id?: string | null
+          root_folder_name?: string | null
+          singleton?: boolean
+          updated_at?: string
+        }
+        Update: {
+          root_folder_id?: string | null
+          root_folder_name?: string | null
+          singleton?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       pin_attempt_log: {
         Row: {
           attempted_at: string
@@ -2839,6 +2906,7 @@ export type Database = {
     Functions: {
       can_approve_attendance: { Args: { _uid: string }; Returns: boolean }
       can_supervise_deal: { Args: { _owner_id: string }; Returns: boolean }
+      can_use_photos: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_use_work_reports: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -2932,6 +3000,7 @@ export type Database = {
         | "cleaning"
         | "zisky"
         | "work_reports"
+        | "photos"
       app_role: "admin" | "employee"
       approval_status: "pending" | "approved" | "rejected"
       claim_status:
@@ -3101,6 +3170,7 @@ export const Constants = {
         "cleaning",
         "zisky",
         "work_reports",
+        "photos",
       ],
       app_role: ["admin", "employee"],
       approval_status: ["pending", "approved", "rejected"],

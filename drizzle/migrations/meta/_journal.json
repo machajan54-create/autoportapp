@@ -190,6 +190,27 @@
       "when": 1796988520245,
       "tag": "0026_deal_contacts",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797431047110,
+      "tag": "0027_photos_module",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797431076563,
+      "tag": "0028_photo_sets",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797431250520,
+      "tag": "0029_photo_policies_initplan",
+      "breakpoints": true
     }
   ]
 }

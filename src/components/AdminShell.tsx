@@ -26,6 +26,7 @@ import {
   Cloud,
   Tv,
   TrendingUp,
+  Camera,
 } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { supabase } from "@/integrations/supabase/client";
@@ -59,7 +60,8 @@ type ModuleKey =
   | "evidence_zakazek"
   | "cleaning"
   | "zisky"
-  | "work_reports";
+  | "work_reports"
+  | "photos";
 
 export function AdminShell({
   children,
@@ -164,6 +166,7 @@ export function AdminShell({
         can("demo_orders") && <span key="do">{navItem("/demo-orders", "Předváděcí vozy", ClipboardSignature)}</span>,
         can("evidence_zakazek") && <span key="e">{navItem("/evidence-zakazek", "Evidence zakázek", ClipboardSignature)}</span>,
         can("zisky") && <span key="zi">{navItem("/zisky", "Zisky", TrendingUp)}</span>,
+        (isAdmin || can("photos")) && <span key="fo">{navItem("/fotky", "Fotky", Camera)}</span>,
       ])}
       {section("Servis a provoz", [
         can("claims") && <span key="c">{navItem("/admin", "Zakázky", FolderKanban)}</span>,
