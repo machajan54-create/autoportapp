@@ -45,6 +45,8 @@ import { Route as AuthenticatedEvidenceZakazekIndexRouteImport } from './routes/
 import { Route as AuthenticatedFotkyIndexRouteImport } from './routes/_authenticated/fotky/index'
 import { Route as AuthenticatedFotkySetIdRouteImport } from './routes/_authenticated/fotky/$setId'
 import { Route as AuthenticatedLogbookIndexRouteImport } from './routes/_authenticated/logbook/index'
+import { Route as AuthenticatedPrebiraniVozuIndexRouteImport } from './routes/_authenticated/prebirani-vozu/index'
+import { Route as AuthenticatedPrebiraniVozuSetIdRouteImport } from './routes/_authenticated/prebirani-vozu/$setId'
 import { Route as AuthenticatedUklidIndexRouteImport } from './routes/_authenticated/uklid/index'
 import { Route as AuthenticatedUkolyIndexRouteImport } from './routes/_authenticated/ukoly/index'
 import { Route as AuthenticatedVykupyIndexRouteImport } from './routes/_authenticated/vykupy/index'
@@ -55,6 +57,8 @@ import { Route as AuthenticatedZiskyIndexRouteImport } from './routes/_authentic
 import { Route as ApiPhotosThumbRouteImport } from './routes/api/photos/thumb'
 import { Route as ApiPhotosUploadRouteImport } from './routes/api/photos/upload'
 import { Route as ApiPublicInboundEmailRouteImport } from './routes/api/public/inbound-email'
+import { Route as ApiVehicleIntakeThumbRouteImport } from './routes/api/vehicle-intake/thumb'
+import { Route as ApiVehicleIntakeUploadRouteImport } from './routes/api/vehicle-intake/upload'
 import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as WashRespondActionTokenRouteImport } from './routes/wash-respond.$action.$token'
 import { Route as ApiPublicCronBackupRouteImport } from './routes/api/public/cron/backup'
@@ -263,6 +267,18 @@ const AuthenticatedLogbookIndexRoute =
     path: '/logbook/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPrebiraniVozuIndexRoute =
+  AuthenticatedPrebiraniVozuIndexRouteImport.update({
+    id: '/prebirani-vozu/',
+    path: '/prebirani-vozu/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPrebiraniVozuSetIdRoute =
+  AuthenticatedPrebiraniVozuSetIdRouteImport.update({
+    id: '/prebirani-vozu/$setId',
+    path: '/prebirani-vozu/$setId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedUklidIndexRoute = AuthenticatedUklidIndexRouteImport.update({
   id: '/uklid/',
   path: '/uklid/',
@@ -314,6 +330,16 @@ const ApiPhotosUploadRoute = ApiPhotosUploadRouteImport.update({
 const ApiPublicInboundEmailRoute = ApiPublicInboundEmailRouteImport.update({
   id: '/api/public/inbound-email',
   path: '/api/public/inbound-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVehicleIntakeThumbRoute = ApiVehicleIntakeThumbRouteImport.update({
+  id: '/api/vehicle-intake/thumb',
+  path: '/api/vehicle-intake/thumb',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVehicleIntakeUploadRoute = ApiVehicleIntakeUploadRouteImport.update({
+  id: '/api/vehicle-intake/upload',
+  path: '/api/vehicle-intake/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailEventsRoute = LovableEmailEventsRouteImport.update({
@@ -437,11 +463,14 @@ export interface FileRoutesByFullPath {
   '/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/fotky/$setId': typeof AuthenticatedFotkySetIdRoute
+  '/prebirani-vozu/$setId': typeof AuthenticatedPrebiraniVozuSetIdRoute
   '/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
   '/api/photos/thumb': typeof ApiPhotosThumbRoute
   '/api/photos/upload': typeof ApiPhotosUploadRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/vehicle-intake/thumb': typeof ApiVehicleIntakeThumbRoute
+  '/api/vehicle-intake/upload': typeof ApiVehicleIntakeUploadRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/wash-respond/$action/$token': typeof WashRespondActionTokenRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -451,6 +480,7 @@ export interface FileRoutesByFullPath {
   '/evidence-zakazek/': typeof AuthenticatedEvidenceZakazekIndexRoute
   '/fotky/': typeof AuthenticatedFotkyIndexRoute
   '/logbook/': typeof AuthenticatedLogbookIndexRoute
+  '/prebirani-vozu/': typeof AuthenticatedPrebiraniVozuIndexRoute
   '/uklid/': typeof AuthenticatedUklidIndexRoute
   '/ukoly/': typeof AuthenticatedUkolyIndexRoute
   '/vykupy/': typeof AuthenticatedVykupyIndexRoute
@@ -500,11 +530,14 @@ export interface FileRoutesByTo {
   '/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/fotky/$setId': typeof AuthenticatedFotkySetIdRoute
+  '/prebirani-vozu/$setId': typeof AuthenticatedPrebiraniVozuSetIdRoute
   '/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
   '/api/photos/thumb': typeof ApiPhotosThumbRoute
   '/api/photos/upload': typeof ApiPhotosUploadRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/vehicle-intake/thumb': typeof ApiVehicleIntakeThumbRoute
+  '/api/vehicle-intake/upload': typeof ApiVehicleIntakeUploadRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/wash-respond/$action/$token': typeof WashRespondActionTokenRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -514,6 +547,7 @@ export interface FileRoutesByTo {
   '/evidence-zakazek': typeof AuthenticatedEvidenceZakazekIndexRoute
   '/fotky': typeof AuthenticatedFotkyIndexRoute
   '/logbook': typeof AuthenticatedLogbookIndexRoute
+  '/prebirani-vozu': typeof AuthenticatedPrebiraniVozuIndexRoute
   '/uklid': typeof AuthenticatedUklidIndexRoute
   '/ukoly': typeof AuthenticatedUkolyIndexRoute
   '/vykupy': typeof AuthenticatedVykupyIndexRoute
@@ -565,11 +599,14 @@ export interface FileRoutesById {
   '/_authenticated/deals/dashboard': typeof AuthenticatedDealsDashboardRoute
   '/_authenticated/demo-orders/$id': typeof AuthenticatedDemoOrdersIdRoute
   '/_authenticated/fotky/$setId': typeof AuthenticatedFotkySetIdRoute
+  '/_authenticated/prebirani-vozu/$setId': typeof AuthenticatedPrebiraniVozuSetIdRoute
   '/_authenticated/vykupy/$id': typeof AuthenticatedVykupyIdRoute
   '/_authenticated/vykupy/dashboard': typeof AuthenticatedVykupyDashboardRoute
   '/api/photos/thumb': typeof ApiPhotosThumbRoute
   '/api/photos/upload': typeof ApiPhotosUploadRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/vehicle-intake/thumb': typeof ApiVehicleIntakeThumbRoute
+  '/api/vehicle-intake/upload': typeof ApiVehicleIntakeUploadRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
   '/wash-respond/$action/$token': typeof WashRespondActionTokenRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -579,6 +616,7 @@ export interface FileRoutesById {
   '/_authenticated/evidence-zakazek/': typeof AuthenticatedEvidenceZakazekIndexRoute
   '/_authenticated/fotky/': typeof AuthenticatedFotkyIndexRoute
   '/_authenticated/logbook/': typeof AuthenticatedLogbookIndexRoute
+  '/_authenticated/prebirani-vozu/': typeof AuthenticatedPrebiraniVozuIndexRoute
   '/_authenticated/uklid/': typeof AuthenticatedUklidIndexRoute
   '/_authenticated/ukoly/': typeof AuthenticatedUkolyIndexRoute
   '/_authenticated/vykupy/': typeof AuthenticatedVykupyIndexRoute
@@ -630,11 +668,14 @@ export interface FileRouteTypes {
     | '/deals/dashboard'
     | '/demo-orders/$id'
     | '/fotky/$setId'
+    | '/prebirani-vozu/$setId'
     | '/vykupy/$id'
     | '/vykupy/dashboard'
     | '/api/photos/thumb'
     | '/api/photos/upload'
     | '/api/public/inbound-email'
+    | '/api/vehicle-intake/thumb'
+    | '/api/vehicle-intake/upload'
     | '/lovable/email/events'
     | '/wash-respond/$action/$token'
     | '/admin/'
@@ -644,6 +685,7 @@ export interface FileRouteTypes {
     | '/evidence-zakazek/'
     | '/fotky/'
     | '/logbook/'
+    | '/prebirani-vozu/'
     | '/uklid/'
     | '/ukoly/'
     | '/vykupy/'
@@ -693,11 +735,14 @@ export interface FileRouteTypes {
     | '/deals/dashboard'
     | '/demo-orders/$id'
     | '/fotky/$setId'
+    | '/prebirani-vozu/$setId'
     | '/vykupy/$id'
     | '/vykupy/dashboard'
     | '/api/photos/thumb'
     | '/api/photos/upload'
     | '/api/public/inbound-email'
+    | '/api/vehicle-intake/thumb'
+    | '/api/vehicle-intake/upload'
     | '/lovable/email/events'
     | '/wash-respond/$action/$token'
     | '/admin'
@@ -707,6 +752,7 @@ export interface FileRouteTypes {
     | '/evidence-zakazek'
     | '/fotky'
     | '/logbook'
+    | '/prebirani-vozu'
     | '/uklid'
     | '/ukoly'
     | '/vykupy'
@@ -757,11 +803,14 @@ export interface FileRouteTypes {
     | '/_authenticated/deals/dashboard'
     | '/_authenticated/demo-orders/$id'
     | '/_authenticated/fotky/$setId'
+    | '/_authenticated/prebirani-vozu/$setId'
     | '/_authenticated/vykupy/$id'
     | '/_authenticated/vykupy/dashboard'
     | '/api/photos/thumb'
     | '/api/photos/upload'
     | '/api/public/inbound-email'
+    | '/api/vehicle-intake/thumb'
+    | '/api/vehicle-intake/upload'
     | '/lovable/email/events'
     | '/wash-respond/$action/$token'
     | '/_authenticated/admin/'
@@ -771,6 +820,7 @@ export interface FileRouteTypes {
     | '/_authenticated/evidence-zakazek/'
     | '/_authenticated/fotky/'
     | '/_authenticated/logbook/'
+    | '/_authenticated/prebirani-vozu/'
     | '/_authenticated/uklid/'
     | '/_authenticated/ukoly/'
     | '/_authenticated/vykupy/'
@@ -810,6 +860,8 @@ export interface RootRouteChildren {
   ApiPhotosThumbRoute: typeof ApiPhotosThumbRoute
   ApiPhotosUploadRoute: typeof ApiPhotosUploadRoute
   ApiPublicInboundEmailRoute: typeof ApiPublicInboundEmailRoute
+  ApiVehicleIntakeThumbRoute: typeof ApiVehicleIntakeThumbRoute
+  ApiVehicleIntakeUploadRoute: typeof ApiVehicleIntakeUploadRoute
   LovableEmailEventsRoute: typeof LovableEmailEventsRoute
   WashRespondActionTokenRoute: typeof WashRespondActionTokenRoute
   ApiPublicCronBackupRoute: typeof ApiPublicCronBackupRoute
@@ -1082,6 +1134,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLogbookIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/prebirani-vozu/': {
+      id: '/_authenticated/prebirani-vozu/'
+      path: '/prebirani-vozu'
+      fullPath: '/prebirani-vozu/'
+      preLoaderRoute: typeof AuthenticatedPrebiraniVozuIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/prebirani-vozu/$setId': {
+      id: '/_authenticated/prebirani-vozu/$setId'
+      path: '/prebirani-vozu/$setId'
+      fullPath: '/prebirani-vozu/$setId'
+      preLoaderRoute: typeof AuthenticatedPrebiraniVozuSetIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/uklid/': {
       id: '/_authenticated/uklid/'
       path: '/uklid'
@@ -1150,6 +1216,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/inbound-email'
       fullPath: '/api/public/inbound-email'
       preLoaderRoute: typeof ApiPublicInboundEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vehicle-intake/thumb': {
+      id: '/api/vehicle-intake/thumb'
+      path: '/api/vehicle-intake/thumb'
+      fullPath: '/api/vehicle-intake/thumb'
+      preLoaderRoute: typeof ApiVehicleIntakeThumbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vehicle-intake/upload': {
+      id: '/api/vehicle-intake/upload'
+      path: '/api/vehicle-intake/upload'
+      fullPath: '/api/vehicle-intake/upload'
+      preLoaderRoute: typeof ApiVehicleIntakeUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/events': {
@@ -1283,6 +1363,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDealsDashboardRoute: typeof AuthenticatedDealsDashboardRoute
   AuthenticatedDemoOrdersIdRoute: typeof AuthenticatedDemoOrdersIdRoute
   AuthenticatedFotkySetIdRoute: typeof AuthenticatedFotkySetIdRoute
+  AuthenticatedPrebiraniVozuSetIdRoute: typeof AuthenticatedPrebiraniVozuSetIdRoute
   AuthenticatedVykupyIdRoute: typeof AuthenticatedVykupyIdRoute
   AuthenticatedVykupyDashboardRoute: typeof AuthenticatedVykupyDashboardRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -1292,6 +1373,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEvidenceZakazekIndexRoute: typeof AuthenticatedEvidenceZakazekIndexRoute
   AuthenticatedFotkyIndexRoute: typeof AuthenticatedFotkyIndexRoute
   AuthenticatedLogbookIndexRoute: typeof AuthenticatedLogbookIndexRoute
+  AuthenticatedPrebiraniVozuIndexRoute: typeof AuthenticatedPrebiraniVozuIndexRoute
   AuthenticatedUklidIndexRoute: typeof AuthenticatedUklidIndexRoute
   AuthenticatedUkolyIndexRoute: typeof AuthenticatedUkolyIndexRoute
   AuthenticatedVykupyIndexRoute: typeof AuthenticatedVykupyIndexRoute
@@ -1315,6 +1397,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDealsDashboardRoute: AuthenticatedDealsDashboardRoute,
   AuthenticatedDemoOrdersIdRoute: AuthenticatedDemoOrdersIdRoute,
   AuthenticatedFotkySetIdRoute: AuthenticatedFotkySetIdRoute,
+  AuthenticatedPrebiraniVozuSetIdRoute: AuthenticatedPrebiraniVozuSetIdRoute,
   AuthenticatedVykupyIdRoute: AuthenticatedVykupyIdRoute,
   AuthenticatedVykupyDashboardRoute: AuthenticatedVykupyDashboardRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
@@ -1325,6 +1408,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedEvidenceZakazekIndexRoute,
   AuthenticatedFotkyIndexRoute: AuthenticatedFotkyIndexRoute,
   AuthenticatedLogbookIndexRoute: AuthenticatedLogbookIndexRoute,
+  AuthenticatedPrebiraniVozuIndexRoute: AuthenticatedPrebiraniVozuIndexRoute,
   AuthenticatedUklidIndexRoute: AuthenticatedUklidIndexRoute,
   AuthenticatedUkolyIndexRoute: AuthenticatedUkolyIndexRoute,
   AuthenticatedVykupyIndexRoute: AuthenticatedVykupyIndexRoute,
@@ -1353,6 +1437,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPhotosThumbRoute: ApiPhotosThumbRoute,
   ApiPhotosUploadRoute: ApiPhotosUploadRoute,
   ApiPublicInboundEmailRoute: ApiPublicInboundEmailRoute,
+  ApiVehicleIntakeThumbRoute: ApiVehicleIntakeThumbRoute,
+  ApiVehicleIntakeUploadRoute: ApiVehicleIntakeUploadRoute,
   LovableEmailEventsRoute: LovableEmailEventsRoute,
   WashRespondActionTokenRoute: WashRespondActionTokenRoute,
   ApiPublicCronBackupRoute: ApiPublicCronBackupRoute,

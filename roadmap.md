@@ -29,3 +29,5 @@
 ## Modul Fotky
 - [x] Focení vozů přímo na Google Disk: VIN (i přečtení foťákem), složka podle VIN, průvodce 21 kroků, kontrola a třídění; ověřeno v prohlížeči se zkušební složkou.
 - [ ] Administrátor musí vybrat hlavní složku na Disku a přidělit modul Fotky uživatelům.
+## Modul Přebírání vozů
+- [ ] Samostatný modul pro převzetí od přepravce: VIN, složka na Disku, 6 základních fotek, poškození a přepravní list; probíhá implementace a ověření.

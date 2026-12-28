@@ -211,6 +211,20 @@
       "when": 1797431250520,
       "tag": "0029_photo_policies_initplan",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1798454634449,
+      "tag": "0030_vehicle_intake_module",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1798454652087,
+      "tag": "0031_vehicle_intakes",
+      "breakpoints": true
     }
   ]
 }

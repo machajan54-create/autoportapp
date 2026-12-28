@@ -422,6 +422,7 @@ export const setUserModule = createServerFn({ method: "POST" })
           "zisky",
           "work_reports",
           "photos",
+          "vehicle_intake",
         ]),
         enable: z.boolean(),
       })

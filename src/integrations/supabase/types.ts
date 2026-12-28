@@ -2657,6 +2657,73 @@ export type Database = {
         }
         Relationships: []
       }
+      vehicle_intake_settings: {
+        Row: {
+          root_folder_id: string | null
+          root_folder_name: string | null
+          singleton: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          root_folder_id?: string | null
+          root_folder_name?: string | null
+          singleton?: boolean
+          updated_at?: string
+        }
+        Update: {
+          root_folder_id?: string | null
+          root_folder_name?: string | null
+          singleton?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      vehicle_intakes: {
+        Row: {
+          created_at: string
+          created_by: string
+          drive_folder_id: string
+          id: string
+          model: string | null
+          photo_count: number
+          status: string
+          updated_at: string
+          vin: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          drive_folder_id: string
+          id?: string
+          model?: string | null
+          photo_count?: number
+          status?: string
+          updated_at?: string
+          vin: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          drive_folder_id?: string
+          id?: string
+          model?: string | null
+          photo_count?: number
+          status?: string
+          updated_at?: string
+          vin?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_intakes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vykup_photos: {
         Row: {
           content_type: string | null
@@ -2907,6 +2974,10 @@ export type Database = {
       can_approve_attendance: { Args: { _uid: string }; Returns: boolean }
       can_supervise_deal: { Args: { _owner_id: string }; Returns: boolean }
       can_use_photos: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_use_vehicle_intake: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       can_use_work_reports: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -3001,6 +3072,7 @@ export type Database = {
         | "zisky"
         | "work_reports"
         | "photos"
+        | "vehicle_intake"
       app_role: "admin" | "employee"
       approval_status: "pending" | "approved" | "rejected"
       claim_status:
@@ -3171,6 +3243,7 @@ export const Constants = {
         "zisky",
         "work_reports",
         "photos",
+        "vehicle_intake",
       ],
       app_role: ["admin", "employee"],
       approval_status: ["pending", "approved", "rejected"],

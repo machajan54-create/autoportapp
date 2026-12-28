@@ -23,6 +23,7 @@ import {
   BookOpen,
   ShieldCheck,
   Camera,
+  Truck,
 } from "lucide-react";
 import { listClaims } from "@/lib/claims.functions";
 import { listVykupy } from "@/lib/vykupy";
@@ -46,7 +47,8 @@ type ModuleKey =
   | "cleaning"
   | "zisky"
   | "work_reports"
-  | "photos";
+  | "photos"
+  | "vehicle_intake";
 
 export function CommandPalette({
   isAdmin,
@@ -127,6 +129,7 @@ export function CommandPalette({
     if (can("zisky")) list.push({ label: "Zisky", to: "/zisky", icon: FileText });
     if (isAdmin || can("work_reports")) list.push({ label: "Pracovní report", to: "/pracovni-report", icon: FileText });
     if (isAdmin || can("photos")) list.push({ label: "Fotky", to: "/fotky", icon: Camera });
+    if (isAdmin || can("vehicle_intake")) list.push({ label: "Přebírání vozů", to: "/prebirani-vozu", icon: Truck });
     list.push({ label: "Zabezpečení", to: "/zabezpeceni", icon: ShieldCheck });
     if (isAdmin) list.push({ label: "Uživatelé", to: "/admin/users", icon: Users });
     if (isAdmin) list.push({ label: "Šablony dokumentů", to: "/admin/templates", icon: FileText });
