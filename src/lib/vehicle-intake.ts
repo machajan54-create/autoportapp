@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export type IntakeGroup = "Základní fotky" | "Stav vozu" | "Doklady";
+export type IntakeGroup = "Exteriér – celé auto" | "Interiér" | "Stav vozu" | "Doklady";
 export type IntakeStep = {
   key: string;
   prefix: string;
@@ -16,18 +16,34 @@ export type IntakeStep = {
 
 /** Jediný katalog kroků: používá ho průvodce, třídění i názvy souborů na Disku. */
 export const INTAKE_STEPS: IntakeStep[] = [
-  { key: "predni-tri-ctvrte", prefix: "01", group: "Základní fotky", required: true, multi: false, angle: 315, title: "Přední tříčtvrteční pohled", tip: "Postavte se šikmo před levý přední roh. Celé auto musí být v záběru, včetně kol a střechy." },
-  { key: "zadni-tri-ctvrte", prefix: "02", group: "Základní fotky", required: true, multi: false, angle: 225, title: "Zadní tříčtvrteční pohled", tip: "Postavte se šikmo za levý zadní roh. Na fotce musí být vidět záď i celý levý bok." },
-  { key: "levy-bok", prefix: "03", group: "Základní fotky", required: true, multi: false, angle: 270, title: "Levý bok", tip: "Foťte kolmo na vůz z dostatečné vzdálenosti, aby byl vidět celý bok od předního po zadní nárazník." },
-  { key: "pravy-bok", prefix: "04", group: "Základní fotky", required: true, multi: false, angle: 90, title: "Pravý bok", tip: "Stejným způsobem vyfoťte pravý bok. Díky tomu půjde porovnat stav obou stran vozu." },
-  { key: "interier", prefix: "05", group: "Základní fotky", required: true, multi: false, title: "Interiér a palubní deska", tip: "Od otevřených dveří řidiče vyfoťte volant, palubní desku, středový panel a přední sedadla." },
-  { key: "tachometr", prefix: "06", group: "Základní fotky", required: true, multi: false, title: "Stav kilometrů", tip: "Zapněte zapalování a vyfoťte přístroje tak, aby byl počet kilometrů ostrý a dobře čitelný." },
-  { key: "poskozeni", prefix: "07", group: "Stav vozu", required: false, multi: true, title: "Poškození vozu", tip: "Každé poškození vyfoťte zblízka i s okolím, aby bylo poznat, kde na voze je. Přidejte tolik fotek, kolik je potřeba." },
-  { key: "prepravni-list", prefix: "08", group: "Doklady", required: true, multi: true, title: "Přepravní list", tip: "Vyfoťte celý list na rovném podkladu, bez odlesků a s čitelným textem. U více stran přidejte další fotky." },
+  { key: "predek", prefix: "01", group: "Exteriér – celé auto", required: true, multi: false, angle: 0, title: "Předek zpříma", tip: "Postavte se před střed vozu a foťte z dostatečné vzdálenosti. Celé auto musí být v záběru, včetně nárazníku, kol a střechy." },
+  { key: "predni-tri-ctvrte", prefix: "02", group: "Exteriér – celé auto", required: true, multi: false, angle: 315, title: "Přední levý roh", tip: "Postavte se šikmo před levý přední roh. Celé auto musí být v záběru, aby byly vidět předek, levý bok i případné poškození." },
+  { key: "levy-bok", prefix: "03", group: "Exteriér – celé auto", required: true, multi: false, angle: 270, title: "Levý bok", tip: "Foťte kolmo na vůz z dostatečné vzdálenosti. Celý bok od nárazníku po nárazník, kola i střecha musí být v záběru." },
+  { key: "zadni-tri-ctvrte", prefix: "04", group: "Exteriér – celé auto", required: true, multi: false, angle: 225, title: "Zadní levý roh", tip: "Postavte se šikmo za levý zadní roh. Celé auto musí být v záběru, aby byly vidět záď, levý bok i případné poškození." },
+  { key: "zad", prefix: "05", group: "Exteriér – celé auto", required: true, multi: false, angle: 180, title: "Záď zpříma", tip: "Postavte se za střed vozu a foťte z dostatečné vzdálenosti. Celé auto musí být v záběru, včetně nárazníku, kol a střechy." },
+  { key: "zadni-tri-ctvrte-pravy", prefix: "06", group: "Exteriér – celé auto", required: true, multi: false, angle: 135, title: "Zadní pravý roh", tip: "Postavte se šikmo za pravý zadní roh. Celé auto musí být v záběru, aby byly vidět záď, pravý bok i případné poškození." },
+  { key: "pravy-bok", prefix: "07", group: "Exteriér – celé auto", required: true, multi: false, angle: 90, title: "Pravý bok", tip: "Foťte kolmo na vůz z dostatečné vzdálenosti. Celý bok od nárazníku po nárazník, kola i střecha musí být v záběru." },
+  { key: "predni-tri-ctvrte-pravy", prefix: "08", group: "Exteriér – celé auto", required: true, multi: false, angle: 45, title: "Přední pravý roh", tip: "Postavte se šikmo před pravý přední roh. Celé auto musí být v záběru, aby byly vidět předek, pravý bok i případné poškození." },
+  { key: "interier", prefix: "09", group: "Interiér", required: true, multi: false, title: "Interiér a palubní deska", tip: "Od otevřených dveří řidiče vyfoťte volant, palubní desku, středový panel a přední sedadla." },
+  { key: "tachometr", prefix: "10", group: "Interiér", required: true, multi: false, title: "Stav kilometrů", tip: "Zapněte zapalování a vyfoťte přístroje tak, aby byl počet kilometrů ostrý a dobře čitelný." },
+  { key: "poskozeni", prefix: "11", group: "Stav vozu", required: false, multi: true, title: "Poškození vozu", tip: "Každé poškození vyfoťte zblízka i s okolím, aby bylo poznat, kde na voze je. Přidejte tolik fotek, kolik je potřeba." },
+  { key: "prepravni-list", prefix: "12", group: "Doklady", required: true, multi: true, title: "Přepravní list", tip: "Vyfoťte celý list na rovném podkladu, bez odlesků a s čitelným textem. U více stran přidejte další fotky." },
 ];
 
-export const INTAKE_GROUPS: IntakeGroup[] = ["Základní fotky", "Stav vozu", "Doklady"];
-export const GENERAL_TIPS = "Foťte na šířku, ostře a ne proti slunci. Před odjezdem přepravce zkontrolujte, že jsou všechny povinné fotky čitelné.";
+export const INTAKE_GROUPS: IntakeGroup[] = ["Exteriér – celé auto", "Interiér", "Stav vozu", "Doklady"];
+export const GENERAL_TIPS = "Foťte na šířku, ostře a ne proti slunci. U všech pohledů exteriéru musí být celé auto v záběru, aby šlo zpětně poznat případné poškození. Před odjezdem přepravce zkontrolujte všechny povinné fotky.";
+
+/** Původní čísla kroků zůstávají čitelná i po doplnění pohledů exteriéru. */
+const LEGACY_PREFIXES: Record<string, string> = {
+  "predni-tri-ctvrte": "01",
+  "zadni-tri-ctvrte": "02",
+  "levy-bok": "03",
+  "pravy-bok": "04",
+  interier: "05",
+  tachometr: "06",
+  poskozeni: "07",
+  "prepravni-list": "08",
+};
 
 export type DrivePhoto = { id: string; name: string; createdTime: string };
 export type VehicleIntakeStatus = "rozpracovano" | "hotovo";
@@ -86,8 +102,10 @@ export function intakeFileName(step: IntakeStep, at: Date = new Date()): string 
 export function stepOfIntakeFile(name: string): IntakeStep | null {
   const match = /^(\d{2})_([a-z0-9-]+?)(?:_[0-9-]+)?\.jpe?g$/i.exec(name);
   if (!match) return null;
-  const step = INTAKE_STEPS.find((item) => item.prefix === match[1] && item.key === match[2]?.toLowerCase());
-  return step ?? null;
+  const key = match[2]?.toLowerCase();
+  const step = INTAKE_STEPS.find((item) => item.key === key);
+  if (!step) return null;
+  return step.prefix === match[1] || LEGACY_PREFIXES[step.key] === match[1] ? step : null;
 }
 
 export function groupIntakePhotos(files: DrivePhoto[]): { byStep: Record<string, DrivePhoto[]>; unsorted: DrivePhoto[] } {
