@@ -55,6 +55,7 @@ function VehicleIntakePage() {
   const remove = useServerFn(deleteIntakePhoto);
   const move = useServerFn(moveIntakePhoto);
   const camera = useRef<HTMLInputElement>(null);
+  const wizardCard = useRef<HTMLElement>(null);
   const target = useRef<IntakeStep | null>(null);
   const { byStep, unsorted } = groupIntakePhotos(data.files);
   const progress = vehicleIntakeProgress(data.files.map((file) => file.name));
@@ -90,7 +91,11 @@ function VehicleIntakePage() {
       qc.setQueryData(["vehicle-intake-preview", setId, result.uploadedId, 400], URL.createObjectURL(blob));
       apply(result);
       toast.success(`Uloženo na Disk: ${forStep.title}`);
-      if (tab === "wizard" && !forStep.multi && forStep.key === step.key && !last) setIndex(index + 1);
+      if (tab === "wizard" && !forStep.multi && forStep.key === step.key && !last) {
+        setIndex(index + 1);
+        // Na telefonu musí být po automatickém přepnutí vidět název a návod dalšího pohledu.
+        requestAnimationFrame(() => wizardCard.current?.scrollIntoView({ block: "start" }));
+      }
     } catch (error) { toast.error(message(error, "Fotku se nepodařilo nahrát.")); }
     finally { setUploading(null); }
   }
@@ -146,7 +151,7 @@ function VehicleIntakePage() {
             {done && i !== index ? <Check className="h-4 w-4" /> : i + 1}
           </button>;
         })}</nav>
-        <section className="rounded-xl border bg-card p-4 shadow-card sm:p-6">
+        <section ref={wizardCard} className="scroll-mt-20 rounded-xl border bg-card p-4 shadow-card sm:scroll-mt-6 sm:p-6">
           <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{step.group} · krok {index + 1} z {INTAKE_STEPS.length}{step.required ? "" : " · nepovinné"}</p>
