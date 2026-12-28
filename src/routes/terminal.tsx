@@ -23,12 +23,9 @@ export const Route = createFileRoute("/terminal")({
 function TerminalPage() {
   const [pin, setPin] = useState("");
   const [shiftId, setShiftId] = useState<string | null>(null);
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
   const [busy, setBusy] = useState(false);
-  const [geoEnabled, setGeoEnabled] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("terminal:geo") === "1";
-  });
+  const [geoEnabled, setGeoEnabled] = useState(false);
   const [lastAction, setLastAction] = useState<null | {
     action: "checked_in" | "checked_out";
     name: string;
@@ -43,6 +40,8 @@ function TerminalPage() {
   });
 
   useEffect(() => {
+    setNow(new Date());
+    setGeoEnabled(localStorage.getItem("terminal:geo") === "1");
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
@@ -123,7 +122,7 @@ function TerminalPage() {
         </Link>
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Clock className="h-4 w-4" />
-          {now.toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "long" })}
+          {now ? now.toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "long" }) : ""}
         </div>
       </div>
 
@@ -134,11 +133,9 @@ function TerminalPage() {
               Aktuální čas
             </p>
             <p className="mt-2 font-mono text-6xl font-bold tabular-nums tracking-tight md:text-7xl">
-              {now.toLocaleTimeString("cs-CZ", {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-              })}
+              {now
+                ? now.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+                : "--:--:--"}
             </p>
           </div>
 

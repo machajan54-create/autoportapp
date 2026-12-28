@@ -33,3 +33,5 @@
 - [x] Přebírání vozů: doplněno 8 povinných pohledů na celé auto z exteriéru (předek, záď, oba boky a čtyři rohy), aby bylo zpětně poznat poškození; původní názvy souborů zůstávají rozpoznané, zobrazení ověřeno na existujícím převzetí a 6 testů prošlo.
 - [x] Samostatný modul pro převzetí od přepravce: VIN, složka na Disku, 6 základních fotek, poškození a přepravní list; v prohlížeči ověřeno založení, 8 nahrání, stav Hotovo, náhled po obnovení, mobil a smazání záznamu. 5 testů prošlo.
 - [ ] Administrátor musí pro Přebírání vozů vybrat hlavní složku na Disku a přidělit modul uživatelům.
+## Velký test aplikace (28. 12. 2026)
+- [x] Průchod všech stránek na počítači i telefonu, 186 testů, kontrola kódu, zabezpečení a plánovaných úloh; opraven pád detailu objednávky předváděcího vozu, anglická hláška u neplatného odkazu k podpisu a nahrání fotek, čas na terminálu a neexistující výkup.

@@ -429,6 +429,20 @@ function VykupForm() {
     }
   }
 
+  if (!isNew && existing === null) {
+    return (
+      <AdminShell requireModule={["vykupy", "vykupy_external"]}>
+        <div className="mx-auto max-w-3xl px-4 py-8 md:py-10">
+          <h1 className="text-2xl font-bold">Výkup nebyl nalezen</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Záznam neexistuje, nebo k němu nemáte přístup.</p>
+          <Button className="mt-4" onClick={() => navigate({ to: "/vykupy" })}>
+            <ArrowLeft className="mr-1 h-4 w-4" /> Zpět na výkupy
+          </Button>
+        </div>
+      </AdminShell>
+    );
+  }
+
   return (
     <AdminShell requireModule={["vykupy", "vykupy_external"]}>
       <div className="mx-auto max-w-3xl px-4 py-8 md:py-10">

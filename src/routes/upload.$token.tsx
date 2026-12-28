@@ -72,7 +72,7 @@ function UploadPage() {
         {isLoading && <p className="text-muted-foreground">Načítám…</p>}
         {error && (
           <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-destructive">
-            {(error as Error).message}
+            {/^\s*[[{]/.test((error as Error).message) ? "Odkaz je neplatný nebo už vypršel. Požádejte prosím o nový." : (error as Error).message}
           </div>
         )}
         {data && (

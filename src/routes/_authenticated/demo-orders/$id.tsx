@@ -372,14 +372,6 @@ function DemoOrderForm() {
     }
   }
 
-  if (!isNew && isLoading) {
-    return (
-      <AdminShell requireModule="demo_orders">
-        <div className="p-10 text-center text-muted-foreground">Načítám…</div>
-      </AdminShell>
-    );
-  }
-
   const order = orderData?.order;
   const client = orderData?.client;
   const allDocs = orderData?.documents ?? [];
@@ -399,6 +391,15 @@ function DemoOrderForm() {
     }
     return out;
   }, [allDocs]);
+
+  // Brzký návrat až po všech hoocích, jinak se detail při načtení zhroutí.
+  if (!isNew && isLoading) {
+    return (
+      <AdminShell requireModule="demo_orders">
+        <div className="p-10 text-center text-muted-foreground">Načítám…</div>
+      </AdminShell>
+    );
+  }
 
   const locked = !isNew && !!order && order.status !== "draft" && !isAdmin;
 

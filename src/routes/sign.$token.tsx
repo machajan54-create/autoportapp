@@ -66,7 +66,7 @@ function SignPage() {
     return (
       <div className="mx-auto max-w-md p-10 text-center">
         <h1 className="text-xl font-semibold">Odkaz není platný</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{(error as Error).message}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{/^\s*[[{]/.test((error as Error).message) ? "Odkaz je neplatný nebo už vypršel. Požádejte prosím o nový." : (error as Error).message}</p>
       </div>
     );
   }
