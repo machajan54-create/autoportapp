@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  canDecideAttendance,
   initials,
   formatTime,
   formatDate,
@@ -162,5 +163,20 @@ describe("ABSENCE_TYPE_LABEL", () => {
     expect(ABSENCE_TYPE_LABEL.lekar).toBe("Lékař");
     expect(ABSENCE_TYPE_LABEL.neplacene_volno).toBe("Neplacené volno");
     expect(ABSENCE_TYPE_LABEL.jine).toBe("Jiné");
+  });
+});
+
+describe("canDecideAttendance", () => {
+  const head = {
+    canApproveAll: false,
+    canApproveTeam: true,
+    myEmployeeId: "me",
+    departmentEmployeeIds: ["me", "mate"],
+  };
+
+  it("lets a department head decide only for their own team, never for themselves", () => {
+    expect(canDecideAttendance(head, "mate")).toBe(true);
+    expect(canDecideAttendance(head, "other-department")).toBe(false);
+    expect(canDecideAttendance(head, "me")).toBe(false);
   });
 });

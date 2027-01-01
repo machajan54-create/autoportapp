@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
+import { AdminOnly } from "@/components/AdminOnly";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
 import { getStorageSavings } from "@/lib/storage-stats.functions";
@@ -9,7 +10,11 @@ import { ArrowLeft, HardDrive, ImageIcon, TrendingDown, Database } from "lucide-
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/storage")({
-  component: StorageStatsPage,
+  component: () => (
+    <AdminOnly>
+      <StorageStatsPage />
+    </AdminOnly>
+  ),
   head: () => ({ meta: [{ title: "Úspora úložiště – Autoport" }] }),
 });
 

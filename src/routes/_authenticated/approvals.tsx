@@ -98,7 +98,7 @@ function ApprovalsPage() {
           <p className="text-sm text-muted-foreground">
             {isAdmin
               ? "Schvalujte žádosti zaměstnanců o nákupy a dodavatele."
-              : "Vaše žádosti o nákupy a dodavatele. Schvaluje vedoucí oddělení (super admin na vědomí)."}
+              : "Vaše žádosti o nákupy a dodavatele. Vedoucí oddělení tu vidí a schvaluje i žádosti svého týmu."}
           </p>
         </header>
         <Tabs defaultValue="purchases">

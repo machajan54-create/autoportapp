@@ -401,6 +401,26 @@ function DemoOrderForm() {
     );
   }
 
+  if (!isNew && !order) {
+    return (
+      <AdminShell requireModule="demo_orders">
+        <div className="mx-auto max-w-5xl px-4 py-6 md:py-8">
+          <h1 className="text-2xl font-bold">
+            {orderData === null ? "Objednávka nebyla nalezena" : "Objednávku se nepodařilo načíst"}
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {orderData === null
+              ? "Záznam neexistuje, nebo k němu nemáte přístup."
+              : "Zkuste prosím stránku obnovit."}
+          </p>
+          <Button className="mt-4" onClick={() => navigate({ to: "/demo-orders" })}>
+            <ArrowLeft className="mr-1 h-4 w-4" /> Zpět na seznam
+          </Button>
+        </div>
+      </AdminShell>
+    );
+  }
+
   const locked = !isNew && !!order && order.status !== "draft" && !isAdmin;
 
   function fmtDateTime(s: string) {

@@ -114,15 +114,16 @@ export const listDemoOrders = createServerFn({ method: "GET" })
 
 export const getDemoOrder = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .validator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: unknown) => z.object({ id: z.string() }).parse(d))
   .handler(async ({ data, context }) => {
+    if (!z.string().uuid().safeParse(data.id).success) return null;
     const { data: order, error } = await context.supabase
       .from("demo_orders" as never)
       .select("*")
       .eq("id", data.id)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!order) throw new Error("Objednávka nenalezena");
+    if (!order) return null;
     const { data: client } = await context.supabase
       .from("clients" as never)
       .select("*")

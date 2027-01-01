@@ -225,6 +225,13 @@
       "when": 1798454652087,
       "tag": "0031_vehicle_intakes",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1798818071684,
+      "tag": "0032_department_head_team_access",
+      "breakpoints": true
     }
   ]
 }

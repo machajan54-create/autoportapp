@@ -2973,6 +2973,13 @@ export type Database = {
     Functions: {
       can_approve_attendance: { Args: { _uid: string }; Returns: boolean }
       can_supervise_deal: { Args: { _owner_id: string }; Returns: boolean }
+      can_supervise_user: {
+        Args: {
+          _module: Database["public"]["Enums"]["app_module"]
+          _target: string
+        }
+        Returns: boolean
+      }
       can_use_photos: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_use_vehicle_intake: {
         Args: Record<PropertyKey, never>

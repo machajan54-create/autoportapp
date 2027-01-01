@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { authorNames } from "@/lib/author-names.server";
 import { driveJson } from "@/lib/drive.server";
 import { ensureVinFolder, getDriveFolder, loadPhotoSet, movePhotoToStep, syncPhotoSet, trashFile, listFolderPhotos } from "@/lib/photos.server";
 import { readVinFromImage } from "@/lib/photos-vin.server";
@@ -33,16 +34,17 @@ export const listPhotoSets = createServerFn({ method: "GET" })
     await requirePhotos(context);
     const [sets, settings, admin] = await Promise.all([
       context.supabase.from("photo_sets")
-        .select("id,vin,model,status,photo_count,created_at,profiles(full_name,email)")
+        .select("id,vin,model,status,photo_count,created_at,created_by")
         .order("created_at", { ascending: false }).order("id").limit(500),
       context.supabase.from("photo_settings").select("root_folder_id,root_folder_name").maybeSingle(),
       isAdmin(context),
     ]);
     if (sets.error) throw new Error("Seznam focení se nepodařilo načíst.");
+    const authors = await authorNames((sets.data ?? []).map((set) => set.created_by));
     return {
       isAdmin: admin,
       rootFolderName: settings.data?.root_folder_id ? (settings.data.root_folder_name ?? "Vybraná složka") : null,
-      sets: (sets.data ?? []).map(({ profiles, ...set }) => ({ ...set, author: profiles?.full_name || profiles?.email || "Neznámý" })),
+      sets: (sets.data ?? []).map(({ created_by, ...set }) => ({ ...set, author: (created_by && authors.get(created_by)) || "Neznámý" })),
     };
   });
 

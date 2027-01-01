@@ -38,5 +38,5 @@
 
 ## Kontrola rolí (1. 1. 2027)
 - [x] Hlavní moduly otevřeny jako zaměstnanec a vedoucí oddělení na počítači i telefonu, jen čtení.
-- [ ] Čeká na rozhodnutí: vedoucí oddělení nevidí nákupy, dodavatele, docházku, absence ani historii fází svého týmu (pravidla čtení pustí jen vlastní řádky nebo administrátora).
-- [ ] Čeká na rozhodnutí: upozornění pro nadřízené v docházce může přečíst každý s modulem Docházka; stránky Nastavení (audit, e-maily, Google Disk, úložiště, TV) se zaměstnanci otevřou prázdné místo hlášky o přístupu; cizí objednávka předváděcího vozu ukáže prázdný formulář; autor „Neznámý“ ve Fotkách a Přebírání; „besides“ v Zabezpečení; fáze v Obchodních případech na telefonu přetékají přes filtr.
+- [x] Vedoucí oddělení vidí a schvaluje nákupy, dodavatele, docházku a absence svého oddělení a vidí historii fází svých případů.
+- [x] Opraveno: čtení upozornění pro nadřízené, hláška o přístupu v Nastavení, nenalezená objednávka předváděcího vozu, autoři ve Fotkách a Přebírání, text v Zabezpečení, fáze na telefonu.

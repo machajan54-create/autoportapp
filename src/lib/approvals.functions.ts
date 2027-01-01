@@ -11,24 +11,6 @@ async function isAdmin(supabase: any, userId: string): Promise<boolean> {
   return (data ?? []).some((r: any) => r.role === "admin");
 }
 
-/** Returns the requester's department head (if any) — used to compute approval scope. */
-async function getDeptHeadFor(supabase: any, requesterId: string | null | undefined) {
-  if (!requesterId) return null;
-  const { data: req } = await supabase
-    .from("profiles")
-    .select("department")
-    .eq("id", requesterId)
-    .maybeSingle();
-  if (!req?.department) return null;
-  const { data: head } = await supabase
-    .from("profiles")
-    .select("id, email, full_name")
-    .eq("department", req.department)
-    .eq("is_department_head", true)
-    .maybeSingle();
-  return head ?? null;
-}
-
 /** True if the user is a super admin OR the department head of the requester. */
 async function canDecideForRequester(
   supabase: any,
@@ -36,8 +18,8 @@ async function canDecideForRequester(
   requesterId: string | null | undefined,
 ): Promise<boolean> {
   if (await isAdmin(supabase, userId)) return true;
-  const head = await getDeptHeadFor(supabase, requesterId);
-  return !!head && head.id === userId;
+  if (!requesterId) return false;
+  return (await getDepartmentMemberIds(supabase, userId)).includes(requesterId);
 }
 
 /** Returns IDs of users in the same department as the given head (so the head can see their requests). */
@@ -163,7 +145,6 @@ export const createSupplier = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     const me = await (await loadNotify()).getUserEmail(context.userId);
-    const head = await getDeptHeadFor(context.supabase, context.userId);
     const notify = await loadNotify();
     const payload = {
       templateName: "approval-request",
@@ -181,9 +162,6 @@ export const createSupplier = createServerFn({ method: "POST" })
       },
     } as const;
     await notify.notifyAdmins(payload);
-    if (head && head.email && head.id !== context.userId) {
-      await notify.enqueueTransactionalEmail({ ...payload, recipientEmail: head.email });
-    }
     return { ok: true };
   });
 
@@ -300,7 +278,6 @@ export const createPurchase = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     const me = await (await loadNotify()).getUserEmail(context.userId);
-    const head = await getDeptHeadFor(context.supabase, context.userId);
     const notify = await loadNotify();
     const payload = {
       templateName: "approval-request",
@@ -323,9 +300,6 @@ export const createPurchase = createServerFn({ method: "POST" })
       },
     } as const;
     await notify.notifyAdmins(payload);
-    if (head && head.email && head.id !== context.userId) {
-      await notify.enqueueTransactionalEmail({ ...payload, recipientEmail: head.email });
-    }
     return { ok: true };
   });
 

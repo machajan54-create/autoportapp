@@ -1036,12 +1036,12 @@ function UserDashboard({ modules }: { modules: string[] }) {
   const monthFrom = today.slice(0, 7) + "-01";
   const { data: dochRecs } = useQuery({
     queryKey: ["user-dash", "doch", "recs", monthFrom],
-    queryFn: () => fetchDochRec({ data: { from: monthFrom } }),
+    queryFn: () => fetchDochRec({ data: { from: monthFrom, mine: true } }),
     enabled: modules.includes("dochazka"),
   });
   const { data: dochAbs } = useQuery({
     queryKey: ["user-dash", "doch", "abs"],
-    queryFn: () => fetchDochAbs({}),
+    queryFn: () => fetchDochAbs({ data: { mine: true } }),
     enabled: modules.includes("dochazka"),
   });
 
@@ -1073,13 +1073,13 @@ function UserDashboard({ modules }: { modules: string[] }) {
   }, [dochRecs, dochAbs, today]);
 
   const myApprovalStats = useMemo(() => {
-    const rows = (myPurchases ?? []) as any[];
+    const rows = ((myPurchases ?? []) as any[]).filter((p) => p.requested_by === userId);
     return {
       total: rows.length,
       pending: rows.filter((p) => p.status === "pending").length,
       approved: rows.filter((p) => p.status === "approved").length,
     };
-  }, [myPurchases]);
+  }, [myPurchases, userId]);
 
   return (
     <AdminShell>

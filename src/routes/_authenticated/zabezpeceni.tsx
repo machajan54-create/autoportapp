@@ -192,7 +192,7 @@ function SecurityPage() {
                 </span>
               </div>
               <p className="mt-1.5 text-sm text-muted-foreground">
-                Při přihlášení se besides hesla zeptá i na šestimístný kód z autentizační aplikace.
+                Při přihlášení se aplikace kromě hesla zeptá i na šestimístný kód z autentizační aplikace.
                 I kdyby někdo znal vaše heslo, do účtu se bez telefonu nedostane.
               </p>
               <p className="mt-2 text-xs text-muted-foreground">

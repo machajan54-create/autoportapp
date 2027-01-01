@@ -388,7 +388,7 @@ function DealsPage() {
         </div>
 
         <Tabs value={filter} onValueChange={setFilter}>
-          <TabsList className="flex flex-wrap">
+          <TabsList className="flex h-auto flex-wrap justify-start">
             <TabsTrigger value="all">Vše</TabsTrigger>
             {DEAL_STAGES.map((s) => (
               <TabsTrigger key={s} value={s}>

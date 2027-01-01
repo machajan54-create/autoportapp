@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { AdminOnly } from "@/components/AdminOnly";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,7 +84,11 @@ import { listBackupHistory } from "@/lib/google-drive.functions";
 import { FileText, History } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/google-drive")({
-  component: GoogleDrivePage,
+  component: () => (
+    <AdminOnly>
+      <GoogleDrivePage />
+    </AdminOnly>
+  ),
   head: () => ({
     meta: [{ title: "Google Disk – Autoport Admin" }],
   }),

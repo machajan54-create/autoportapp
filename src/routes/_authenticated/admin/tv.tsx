@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AdminOnly } from "@/components/AdminOnly";
 import { AdminShell } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +32,11 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/tv")({
-  component: TvAdmin,
+  component: () => (
+    <AdminOnly>
+      <TvAdmin />
+    </AdminOnly>
+  ),
 });
 
 type Slide = {

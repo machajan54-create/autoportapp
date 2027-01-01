@@ -131,3 +131,21 @@ export function todayISODate(): string {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
+
+/** Smí uživatel rozhodnout o docházce daného zaměstnance? Vedoucí jen u svého týmu, nikdy u sebe. */
+export function canDecideAttendance(
+  access: {
+    canApproveAll: boolean;
+    canApproveTeam: boolean;
+    myEmployeeId: string | null;
+    departmentEmployeeIds: string[];
+  },
+  employeeId: string,
+): boolean {
+  if (access.canApproveAll) return true;
+  return (
+    access.canApproveTeam &&
+    employeeId !== access.myEmployeeId &&
+    access.departmentEmployeeIds.includes(employeeId)
+  );
+}

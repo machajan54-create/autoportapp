@@ -142,7 +142,7 @@ export function NotificationsBell({ isAdmin }: { isAdmin: boolean }) {
   });
   const { data: myAbsences } = useQuery({
     queryKey: ["notif", "my-absences"],
-    queryFn: () => fetchAbs({}),
+    queryFn: () => fetchAbs({ data: { mine: true } }),
     enabled: !!userId && !isAdmin,
     refetchInterval: ADMIN_REFETCH_INTERVAL_MS,
   });

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { AdminOnly } from "@/components/AdminOnly";
 import { AdminShell } from "@/components/AdminShell";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +19,11 @@ import {
 import { listEmailDeliveries, listPlatformEmailEvents } from "@/lib/email-log.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/emaily")({
-  component: EmailLogPage,
+  component: () => (
+    <AdminOnly>
+      <EmailLogPage />
+    </AdminOnly>
+  ),
   head: () => ({
     meta: [
       { title: "Doručování e-mailů | Autoport APP" },

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { enqueueTransactionalEmail } from "@/lib/email/notify.server";
 import { safeCsvCell } from "@/lib/csv-safety";
+import { canDecideAttendance } from "@/lib/dochazka";
 
 const ABSENCE_TYPE_LABEL: Record<string, string> = {
   dovolena: "Dovolená",
@@ -64,33 +65,6 @@ async function getDochazkaAccess(supabase: any, userId: string) {
     departmentEmployeeIds,
     canApproveTeam: isDepartmentHead && !canApproveAll,
   };
-}
-
-/** Vrátí e-mail vedoucího oddělení žadatele (na základě jeho profilu). */
-async function getDeptHeadEmailForEmployee(
-  supabase: any,
-  employeeId: string,
-): Promise<{ id: string; email: string | null; name: string | null } | null> {
-  const { data: emp } = await supabase
-    .from("attendance_employees")
-    .select("user_id")
-    .eq("id", employeeId)
-    .maybeSingle();
-  if (!emp?.user_id) return null;
-  const { data: prof } = await supabase
-    .from("profiles")
-    .select("department")
-    .eq("id", emp.user_id)
-    .maybeSingle();
-  if (!prof?.department) return null;
-  const { data: head } = await supabase
-    .from("profiles")
-    .select("id,email,full_name")
-    .eq("department", prof.department)
-    .eq("is_department_head", true)
-    .maybeSingle();
-  if (!head) return null;
-  return { id: head.id, email: head.email ?? null, name: head.full_name ?? null };
 }
 
 // ============ Employees ============
@@ -314,6 +288,7 @@ export const listRecords = createServerFn({ method: "GET" })
         to: z.string().optional(),
         employee_id: z.string().uuid().optional(),
         limit: z.number().int().min(1).max(5000).default(2000),
+        mine: z.boolean(),
       })
       .partial()
       .parse(d ?? {}),
@@ -329,7 +304,10 @@ export const listRecords = createServerFn({ method: "GET" })
     if (data?.to) q = q.lte("date", data.to);
     if (data?.employee_id) q = q.eq("employee_id", data.employee_id);
     const access = await getDochazkaAccess(context.supabase, context.userId);
-    if (!access.canApproveAll) {
+    if (data?.mine) {
+      if (!access.myEmployeeId) return [];
+      q = q.eq("employee_id", access.myEmployeeId);
+    } else if (!access.canApproveAll) {
       if (access.canApproveTeam) {
         const ids = Array.from(
           new Set([
@@ -600,14 +578,18 @@ const absenceInput = z.object({
 
 export const listAbsences = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .validator((d: unknown) => z.object({ mine: z.boolean() }).partial().parse(d ?? {}))
+  .handler(async ({ data: filter, context }) => {
     const access = await getDochazkaAccess(context.supabase, context.userId);
     let q = context.supabase
       .from("attendance_absences")
       .select("*")
       .order("created_at", { ascending: false })
       .limit(2000);
-    if (!access.canApproveAll) {
+    if (filter.mine) {
+      if (!access.myEmployeeId) return [];
+      q = q.eq("employee_id", access.myEmployeeId);
+    } else if (!access.canApproveAll) {
       if (access.canApproveTeam) {
         const ids = Array.from(
           new Set([
@@ -632,22 +614,13 @@ export const upsertAbsence = createServerFn({ method: "POST" })
   .validator((d: unknown) => absenceInput.parse(d))
   .handler(async ({ data, context }) => {
     const access = await getDochazkaAccess(context.supabase, context.userId);
-    // Běžný zaměstnanec smí podat žádost pouze za sebe a nesmí měnit existující záznam.
-    if (!access.canApproveAll && !access.canApproveTeam) {
+    // Kdo neschvaluje za všechny (i vedoucí oddělení), podává žádost pouze za sebe.
+    if (!access.canApproveAll) {
       if (!access.myEmployeeId || data.employee_id !== access.myEmployeeId) {
         throw new Error("Můžete podat žádost pouze za sebe.");
       }
       if (data.id) {
         throw new Error("Úpravy absencí může provádět pouze super admin nebo schvalovatel.");
-      }
-    } else if (access.canApproveTeam && !access.canApproveAll) {
-      // Vedoucí oddělení smí jen v rámci svého oddělení (nebo sebe).
-      const allowed = new Set([
-        ...(access.myEmployeeId ? [access.myEmployeeId] : []),
-        ...access.departmentEmployeeIds,
-      ]);
-      if (!allowed.has(data.employee_id)) {
-        throw new Error("Nemáte oprávnění upravovat absence mimo své oddělení.");
       }
     }
     const payload = { ...data, note: data.note ?? null };
@@ -706,13 +679,8 @@ export const upsertAbsence = createServerFn({ method: "POST" })
           await notify.notifyAdmins(mail);
         }
       } else {
-        // Pošli vedoucímu oddělení žadatele, jinak fallback na super adminy.
-        const head = await getDeptHeadEmailForEmployee(context.supabase, data.employee_id);
-        if (head?.email) {
-          await notify.enqueueTransactionalEmail({ ...mail, recipientEmail: head.email });
-        } else {
-          await notify.notifyAdmins(mail);
-        }
+        // Bez vybraného příjemce jde žádost jen administrátorům (rozhodnutí uživatele).
+        await notify.notifyAdmins(mail);
       }
       // Potvrzení žadateli, že žádost odešla
       if (emp?.user_id) {
@@ -1397,6 +1365,28 @@ export const submitRecord = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+/** Vedoucí smí rozhodnout jen o záznamech svého týmu, ne o vlastních. */
+async function assertCanDecideRecords(
+  supabase: any,
+  access: Awaited<ReturnType<typeof getDochazkaAccess>>,
+  ids: string[],
+) {
+  if (access.canApproveAll) return;
+  const { data: rows, error } = await supabase
+    .from("attendance_records")
+    .select("id,employee_id")
+    .in("id", ids);
+  if (error) throw new Error("Záznamy docházky se nepodařilo ověřit.");
+  const allowed = new Set(
+    (rows ?? [])
+      .filter((r: any) => canDecideAttendance(access, r.employee_id))
+      .map((r: any) => r.id),
+  );
+  if (!ids.every((id) => allowed.has(id))) {
+    throw new Error("Schvalovat můžete jen docházku lidí ze svého oddělení, ne svou vlastní.");
+  }
+}
+
 export const decideRecord = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: unknown) =>
@@ -1410,7 +1400,7 @@ export const decideRecord = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const access = await getDochazkaAccess(context.supabase, context.userId);
-    if (!access.canApproveAll) throw new Error("Nemáte oprávnění schvalovat docházku");
+    await assertCanDecideRecords(context.supabase, access, [data.id]);
     const { error } = await context.supabase
       .from("attendance_records")
       .update({
@@ -1436,7 +1426,7 @@ export const bulkDecideRecords = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const access = await getDochazkaAccess(context.supabase, context.userId);
-    if (!access.canApproveAll) throw new Error("Nemáte oprávnění schvalovat docházku");
+    await assertCanDecideRecords(context.supabase, access, data.ids);
     const { error } = await context.supabase
       .from("attendance_records")
       .update({

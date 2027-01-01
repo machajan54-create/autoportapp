@@ -73,6 +73,7 @@ import {
   upsertAbsence,
   resolveAbsence,
   listNotifications,
+  getMyDochazkaAccess,
   markNotificationRead,
   markAllNotificationsRead,
   getDochazkaSettings,
@@ -102,6 +103,7 @@ import {
   formatHours,
   todayISODate,
   expectedHoursWorked,
+  canDecideAttendance,
 } from "@/lib/dochazka";
 
 import { cn } from "@/lib/utils";
@@ -129,12 +131,19 @@ export const Route = createFileRoute("/_authenticated/dochazka/")({
   component: DochazkaPage,
 });
 
+/** Rozsah přístupu k docházce (vedoucí vidí a schvaluje svůj tým). */
+function useDochazkaAccess() {
+  const fetchScope = useServerFn(getMyDochazkaAccess);
+  return useQuery({ queryKey: ["dochazka", "access"], queryFn: () => fetchScope({}) }).data;
+}
+
 function DochazkaPage() {
   // Realtime: refetch when terminal/admin activity changes data
   const qc = useQueryClient();
   const fetchAccess = useServerFn(getMyAccess);
   const { data: access } = useQuery({ queryKey: ["my-access"], queryFn: () => fetchAccess({}) });
   const isAdmin = !!access?.isAdmin;
+  const team = useDochazkaAccess();
   useEffect(() => {
     const ch = supabase
       .channel("dochazka-admin")
@@ -266,7 +275,9 @@ function DochazkaPage() {
         ) : (
           <Tabs defaultValue="records" className="mt-6">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="records">Moje docházka</TabsTrigger>
+              <TabsTrigger value="records">
+                {team?.canApproveTeam ? "Docházka týmu" : "Moje docházka"}
+              </TabsTrigger>
               <TabsTrigger value="absences">
                 <PalmtreeIcon className="mr-1 h-4 w-4" />
                 Absence
@@ -1161,7 +1172,7 @@ function MyStatsPanel({
   const fetchAbs = useServerFn(listAbsences);
   const { data: absences } = useQuery({
     queryKey: ["dochazka", "absences", "me"],
-    queryFn: () => fetchAbs({}),
+    queryFn: () => fetchAbs({ data: { mine: true } }),
   });
 
   const [month, setMonth] = useState(() => todayISODate().slice(0, 7));
@@ -1338,6 +1349,9 @@ function RecordsTab() {
   });
   const { data: access } = useQuery({ queryKey: ["my-access"], queryFn: () => fetchAccess({}) });
   const canApprove = !!access?.isAdmin;
+  const team = useDochazkaAccess();
+  const canDecide = (employeeId: string) => !!team && canDecideAttendance(team, employeeId);
+  const showDecisions = canApprove || !!team?.canApproveTeam;
   const [open, setOpen] = useState(false);
   const [edit, setEdit] = useState<any>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -1462,7 +1476,7 @@ function RecordsTab() {
     <div className="mt-4 space-y-3">
       {!canApprove && (
         <MyStatsPanel
-          visibleRecords={visibleRecords}
+          visibleRecords={visibleRecords.filter((r) => r.employee_id === team?.myEmployeeId)}
           empMap={empMap}
           shiftMap={shiftMap}
           dailyThr={dailyThr}
@@ -1470,7 +1484,7 @@ function RecordsTab() {
       )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          {canApprove && selected.size > 0 && (
+          {showDecisions && selected.size > 0 && (
             <>
               <span className="text-xs text-muted-foreground">Vybráno: {selected.size}</span>
               <Button size="sm" variant="outline" onClick={() => bulk("approved")}>
@@ -1491,7 +1505,7 @@ function RecordsTab() {
         <Table>
           <TableHeader>
             <TableRow>
-              {canApprove && <TableHead className="w-8"></TableHead>}
+              {showDecisions && <TableHead className="w-8"></TableHead>}
               <TableHead>Datum</TableHead>
               <TableHead>Zaměstnanec</TableHead>
               <TableHead>Směna</TableHead>
@@ -1508,7 +1522,7 @@ function RecordsTab() {
             {visibleRecords.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={canApprove ? 11 : 10}
+                  colSpan={showDecisions ? 11 : 10}
                   className="text-center text-muted-foreground"
                 >
                   Žádné záznamy.
@@ -1552,13 +1566,14 @@ function RecordsTab() {
 
                 return (
                   <TableRow key={r.id}>
-                    {canApprove && (
+                    {showDecisions && (
                       <TableCell>
                         <input
                           type="checkbox"
                           checked={selected.has(r.id)}
                           onChange={() => toggleSelect(r.id)}
-                          disabled={status === "draft"}
+                          disabled={status === "draft" || !canDecide(r.employee_id)}
+                          aria-label={`Vybrat záznam ${emp?.name ?? ""} ${formatDate(r.date)}`}
                         />
                       </TableCell>
                     )}
@@ -1641,7 +1656,7 @@ function RecordsTab() {
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
-                        {status === "draft" && (
+                        {status === "draft" && (canApprove || r.employee_id === team?.myEmployeeId) && (
                           <Button
                             size="icon"
                             variant="ghost"
@@ -1651,7 +1666,7 @@ function RecordsTab() {
                             <Send className="h-4 w-4 text-primary" />
                           </Button>
                         )}
-                        {canApprove && status !== "draft" && (
+                        {canDecide(r.employee_id) && status !== "draft" && (
                           <>
                             {status !== "approved" && (
                               <Button
@@ -1846,9 +1861,15 @@ function AbsencesTab() {
     [resolvers],
   );
 
+  const team = useDochazkaAccess();
+  // Za ostatní podává žádost jen administrátor; vedoucí tým pouze schvaluje.
+  const requestEmployees = (employees ?? []).filter(
+    (e) => team?.canApproveAll || e.id === team?.myEmployeeId,
+  );
+
   function openNew() {
     setEdit({
-      employee_id: employees?.[0]?.id ?? "",
+      employee_id: requestEmployees[0]?.id ?? "",
       type: "dovolena",
       start_date: todayISODate(),
       end_date: todayISODate(),
@@ -1940,7 +1961,9 @@ function AbsencesTab() {
                   </TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1">
-                      {a.status === "pending" && (
+                      {a.status === "pending" &&
+                        (team?.canApproveAll ||
+                          (team?.canApproveTeam && team.departmentEmployeeIds.includes(a.employee_id))) && (
                         <>
                           <Button
                             size="icon"
@@ -1994,7 +2017,7 @@ function AbsencesTab() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {(employees ?? []).map((e) => (
+                    {requestEmployees.map((e) => (
                       <SelectItem key={e.id} value={e.id}>
                         {e.name}
                       </SelectItem>
