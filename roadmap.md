@@ -40,3 +40,11 @@
 - [x] Hlavní moduly otevřeny jako zaměstnanec a vedoucí oddělení na počítači i telefonu, jen čtení.
 - [x] Vedoucí oddělení vidí a schvaluje nákupy, dodavatele, docházku a absence svého oddělení a vidí historii fází svých případů.
 - [x] Opraveno: čtení upozornění pro nadřízené, hláška o přístupu v Nastavení, nenalezená objednávka předváděcího vozu, autoři ve Fotkách a Přebírání, text v Zabezpečení, fáze na telefonu.
+
+## Vylepšení z 1. 1. 2027
+- [ ] Zálohy: pokrytí všech novějších dat a skutečná obnova
+- [ ] Jednotný seznam modulů
+- [ ] Jednotný výpočet v Ziscích a bezpečné typy bonusů
+- [ ] Filtry v adrese a vysouvací panel na telefonu
+- [ ] Detail výkupu v záložkách
+- [ ] „Zpět“ u mazání a upozornění na neuložené změny
