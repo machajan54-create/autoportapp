@@ -35,3 +35,8 @@
 - [ ] Administrátor musí pro Přebírání vozů vybrat hlavní složku na Disku a přidělit modul uživatelům.
 ## Velký test aplikace (28. 12. 2026)
 - [x] Průchod všech stránek na počítači i telefonu, 186 testů, kontrola kódu, zabezpečení a plánovaných úloh; opraven pád detailu objednávky předváděcího vozu, anglická hláška u neplatného odkazu k podpisu a nahrání fotek, čas na terminálu a neexistující výkup.
+
+## Kontrola rolí (1. 1. 2027)
+- [x] Hlavní moduly otevřeny jako zaměstnanec a vedoucí oddělení na počítači i telefonu, jen čtení.
+- [ ] Čeká na rozhodnutí: vedoucí oddělení nevidí nákupy, dodavatele, docházku, absence ani historii fází svého týmu (pravidla čtení pustí jen vlastní řádky nebo administrátora).
+- [ ] Čeká na rozhodnutí: upozornění pro nadřízené v docházce může přečíst každý s modulem Docházka; stránky Nastavení (audit, e-maily, Google Disk, úložiště, TV) se zaměstnanci otevřou prázdné místo hlášky o přístupu; cizí objednávka předváděcího vozu ukáže prázdný formulář; autor „Neznámý“ ve Fotkách a Přebírání; „besides“ v Zabezpečení; fáze v Obchodních případech na telefonu přetékají přes filtr.
